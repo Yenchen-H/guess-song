@@ -570,7 +570,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18m</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18n</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -1225,6 +1225,7 @@ function renderGame(){
     const mine = screen ? '' : myAns ? (myAns.correct ? `<div class="big ok">答對了！${sec} 秒 ・ +${myAns.pts}${myAns.combo >= 2 ? ` ・ ${myAns.combo} 連擊` : ''}</div>` : `<div class="big no">答錯了</div>`) : `<div class="big muted">沒有作答</div>`;
     $('gReveal').innerHTML = `${mine}<h3>${esc(s.title)}</h3><div>${esc(s.artist)}${s.year ? ' ・ ' + s.year : ''}${r.url ? ` ・ <a class="am" href="${esc(r.url)}" target="_blank" rel="noopener">Apple Music 聽完整版 ↗</a>` : ''}</div>${s.work ? `<div class="muted small">${esc(s.work.replace(':', '：'))}</div>` : ''}`;
     $('gReveal').insertAdjacentHTML('beforeend', `<div class="report">片段有問題？<button data-why="${st.clip === 'chorus' ? 'not-chorus' : 'bad-clip'}">${st.clip === 'chorus' ? '不是副歌' : '片段不好猜'}</button>・<button data-why="wrong-song">放錯歌</button></div>`);
+    if (!solo && isHost()) $('gNextWrap').innerHTML = `<button class="btn go next" id="bNext">${(room.played || []).length >= st.rounds && st.mode !== 'survival' ? '看結果' : '馬上下一首'} →</button>`;
     if (solo) $('gNextWrap').innerHTML = (`<button class="btn go next" id="bNext">${(room.played || []).length >= st.rounds && st.mode !== 'survival' ? '看結果' : '下一首'} →</button><div class="keys small muted">鍵盤：1–9 選答案 ・ 空白鍵 重播 ・ Enter 下一首</div>`);
     $('gReveal').classList.remove('hidden');
     $('gStatus').textContent = '';
@@ -1280,7 +1281,7 @@ async function report(why){
   document.querySelectorAll('.report button').forEach(b => b.disabled = true);
 }
 document.addEventListener('click', e => { const b = e.target.closest('.report button'); if (b) report(b.dataset.why); });
-function goNext(){ if (room && solo && room.status === 'reveal') net.update(`rooms/${roomCode}`, { revealUntil: 0 }); }
+function goNext(){ if (room && (solo || isHost()) && room.status === 'reveal') net.update(`rooms/${roomCode}`, { revealUntil: 0 }); }
 document.addEventListener('click', e => { if (e.target.closest('#bNext')) goNext(); });
 /* 鍵盤快捷鍵（電腦玩比較快） */
 document.addEventListener('keydown', e => {
@@ -1494,8 +1495,8 @@ async function hostTick(){
       const ids = Object.keys(room.players || {}).filter(id => !room.players[id].screen && (!room.players[id].off || ans[id]));
       const allDone = ids.length && ids.every(id => ans[id]);
       if (now >= r.endAt || (allDone && now >= r.startAt)) {
-        // 單人：等玩家按「下一首」；對戰：5 秒後自動下一首
-        const upd = { status: 'reveal', revealUntil: now + (solo ? 3600000 : 6000) };
+        // 單人：等玩家按「下一首」；對戰：大家都答完 3 秒後自動下一首（房主也可以直接按下一首）
+        const upd = { status: 'reveal', revealUntil: now + (solo ? 3600000 : allDone ? 3000 : 4500) };
         // 對戰：最快答對的人 +200
         const fastest = solo ? null : ids.filter(id => ans[id] && ans[id].correct).sort((a, b) => ans[a].at - ans[b].at)[0];
         for (const id of ids) {
