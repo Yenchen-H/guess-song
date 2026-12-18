@@ -1,4 +1,4 @@
-# 前奏一響 · Guess-the-Song Party
+#  Guess-the-Song Party
 
 A multiplayer guess-the-song game. Listen to a short preview clip and race your friends to name the song.
 
