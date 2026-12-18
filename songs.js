@@ -3019,10 +3019,7 @@ abcdefu|GAYLE|2021|en|tiktok|
 Savage Love|Jason Derulo、Jawsh 685|2020|en|tiktok|
 Unholy|Sam Smith、Kim Petras|2022|en|tiktok|
 Smart|LE SSERAFIM|2024|kr|tiktok|
-`;
-
-/* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
-window.MORE_SONGS = `
+# ==== 12/18 原本的「延伸曲目」（冷門池）全部併入主要題庫 ====
 美人計|蔡依林|2009|zh||
 水手怕水|周杰倫|2011|zh||
 騎士精神|蔡依林|2003|zh||
@@ -5178,4 +5175,8 @@ One More Try|5566|2004|zh||
 表面的和平|陳綺貞|2005|zh||
 煙火|陳綺貞|2009|zh||
 小船|陳綺貞|2018|zh||
+`;
+
+/* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
+window.MORE_SONGS = `
 `;

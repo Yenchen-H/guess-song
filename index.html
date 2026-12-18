@@ -440,8 +440,8 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
             <input type="range" id="yTo" aria-label="到哪一年">
           </div>
           <div class="yr-ends small muted"><span id="yMin"></span><span id="yMax"></span></div>
-          <label class="f" for="sPool">題庫範圍</label>
-          <select id="sPool"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
+          <label class="f hidden" for="sPool">題庫範圍</label>
+          <select id="sPool" class="hidden"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
         </details>
       </div>
     </div>
@@ -570,10 +570,10 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18p</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18q</footer>
 </div>
 
-<script src="songs.js?v=202612190005"></script>
+<script src="songs.js?v=202612190015"></script>
 <script type="module">
 /* =========================================================
    1. 設定區：把 Firebase 的設定值貼在這裡
@@ -806,7 +806,7 @@ const MODES = {
 };
 const ANSWERS = { choice: '選擇題', type: '打字', drama: '猜劇名' };
 const DIFFS = { easy: '簡單', normal: '普通', hard: '困難' };
-const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'main', rounds:10, level:1 };
+const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'all', rounds:10, level:1 };
 const LEVELS = 10, LEVEL_SONGS = 5;
 const levelTarget = L => 2400 + (L - 1) * 200;          // 第 1 關 2400 分，每關多 200
 const survivalClip = n => Math.max(2, 11 - n);           // 生存模式：第 1 題播 10 秒，之後每題少 1 秒，最少 2 秒
@@ -1406,7 +1406,9 @@ $('gTypeForm').addEventListener('submit', e => {
    ========================================================= */
 const songKey = s => s.title + '|' + s.artist;
 const recentList = () => { try { return JSON.parse(localStorage.getItem('gs_recent')) || []; } catch (e) { return []; } };
-function markRecent(s){ const k = songKey(s); const l = recentList().filter(x => x !== k); l.push(k); localStorage.setItem('gs_recent', JSON.stringify(l.slice(-600))); }
+/* 每首歌在這台裝置出現過幾次：出題時先抽出現次數最少的，讓每首歌輪得比較平均 */
+const playCounts = () => { try { return JSON.parse(localStorage.getItem('gs_plays')) || {}; } catch (e) { return {}; } };
+function markRecent(s){ const k = songKey(s); try { const c = playCounts(); c[k] = (c[k] || 0) + 1; localStorage.setItem('gs_plays', JSON.stringify(c)); } catch (e) {} const l = recentList().filter(x => x !== k); l.push(k); localStorage.setItem('gs_recent', JSON.stringify(l.slice(-600))); }
 function seeded(str){ let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
 function seededShuffle(a, seed){ const rnd = seeded(seed); a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -1447,7 +1449,12 @@ async function nextRound(){
   if (!queue.length) {
     queue = (st.seed ? seededShuffle(pool.map(s => s.id), st.seed) : shuffle(pool.map(s => s.id))).filter(id => !played.includes(id));
     // 最近玩過的歌排到最後面，減少重複
-    if (!st.seed) { const rec = new Set(recentList()); queue = [...queue.filter(id => !rec.has(songKey(BANK[id]))), ...queue.filter(id => rec.has(songKey(BANK[id])))]; }
+    // 平衡出現次數：沒出過的歌先出，出過越多次的排越後面（同次數的隨機）；最近 600 首內出過的再往後放
+    if (!st.seed) {
+      const cnt = playCounts(), rec = new Map(recentList().map((k, i, a) => [k, a.length - i]));
+      const w = id => { const k = songKey(BANK[id]); return (cnt[k] || 0) * 1000 + (rec.has(k) ? 600 - rec.get(k) : -1); };
+      queue = queue.map((id, i) => [id, w(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
+    }
   }
   let found = null, tries = 0;
   netFails = 0;
