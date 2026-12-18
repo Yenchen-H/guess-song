@@ -570,7 +570,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18r</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18s</footer>
 </div>
 
 <script src="songs.js?v=202612190015"></script>
@@ -895,11 +895,26 @@ async function enterRoom(code, create, settings){
   }
   roomCode = code;
   if (create) {
-    await net.set(`rooms/${code}`, { host: pid, owner: pid, name: solo ? null : nick() + ' 的房間', status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
+    await net.set(`rooms/${code}`, { host: pid, owner: pid, ownerUid: uid, name: solo ? null : nick() + ' 的房間', status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
   }
   const mine = create ? null : await net.get(rp('players/' + pid));
-  if (mine) await net.update(rp('players/' + pid), { off: null });
-  else await net.set(rp('players/' + pid), { name: nick(), score: 0, joined: net.now() });
+  if (mine) await net.update(rp('players/' + pid), { off: null, uid });
+  else {
+    // 同一支手機關掉頁面再回來（分頁 id 會變）：認得是同一個人，把原本的分數、房主身分接回來，不會多出一個分身
+    const r1 = create ? null : await net.get(`rooms/${code}`);
+    const old = Object.entries(r1?.players || {}).find(([id, p]) => p.uid === uid && id !== pid);
+    const me = { ...(old ? old[1] : {}), name: old && old[1].name ? old[1].name : nick(), uid, off: null, joined: old ? old[1].joined : net.now() };
+    if (me.score == null) me.score = 0;
+    await net.set(rp('players/' + pid), me);
+    if (old) {
+      const ups = { [`players/${old[0]}`]: null };
+      if (r1.host === old[0]) ups.host = pid;
+      if (r1.ownerUid === uid) ups.owner = pid;
+      if (r1.owner === old[0]) ups.owner = pid;
+      if (r1.answers && r1.answers[old[0]]) { ups[`answers/${pid}`] = r1.answers[old[0]]; ups[`answers/${old[0]}`] = null; }
+      await net.update(`rooms/${code}`, ups);
+    }
+  }
   unpresence && unpresence(); unpresence = net.presence(rp('players/' + pid)) || null;
   if (!solo) { history.replaceState(null, '', '?room=' + code); localStorage.setItem('gs_lastroom_' + pid, JSON.stringify({ code, pid, at: Date.now() })); }
   unwatch && unwatch();
@@ -1051,10 +1066,10 @@ function renderPlayers(el, withAnswer){
 
 function render(){
   if (!room) { if (roomCode) { toast('房間已關閉'); leaveRoom(); } return; }
-  if (!room.players || !room.players[pid]) { net.set(rp('players/' + pid), { name: nick(), score: 0, joined: net.now() }); return; }
+  if (!room.players || !room.players[pid]) { net.set(rp('players/' + pid), { name: nick(), uid, score: 0, joined: net.now() }); return; }
   if (room.players[pid].off) net.update(rp('players/' + pid), { off: null });
   const hp = room.players[room.host];
-  if (room.owner === pid && room.host !== pid) net.update(`rooms/${roomCode}`, { host: pid });   // 開房的人回來，房主還給他
+  if ((room.owner === pid || (room.ownerUid === uid && !(room.players[room.owner] && !room.players[room.owner].off))) && room.host !== pid) net.update(`rooms/${roomCode}`, { host: pid });   // 開房的人回來，房主還給他
   else if (!hp || hp.off) {   // 房主斷線：先交給在線上的第一個人，避免遊戲卡住
     const first = Object.entries(room.players).filter(([, p]) => !p.off).sort((a, b) => a[1].joined - b[1].joined)[0];
     if (first && first[0] === pid && room.host !== pid) net.update(`rooms/${roomCode}`, { host: pid });
@@ -1653,6 +1668,11 @@ if (!FIREBASE_CONFIG.databaseURL) {
     getNet(false).then(n => n.get(`rooms/${code}`)).then(r => {
       if (!r) return;
       $('jName').textContent = r.name || '';
+      if (Object.values(r.players || {}).some(p => p.uid === uid) || r.ownerUid === uid) {
+        // 同一支手機回到自己的房間：不用再填暱稱，直接回去
+        $('nick').value = localStorage.getItem('gs_nick') || '';
+        solo = false; cfg.mode = 'battle'; enterRoom(code, false); return;
+      }
       const ps = Object.values(r.players || {}).filter(p => p.name && !p.screen).sort((a, b) => a.joined - b.joined);
       $('jWho').textContent = ps.length ? `房間裡已經有 ${ps.length} 人：` + ps.map(p => p.name).join('、') : '';
     }).catch(() => {});
