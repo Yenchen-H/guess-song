@@ -1036,7 +1036,7 @@ function renderGame(){
     $('gDisc').classList.remove('spin');
     $('gDisc').innerHTML = r.art ? `<img src="${esc(r.art)}" alt="">` : '<span></span>'.repeat(6);
     if (st.answer === 'type') $('gAnswer').classList.add('hidden');
-    if (audio.paused && r.clip) { try { audio.currentTime = r.offset || 0; audio.play().catch(() => {}); } catch (e) {} }
+    audio.pause();
     const s = BANK[r.id];
     const mine = screen ? '' : myAns ? (myAns.correct ? `<div class="big ok">答對了！+${myAns.pts}</div>` : `<div class="big no">答錯了</div>`) : `<div class="big muted">沒有作答</div>`;
     $('gReveal').innerHTML = `${mine}<h3>${esc(s.title)}</h3><div>${esc(s.artist)}${s.year ? '・' + s.year : ''}</div>${s.work ? `<div class="muted small">${esc(s.work.replace(':', '：'))}</div>` : ''}${r.url ? `<a class="am" href="${esc(r.url)}" target="_blank" rel="noopener">在 Apple Music 聽完整版 ↗</a>` : ''}`;
@@ -1063,7 +1063,7 @@ function tickUI(){
     else {
       const left = Math.max(0, r.endAt - now), sec = Math.ceil(left / 1000);
       if (now - r.startAt < 400) tickBeep('go', 1320, 300);
-      else if (sec <= 5 && sec > 0) tickBeep('end' + sec, sec === 1 ? 1320 : 1046, 90);
+      else if (sec <= 5 && sec > 0 && !(room.answers || {})[pid]) tickBeep('end' + sec, sec === 1 ? 1320 : 1046, 90);
       $('gBar').style.transform = `scaleX(${left / (r.endAt - r.startAt)})`;
       $('gStatus').textContent = (room.answers || {})[pid] ? (solo ? '' : '已作答，等其他人…') : `剩 ${sec} 秒`;
     }
@@ -1121,6 +1121,7 @@ function submitAnswer(data){
   if (!r || room.status !== 'playing' || (room.answers || {})[pid] || room.players[pid].screen) return;
   if (net.now() < r.startAt) { toast('音樂還沒開始'); return; }
   net.set(rp('answers/' + pid), { ...data, pts: data.correct ? points(r, room.settings) : 0, at: net.now() });
+  clearTimeout(clipTimer); audio.pause();   // 作答後音樂馬上停
 }
 $('gOpts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b) return;
@@ -1287,7 +1288,7 @@ $('bShareRes').onclick = async () => {
   const txt = `${head}\n${marks}\n${me.score || 0} 分\n${location.origin + location.pathname}`;
   try { await navigator.clipboard.writeText(txt); toast('已複製成績，可以貼到 LINE'); } catch (e) { prompt('複製成績', txt); }
 };
-$('bReplay').onclick = () => { unlockAudio(); if (room?.round && room.status !== 'end') playRound(room.round, lastRoundKey); };
+$('bReplay').onclick = () => { unlockAudio(); if (room?.round && room.status === 'playing' && !(room.answers || {})[pid]) playRound(room.round, lastRoundKey); };
 
 /* ---------- 啟動 ---------- */
 $('nick').value = localStorage.getItem('gs_nick') || '';
