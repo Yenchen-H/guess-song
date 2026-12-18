@@ -199,6 +199,46 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .pill{display:inline-block;padding:5px 14px;border-radius:99px;border:1.5px solid var(--fieldLine);font-size:13px;opacity:.8;margin-bottom:8px}
 .report{margin-top:6px;font-size:13px;opacity:.75}.report button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 6px}
 @media(max-width:600px){.item{font-size:13px;padding:8px 2px}}
+.gright{display:flex;align-items:center;gap:12px}
+.gscore{font:900 30px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--accent)}
+#gNextWrap .next{width:100%;margin:14px 0 0}
+#gNextWrap .keys{margin-top:6px;text-align:center}
+.reveal{margin:4px 0 2px}
+#bReplay{display:block;margin:6px auto 0;font-size:13px}
+/* 手機直式：整個遊戲畫面一頁放得下（唱片 → 答案 → 選項 → 下一首） */
+@media(max-width:600px){
+  body.ingame .top{display:none}
+  body.ingame .wrap{padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:12px}
+  .game .stage{padding:12px 12px 8px;margin-bottom:0}
+  .gscore{font-size:24px}
+  .volbtn{min-height:34px;padding:4px 10px;font-size:13px}
+  .qno{font-size:15px}.ginfo{font-size:12px;min-height:0}
+  .timer{height:6px;margin:8px 0 8px}
+  .speed{margin:0 auto 4px;padding:4px 12px;font-size:12px}
+  .game .deck{background:none!important;box-shadow:none!important;aspect-ratio:1;width:min(52vw,24vh)!important;margin:6px auto 4px}
+  .game .deck .arm,.game .deck .knob{display:none}
+  .game .platter{left:7%;top:7%;width:86%;background:#1b1b1b;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  #gStatus{font-size:13px;min-height:1.3em}
+  #gStatus:empty{min-height:0}
+  .reveal .big{font-size:14px}.reveal h3{font-size:22px;margin:2px 0 0}.reveal>div{font-size:13px}
+  .reveal .lb{margin-top:8px}.reveal .lb-r{padding:4px 8px;font-size:13px}
+  .report{margin-top:2px;font-size:12px}
+  .opts{gap:6px;margin-top:8px}
+  .opt{min-height:52px;padding:6px 4px!important}
+  .opt b{font-size:15px!important;line-height:1.25}
+  .cliprow{margin-top:6px}.cliprow .btn{min-height:44px;padding:4px}
+  .items{margin-top:6px;gap:6px}.item{min-height:38px;padding:4px 2px}
+  #gNextWrap .next{margin-top:10px;padding:12px}
+  #gNextWrap .keys{display:none}
+  #bReplay{min-height:32px;margin-top:2px}
+}
+@media(max-width:600px) and (max-height:620px){
+  .game .deck{width:min(40vw,18vh)!important;margin:2px auto}
+  .opt{min-height:44px}
+  .timer{margin:6px 0}
+  .opt b{font-size:14px!important}
+  .reveal>div{font-size:12px}
+}
 .end-big{font:900 44px/1.1 var(--font);margin:4px 0;color:var(--accent)}
 .songs{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .songs div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--fieldLine)}
@@ -426,11 +466,12 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     <div class="game">
       <div class="card stage">
         <div class="ghead"><div><div class="qno" id="gNo"></div><div class="ginfo" id="gInfo"></div></div>
-          <button class="volbtn hidden" id="bVol" aria-label="音量">🔊 <span>100%</span></button></div>
+          <div class="gright"><button class="volbtn hidden" id="bVol" aria-label="音量">🔊 <span>100%</span></button><b class="gscore" id="gScore"></b></div></div>
         <div class="timer"><i id="gBar"></i></div>
         <div class="speed hidden" id="gSpeed">⚡ <b>極速題</b> 片段只播 5 秒，分數 ×1.5</div>
         <div class="deck"><div class="platter"><div class="disc" id="gDisc"></div></div><div class="arm"></div><div class="knob"></div></div>
         <div id="gStatus" class="muted"></div>
+        <div id="gReveal" class="reveal hidden"></div>
         <div id="gAnswer">
           <div class="opts" id="gOpts"></div>
           <form id="gTypeForm" class="row hidden" style="margin-top:8px">
@@ -448,10 +489,8 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
             <button class="item" data-k="skip">↻ 換一首 <i>1</i></button>
           </div>
         </div>
-        <div id="gReveal" class="reveal hidden"></div>
-        <div class="row" style="justify-content:center;margin-top:14px">
-          <button class="btn ghost small" id="bReplay">聽不到聲音？點這裡</button>
-        </div>
+        <div id="gNextWrap"></div>
+        <button class="linkbtn" id="bReplay">沒聲音？點這裡</button>
       </div>
       <div class="card" id="gSide">
         <h2>分數</h2>
@@ -485,7 +524,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18h</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18i</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -1000,9 +1039,9 @@ function roundLabel(st, n){
 }
 function renderInfo(st){
   const me = room.players[pid] || {};
+  $('gScore').textContent = me.screen ? '' : (me.score || 0).toLocaleString();
   if (st.mode === 'survival') $('gInfo').innerHTML = `<span class="life">${'♥'.repeat(Math.max(0, room.lives))}${'♡'.repeat(Math.max(0, 3 - room.lives))}</span> ・ 這題播 ${room.round ? room.round.clip : survivalClip(1)} 秒`;
-  else if (st.mode === 'levels') $('gInfo').textContent = `目標 ${st.target} 分 ・ 目前 ${me.score || 0} 分`;
-  else if (solo) $('gInfo').textContent = `目前 ${me.score || 0} 分`;
+  else if (st.mode === 'levels') $('gInfo').textContent = `目標 ${st.target} 分`;
   else $('gInfo').textContent = '';
   if ((me.streak || 0) >= 2) $('gInfo').insertAdjacentHTML('beforeend', ` <span class="combo">${me.streak} 連擊 ・ ×${comboMult(me.streak).toFixed(1)}</span>`);
 }
@@ -1032,7 +1071,7 @@ function renderGame(){
   if (key !== lastRoundKey) {
     lastRoundKey = key; lastBeep = null; markRecent(BANK[r.id]);
     clipState = { key, len: r.clip || 0, slow: false, free: false }; cutSet = new Set(); cutKey = key;
-    $('gReveal').classList.add('hidden');
+    $('gReveal').classList.add('hidden'); $('gNextWrap').innerHTML = '';
     $('gAnswer').classList.remove('hidden');
     $('gDisc').innerHTML = '<span></span>'.repeat(6); $('gDisc').classList.add('spin');
     $('gTypeMsg').textContent = '';
@@ -1068,6 +1107,7 @@ function renderGame(){
 
   // 極速題標示、片段按鈕、道具
   $('gSpeed').classList.toggle('hidden', !r.speed);
+  $('bReplay').classList.toggle('hidden', room.status !== 'playing' || !!myAns);
   const canAct = room.status === 'playing' && !myAns && !screen;
   const len = clipLen(r);
   $('gClipRow').classList.toggle('hidden', !r.clip || !canAct);
@@ -1099,7 +1139,7 @@ function renderGame(){
       }).join('') + '</div>');
     }
     $('gReveal').insertAdjacentHTML('beforeend', `<div class="report">片段有問題？<button data-why="${st.clip === 'chorus' ? 'not-chorus' : 'bad-clip'}">${st.clip === 'chorus' ? '不是副歌' : '片段不好猜'}</button>・<button data-why="wrong-song">放錯歌</button></div>`);
-    if (solo) $('gReveal').insertAdjacentHTML('beforeend', `<button class="btn go next" id="bNext">${(room.played || []).length >= st.rounds && st.mode !== 'survival' ? '看結果' : '下一首'} →</button><div class="keys small muted">鍵盤：1–9 選答案 ・ 空白鍵 重播 ・ Enter 下一首</div>`);
+    if (solo) $('gNextWrap').innerHTML = (`<button class="btn go next" id="bNext">${(room.played || []).length >= st.rounds && st.mode !== 'survival' ? '看結果' : '下一首'} →</button><div class="keys small muted">鍵盤：1–9 選答案 ・ 空白鍵 重播 ・ Enter 下一首</div>`);
     $('gReveal').classList.remove('hidden');
     $('gStatus').textContent = '';
   }
