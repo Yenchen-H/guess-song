@@ -570,7 +570,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18l</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18m</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -876,6 +876,11 @@ let fbNet = null;   // 每日挑戰排行榜一定走 Firebase
 async function cloud(){ if (!FIREBASE_CONFIG.databaseURL) return null; if (!fbNet) fbNet = FirebaseNet(FIREBASE_CONFIG); return fbNet; }
 
 let unpresence = null;
+/* Firebase 不會存「空陣列」（例如沒選主題 themes:[]），讀回來會變成不存在，這裡補回去，不然畫面會壞掉 */
+function fixRoom(r){
+  if (r && r.settings) for (const k of ['langs', 'themes', 'artists']) if (!Array.isArray(r.settings[k])) r.settings[k] = r.settings[k] ? Object.values(r.settings[k]) : [];
+  return r;
+}
 async function enterRoom(code, create, settings){
   unlockAudio();
   localStorage.setItem('gs_nick', $('nick').value.trim());
@@ -898,7 +903,7 @@ async function enterRoom(code, create, settings){
   unpresence && unpresence(); unpresence = net.presence(rp('players/' + pid)) || null;
   if (!solo) { history.replaceState(null, '', '?room=' + code); localStorage.setItem('gs_lastroom_' + pid, JSON.stringify({ code, pid, at: Date.now() })); }
   unwatch && unwatch();
-  unwatch = net.watch(`rooms/${code}`, r => { room = r; render(); });
+  unwatch = net.watch(`rooms/${code}`, r => { room = fixRoom(r); render(); });
   clearInterval(hostTimer); hostTimer = setInterval(hostTick, 300);
   return true;
 }
