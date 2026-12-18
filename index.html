@@ -169,6 +169,7 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .songs{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .songs div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--fieldLine)}
 .songs .ok,.songs .no{font-weight:700}
+.songs div{align-items:center}.songs .sr{display:flex;align-items:center;gap:12px;flex:none}.songs .am{font-size:13px}
 /* 邀請、等待室、排行榜 */
 .joincard{max-width:440px;margin:6vh auto;text-align:center}
 .joincard .code{font-size:56px;margin:4px 0 8px}
@@ -437,7 +438,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18e</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18f</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -1084,7 +1085,8 @@ function renderEnd(){
   $('eSongs').innerHTML = (room.played || []).map((id, i) => {
     const s = BANK[id], l = log[i]; if (!s) return '';
     const mark = solo && l ? (l.ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span>') : '';
-    return `<div><span>${i + 1}. ${esc(s.title)} — ${esc(s.artist)}</span>${mark}</div>`;
+    const url = (room.urls || [])[i] || 'https://music.apple.com/tw/search?term=' + encodeURIComponent(s.title + ' ' + s.artist);
+    return `<div><span>${i + 1}. ${esc(s.title)} — ${esc(s.artist)}</span><span class="sr">${mark}<a class="am" href="${esc(url)}" target="_blank" rel="noopener">Apple Music ↗</a></span></div>`;
   }).join('');
 }
 
@@ -1188,7 +1190,7 @@ async function nextRound(){
   const n = played.length + 1;
   const start = net.now() + 3000;
   await net.update(`rooms/${roomCode}`, {
-    status: 'playing', answers: null, err: null, queue: queue.slice(0, 60), played: [...played, found.id],
+    status: 'playing', answers: null, err: null, queue: queue.slice(0, 60), played: [...played, found.id], urls: [...(room.urls || []), found.url || ''],
     round: { n, id: found.id, preview: found.preview, art: found.art || '', url: found.url || '', options,
       answer: options.findIndex(o => o.id === found.id),
       offset: st.clip === 'random' ? 3 + Math.floor(Math.random() * 15) : 0,
@@ -1257,7 +1259,7 @@ $('bNativeShare').onclick = copyRoomUrl;
 $('lScreen').onchange = () => net.update(rp('players/' + pid), { screen: $('lScreen').checked || null });
 $('bStart').onclick = async () => {
   unlockAudio();
-  const ups = { status: 'starting', played: null, queue: null, round: null, answers: null, err: null, log: null };
+  const ups = { status: 'starting', played: null, urls: null, queue: null, round: null, answers: null, err: null, log: null };
   for (const id of Object.keys(room.players || {})) ups[`players/${id}/score`] = 0;
   await net.update(`rooms/${roomCode}`, ups);
 };
