@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-19
+- **12/19d**: Every mode (not only battle) moves to the next song automatically 2 s after you answer; the Next button is optional.
 - **12/19c**: 十二月的妳 → Taiwanese; added 海島冒險王 (Mandarin) by 滅火器.
 - **12/19b**: Added every 拍謝少年 album track (35 songs total) and 18 more 滅火器 songs (26 total, based on their live best-of setlist). Moved 22 Mandarin songs by 美秀集團, 玖壹壹, and 鄭宜農 out of the Taiwanese pool; 3 滅火器 songs relabelled as Mandarin.
 - **12/19a**: Added 11 Taiwanese songs from my list (e.g. 我甘願重新愛過, 綿綿無絕期, 講袂出喙的情話, 鹹酸苦汫, 寫一條歌，寫你我爾爾, 別人的); 5 others were already in the bank.
