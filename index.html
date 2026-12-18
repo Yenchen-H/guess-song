@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F04E23">
+<meta name="theme-color" content="#1C1F24">
 <title>前奏一響 · 猜歌派對</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -75,10 +75,19 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 :root{--font:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--titleFont:900 30px/1.05 "Noto Sans TC","Microsoft JhengHei",sans-serif;
---bg:#F04E23;--ink:#FFFFFF;--paper:#FFFFFF;--paperInk:#1B1B1B;--field:#F4EFE9;--fieldLine:#E4DCD2;
---accent:#1F3BFF;--accentInk:#fff;--accent2:#FFD23F;--accent2Ink:#1B1B1B;--btn:#1B1B1B;--btnInk:#fff;--good:#14A05A;--bad:#E0312B;--r:18px;--shadow:0 14px 0 -6px #B8361A}
-.top{border-bottom:2px solid #ffffff55}
-.hero-t{color:#fff}.hero-s{color:#fff}
+
+/* ===== 配色：三組都在這裡，改 <html data-pal="..."> 就能切換 ===== */
+--bg:#1C1F24;--ink:#EDE8E1;--paper:#262A31;--paperInk:#EDE8E1;--field:#30353D;--fieldLine:#3D434C;
+--accent:#FF7A59;--accentInk:#1C1F24;--accent2:#E8C25A;--accent2Ink:#1C1F24;--btn:#EDE8E1;--btnInk:#1C1F24;--good:#5CC98A;--bad:#FF6B6B;--r:18px;
+--shadow:0 10px 24px rgba(0,0,0,.35);--sleeve1:#E8C25A;--sleeve2:#5B8DEF;--pop:#FF7A59;--ground:rgba(0,0,0,.35);--line:rgba(255,255,255,.12)}
+:root[data-pal=latte]{--bg:#EFE6DA;--ink:#2B2522;--paper:#FFFBF6;--paperInk:#2B2522;--field:#F3ECE3;--fieldLine:#E2D6C7;
+--accent:#2F6F73;--accentInk:#FFFFFF;--accent2:#E3A64B;--accent2Ink:#2B2522;--btn:#2B2522;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#C8553D;
+--shadow:0 8px 20px rgba(80,60,40,.10);--sleeve1:#E3A64B;--sleeve2:#2F6F73;--pop:#D9694A;--ground:rgba(80,60,40,.15);--line:rgba(43,37,34,.15)}
+:root[data-pal=white]{--bg:#F6F5F2;--ink:#1E1E1E;--paper:#FFFFFF;--paperInk:#1E1E1E;--field:#F0EEEA;--fieldLine:#E2DFD8;
+--accent:#E2583E;--accentInk:#FFFFFF;--accent2:#F2C14E;--accent2Ink:#1E1E1E;--btn:#1E1E1E;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#D23C3C;
+--shadow:0 8px 20px rgba(0,0,0,.06);--sleeve1:#F2C14E;--sleeve2:#3A5BD9;--pop:#E2583E;--ground:rgba(0,0,0,.08);--line:rgba(0,0,0,.1)}
+.top{border-bottom:2px solid var(--line)}
+.hero-t,.hero-s{color:var(--ink)}
 .home .card{margin:0}
 .deck{position:relative;width:min(100%,380px);aspect-ratio:5/4;margin:4px auto 14px;background:linear-gradient(#3A302B,#2B2320);border-radius:22px;box-shadow:inset 0 3px 0 #574a43,0 12px 0 -4px #1a1411}
 .platter{position:absolute;left:6%;top:9%;width:68%;aspect-ratio:1;border-radius:50%;background:#5b5b5b;box-shadow:inset 0 2px 0 #7a7a7a}
@@ -90,14 +99,12 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 @keyframes rot{to{transform:rotate(360deg)}}
 .arm{position:absolute;right:9%;top:10%;width:14%;aspect-ratio:1;border-radius:50%;background:#cfcfcf;box-shadow:inset 0 -4px 0 #9d9d9d}
 .arm::after{content:"";position:absolute;left:40%;top:50%;width:9px;height:190%;background:#e6e6e6;border-radius:5px;transform-origin:top center;transform:rotate(22deg);box-shadow:2px 0 0 #a9a9a9}
-.knob{position:absolute;right:10%;bottom:12%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 0 -3px 0 #0003}
-.opt{background:#fff;box-shadow:inset 0 0 0 2px var(--fieldLine);padding-left:64px;position:relative}
-.opt::before{content:"";position:absolute;left:12px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:6px;background:var(--c,#FFD23F);box-shadow:inset 0 0 0 9px #0001}
-.opt:nth-child(2){--c:#1F3BFF}.opt:nth-child(3){--c:#F04E23}.opt:nth-child(4){--c:#1B1B1B}.opt:nth-child(5){--c:#14A05A}.opt:nth-child(6){--c:#FF8FB1}.opt:nth-child(7){--c:#7A4DFF}.opt:nth-child(8){--c:#00B3C7}.opt:nth-child(9){--c:#8C5A3C}
+.knob{position:absolute;right:10%;bottom:12%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--pop);box-shadow:inset 0 -3px 0 #0003}
+.opt{background:var(--field);box-shadow:inset 0 0 0 2px var(--fieldLine)}
 .opts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:600px){.deck{width:min(100%,250px)}}
 @media(max-width:600px){.opts{gap:6px}.opt{padding:10px 6px 8px!important;text-align:center;min-height:0}.opt::before{position:static!important;display:block;margin:0 auto 6px!important;width:28px!important;height:28px!important}.opt b{font-size:14px}.opt span{font-size:12px}}
-.notice{background:#00000022;color:#fff}
+.notice{background:var(--paper);color:var(--paperInk)}
 .art .rec{transform-box:view-box;transform-origin:175px 218px;animation:rot 6s linear infinite}/* ===== 首頁：玩法與設定 ===== */
 .modes{display:flex;flex-direction:column;gap:6px;margin:0}
 .modes h2{margin-bottom:4px}
@@ -105,7 +112,7 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 .mode{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:0 10px;min-height:56px;padding:10px 14px;border:0;border-radius:12px;background:var(--field);color:var(--paperInk);cursor:pointer}
 .mode b{font-size:17px}.mode span{grid-column:1;font-size:13px;opacity:.7}
 .mode em{grid-row:1/3;grid-column:2;font-style:normal;font-size:12px;font-weight:700;color:var(--accent)}
-.mode.on{background:var(--paperInk);color:#fff}.mode.on em{color:var(--accent2)}
+.mode.on{background:var(--paperInk);color:var(--paper)}.mode.on em{color:var(--accent2)}
 .mode:focus-visible,.tab:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #setCard h2{margin-top:22px}#setCard>div>h2:first-child{margin-top:0}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--fieldLine);margin-bottom:12px}
@@ -117,13 +124,13 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .seg button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 14px;min-height:56px;border:0;border-radius:12px;background:var(--field);box-shadow:inset 0 0 0 2px var(--fieldLine);cursor:pointer;color:var(--paperInk)}
 .seg button span{font-size:12px;opacity:.7}
-.seg button.on{box-shadow:inset 0 0 0 3px var(--accent);background:#fff}
+.seg button.on{box-shadow:inset 0 0 0 3px var(--accent);background:var(--paper)}
 details#more{margin-top:20px;border-top:2px solid var(--fieldLine);padding-top:8px}
 details#more summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;padding:8px 0;min-height:44px;align-items:center}
 details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
 .bar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-.bar #nick{flex:0 1 180px;background:#fff}
+.bar #nick{flex:0 1 180px;background:var(--paper)}
 .bar .go{flex:1}
 .btn.go{background:var(--accent);color:var(--accentInk);font-size:18px;min-height:52px}
 @media(max-width:560px){.bar{flex-wrap:wrap}.bar #nick{flex:1 1 100%}.bar #bShare{flex:none}}
@@ -159,20 +166,20 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
     </div>
     <div class="home">
       <div class="art"><svg viewBox="0 0 480 380" role="img" aria-label="唱片機插圖">
-<ellipse cx="230" cy="350" rx="210" ry="18" fill="#C23B18"/>
-<g transform="rotate(-8 360 150)"><rect x="270" y="40" width="170" height="170" rx="6" fill="#FFD23F"/><circle cx="355" cy="125" r="52" fill="none" stroke="#1B1B1B" stroke-width="14"/><rect x="270" y="190" width="170" height="20" fill="#E8B92A"/></g>
-<g transform="rotate(6 380 190)"><rect x="300" y="100" width="150" height="150" rx="6" fill="#1F3BFF"/><path d="M300 175h150M375 100v150" stroke="#fff" stroke-width="10"/></g>
+<ellipse cx="230" cy="350" rx="210" ry="18" style="fill:var(--ground)"/>
+<g transform="rotate(-8 360 150)"><rect x="270" y="40" width="170" height="170" rx="6" style="fill:var(--sleeve1)"/><circle cx="355" cy="125" r="52" fill="none" stroke="#1B1B1B" stroke-width="14"/><rect x="270" y="190" width="170" height="20" style="fill:var(--sleeve1);filter:brightness(.9)"/></g>
+<g transform="rotate(6 380 190)"><rect x="300" y="100" width="150" height="150" rx="6" style="fill:var(--sleeve2)"/><path d="M300 175h150M375 100v150" stroke="#fff" stroke-width="10"/></g>
 <rect x="20" y="110" width="400" height="230" rx="22" fill="#2B2320"/><rect x="20" y="110" width="400" height="12" rx="6" fill="#574A43"/>
 <rect x="20" y="300" width="400" height="40" rx="18" fill="#1E1815"/>
 <circle cx="175" cy="220" r="104" fill="#5B5B5B"/><circle cx="175" cy="216" r="104" fill="#6B6B6B"/>
 <g class="rec"><circle cx="175" cy="218" r="96" fill="#151515"/>
 <g fill="none" stroke="#2A2A2A" stroke-width="2"><circle cx="175" cy="218" r="86"/><circle cx="175" cy="218" r="76"/><circle cx="175" cy="218" r="66"/><circle cx="175" cy="218" r="56"/><circle cx="175" cy="218" r="46"/></g>
 <path d="M115 160a86 86 0 0 1 60-28" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-linecap="round"/>
-<circle cx="175" cy="218" r="32" fill="#FFD23F"/><path d="M175 186a32 32 0 0 1 32 32h-32z" fill="#1F3BFF"/><circle cx="175" cy="218" r="5" fill="#ddd"/></g>
+<circle cx="175" cy="218" r="32" style="fill:var(--sleeve1)"/><path d="M175 186a32 32 0 0 1 32 32h-32z" style="fill:var(--sleeve2)"/><circle cx="175" cy="218" r="5" fill="#ddd"/></g>
 <circle cx="360" cy="150" r="24" fill="#CFCFCF"/><circle cx="360" cy="146" r="24" fill="#E6E6E6"/>
 <path d="M360 150 L330 250 L262 276" stroke="#E6E6E6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="246" y="266" width="26" height="18" rx="3" fill="#F04E23" transform="rotate(-18 259 275)"/>
-<circle cx="380" cy="270" r="16" fill="#F04E23"/><circle cx="380" cy="267" r="16" fill="#FF6A42"/>
+<rect x="246" y="266" width="26" height="18" rx="3" style="fill:var(--pop)" transform="rotate(-18 259 275)"/>
+<circle cx="380" cy="270" r="16" style="fill:var(--pop);filter:brightness(.85)"/><circle cx="380" cy="267" r="16" style="fill:var(--pop)"/>
 </svg></div>
       <div>
         <p class="hero-t">聽前奏，搶答歌名</p>
