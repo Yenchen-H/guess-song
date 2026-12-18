@@ -65,12 +65,15 @@
        },
        "daily": {
          "$date": { ".read": true, "$uid": { ".write": true } }
+       },
+       "reports": {
+         "$id": { ".write": "!data.exists()" }
        }
      }
    }
    ```
 
-   這樣只開放 `rooms`（房間）和 `daily`（每日挑戰排行榜）讓玩家讀寫，資料庫其他地方保持鎖住。
+   這樣只開放 `rooms`（房間）和 `daily`（每日挑戰排行榜）讓玩家讀寫；`reports` 是玩家按「片段有問題」的回報，只能新增、不能讀，你到 Firebase 主控台的 Data 分頁就看得到。資料庫其他地方保持鎖住。
 
 2. **設定**：打開 `index.html`，把 `FIREBASE_CONFIG` 裡的 `databaseURL` 換成你自己的資料庫網址。`databaseURL` 留空時，遊戲會進入「本機測試模式」，只能在同一個瀏覽器開多個分頁模擬多人。
 
