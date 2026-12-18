@@ -161,6 +161,38 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .songs{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .songs div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--fieldLine)}
 .songs .ok,.songs .no{font-weight:700}
+/* ===== 手機、平板相容性 ===== */
+button,.chip,.mode,.tab,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.wrap{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+/* 遊戲畫面：唱片機依螢幕高度縮小，讓選項不用捲動就看得到 */
+.deck{width:min(100%,380px,calc(24vh * 1.25))!important}
+@media(max-width:600px){
+  .bar{flex-wrap:nowrap;gap:8px}
+  .bar #nick{flex:0 0 96px;min-width:0;padding:10px}
+  .bar #bShare{padding:10px 12px}
+  .bar .go{padding:10px 12px}
+  .gm{display:none}
+  .top{padding:12px 0}
+  h1{font-size:24px}
+  .stage{padding:14px}
+  .timer{margin:6px 0 10px}
+  #gStatus{font-size:14px}
+}
+@media(max-height:500px){
+  .top{padding:8px 0}
+  .game .stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;text-align:left;align-items:start}
+  .game .stage>*{grid-column:2}
+  .game .stage .deck{grid-column:1;grid-row:1/span 6;width:calc(42vh * 1.25)!important;margin:0}
+  body.ingame .top{display:none}
+  .game .stage{padding:12px}
+  .opts{gap:6px!important;margin-top:6px}
+  .opt{min-height:40px!important;padding:6px!important}
+  .opt b{font-size:14px}
+  .ginfo{font-size:13px}
+  .timer{margin:4px 0 6px}
+}
+body.ingame #modeNotice,body.ingame footer{display:none!important}
 </style>
 </head>
 <body>
@@ -261,7 +293,7 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
           </div>
           <div class="grid4">
             <div><label class="f" for="sChoices">選項數</label><select id="sChoices"><option value="4">4 選 1</option><option value="6">6 選 1</option><option value="9">9 選 1</option></select></div>
-            <div><label class="f" for="sSecs">每題秒數</label><select id="sSecs"><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></div>
+            <div><label class="f" for="sSecs">每題秒數</label><select id="sSecs"><option value="3">3 秒</option><option value="5">5 秒</option><option value="7">7 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></div>
             <div id="roundsBox"><label class="f" for="sRounds">題數（好友對戰）</label><select id="sRounds"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
           </div>
           <label class="f" for="yFrom">年份 <b id="yLabel"></b></label>
@@ -549,6 +581,8 @@ function beep(freq, ms){
   o.connect(g).connect(actx.destination); o.start(t); o.stop(t + ms / 1000);
 }
 function unlockAudio(){
+  // iPhone 靜音鍵開著時，讓嗶聲照樣跟音樂一起出聲（Safari 16.4 以上支援）
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
   if (unlocked) return; unlocked = true;
   audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=';
@@ -622,7 +656,7 @@ function renderHostMsg(){ if (room && !room.round && room.status === 'starting')
 audio.addEventListener('error', () => { if (unlocked && audio.src.startsWith('http')) toast('這首歌的試聽檔載入失敗'); });
 
 let curView = 'vHome';
-function show(v){ if (v === curView) return; curView = v; ['vHome','vLobby','vGame','vEnd'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
+function show(v){ if (v === curView) return; curView = v; document.body.classList.toggle('ingame', v === 'vGame'); ['vHome','vLobby','vGame','vEnd'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
 function nick(){ return ($('nick').value.trim() || '玩家' + uid.slice(-3)).slice(0, 12); }
 function newCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; return Array.from({length:4}, () => A[Math.floor(Math.random() * A.length)]).join(''); }
 const isHost = () => room && room.host === pid;
@@ -702,7 +736,7 @@ function renderHome(){
   $('sChoices').disabled = cfg.answer === 'type';
   renderYears();
   $('moreSum').textContent = `${DIFFS[cfg.diff]} ・ ${cfg.answer === 'type' ? '打字' : cfg.choices + ' 選 1'} ・ ${cfg.secs} 秒 ・ ${yearText(cfg)}`;
-  $('bGo').textContent = m === 'battle' ? '建立房間' : `▶ 開始・${MODES[m].name}${m === 'levels' ? ' 第 ' + cfg.level + ' 關' : ''}`;
+  $('bGo').innerHTML = m === 'battle' ? '建立房間' : `▶ 開始<span class="gm">・${MODES[m].name}${m === 'levels' ? ' 第 ' + cfg.level + ' 關' : ''}</span>`;
   $('bGo').disabled = m !== 'daily' && n < 10;
   saveCfg();
 }
