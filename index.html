@@ -44,6 +44,14 @@ input[type=text]:focus,select:focus{border-color:var(--accent)}
 .rank .player>span{flex:1}
 .ok{color:var(--good)}.no{color:var(--bad)}
 .hidden{display:none!important}
+.phead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 8px;padding-top:14px;border-top:1px dashed var(--line, rgba(0,0,0,.15))}
+.phead b{font-size:17px}.phead span{font-size:13px;opacity:.7}
+.lp .player{padding:12px 14px;font-size:16px}
+.lp .pl{display:flex;align-items:center;gap:10px;min-width:0}
+.lp .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--accent);color:#fff}
+.lp .crown{font-size:18px;line-height:1}
+.lp .you{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--accent);color:#fff}
+.lp .pending{opacity:.55;border:1.5px dashed currentColor;background:transparent;justify-content:center;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9}
 .notice{border-radius:var(--r);padding:10px 14px;font-size:14px;margin-bottom:18px;background:var(--paper);color:var(--paperInk)}
 footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
@@ -352,21 +360,18 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
   <section id="vLobby" class="hidden">
     <div class="grid2 lobby">
       <div>
-        <div class="card">
+        <div class="card lobbycard">
           <div class="muted small">好友對戰 ・ 房號</div>
           <div class="code big" id="lCode"></div>
-          <p class="small muted" style="margin:4px 0 14px">把連結傳給朋友，他們點開輸入暱稱就會進到這裡。</p>
-          <button class="btn go" id="bCopy" style="width:100%">邀請朋友（複製連結）</button>
+          <button class="btn go" id="bCopy" style="width:100%;margin-top:10px">邀請朋友（複製連結）</button>
           <button class="btn ghost hidden" id="bNativeShare" style="width:100%;margin-top:8px">用 LINE 或其他 App 分享</button>
-          <div class="row" style="margin-top:8px">
+          <div class="phead"><b>玩家</b><span id="pCount"></span></div>
+          <div class="players lp" id="lPlayers"></div>
+          <div class="row" style="margin-top:14px">
             <button class="btn" id="bStart" style="flex:1">開始遊戲</button>
             <button class="btn ghost" id="bLeave">離開</button>
           </div>
-          <p class="muted small" id="waitHost"></p>
-        </div>
-        <div class="card">
-          <h2>玩家 <span class="muted small" id="pCount"></span></h2>
-          <div class="players" id="lPlayers"></div>
+          <p class="muted small" id="waitHost" style="text-align:center"></p>
           <label class="chk"><input type="checkbox" id="lScreen"> 這台當主持螢幕（投到電視，不參加作答）</label>
         </div>
       </div>
@@ -432,10 +437,10 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18b</footer>
 </div>
 
-<script src="songs.js"></script>
+<script src="songs.js?v=202612180946"></script>
 <script type="module">
 /* =========================================================
    1. 設定區：把 Firebase 的設定值貼在這裡
@@ -614,6 +619,13 @@ async function findPreview(song){
    6. 播放器（同一個 audio 元素，第一次點按鈕時先解鎖）
    ========================================================= */
 const audio = new Audio(); audio.preload = 'auto';
+/* 保險：已經作答、或不在作答時間，只要音樂又開始播（手機上 play() 有時會晚一步才生效）就立刻停掉 */
+function shouldBeSilent(){
+  if (!room || !room.round) return false;
+  return room.status !== 'playing' || !!(room.answers || {})[pid] || answeredKey === lastRoundKey;
+}
+let answeredKey = null;
+['play', 'playing', 'timeupdate'].forEach(ev => audio.addEventListener(ev, () => { if (!audio.paused && shouldBeSilent()) audio.pause(); }));
 let unlocked = false;
 /* 倒數嗶聲：用瀏覽器內建的合成器發出「滴」一聲，不用額外音檔 */
 let actx = null;
@@ -891,13 +903,25 @@ function render(){
   else renderGame();
 }
 
+let seenPlayers = null, seenRoom = null;
+function joinToasts(ps){
+  if (seenRoom !== roomCode) { seenRoom = roomCode; seenPlayers = new Set(ps.map(p => p.id)); return; }
+  ps.forEach(p => { if (!seenPlayers.has(p.id) && p.id !== pid) toast(`${p.name} 加入了`); seenPlayers.add(p.id); });
+}
+function renderLobbyPlayers(ps){
+  $('lPlayers').innerHTML = ps.map(p => {
+    const host = p.id === room.host, me = p.id === pid;
+    return `<div class="player ${me ? 'me' : ''}"><span class="pl"><span class="av">${esc([...(p.name || '?')][0])}</span>${host ? '<span class="crown" title="房主">👑</span>' : ''}<span>${esc(p.name)}</span>${me ? '<span class="you">你</span>' : ''}</span>${host ? '<span class="tag">房主</span>' : ''}</div>`;
+  }).join('') + (ps.length < 2 ? '<div class="player pending">等朋友點連結加入…</div>' : '');
+}
 function renderLobby(){
   show('vLobby');
   $('lCode').textContent = roomCode;
   $('lSum').textContent = sumText(room.settings);
   $('lScreen').checked = !!room.players[pid].screen;
   const ps = playersSorted();
-  $('pCount').textContent = `（${ps.length} / ${MAX_PLAYERS} 人）`;
+  $('pCount').textContent = `${ps.length} 人 ・ 上限 ${MAX_PLAYERS} 人`;
+  joinToasts(ps);
   // 只有房主看得到設定面板；改了會同步給所有人
   const amHost = isHost();
   if (amHost && $('setCard').parentNode !== $('lSetSlot')) {
@@ -907,7 +931,7 @@ function renderLobby(){
   if (!amHost && $('setCard').parentNode === $('lSetSlot')) $('vHome').insertBefore($('setCard'), document.querySelector('#vHome .bar'));
   $('bNativeShare').classList.toggle('hidden', !navigator.share);
   $('lSetHint').textContent = amHost ? '你是房主，可以在下面調整，所有人會同步看到。' : '只有房主可以調整設定。';
-  renderPlayers($('lPlayers'), false);
+  renderLobbyPlayers(ps);
   const host = isHost();
   $('bStart').classList.toggle('hidden', !host);
   $('bStart').disabled = !ps.length;
@@ -947,6 +971,7 @@ function renderGame(){
   renderInfo(st);
   const myAns = (room.answers || {})[pid];
   const screen = !!room.players[pid].screen;
+  if ((myAns || room.status !== 'playing') && !audio.paused) audio.pause();
 
   if (key !== lastRoundKey) {
     lastRoundKey = key; lastBeep = null; markRecent(BANK[r.id]);
@@ -1072,7 +1097,7 @@ function submitAnswer(data){
   if (!r || room.status !== 'playing' || (room.answers || {})[pid] || room.players[pid].screen) return;
   if (net.now() < r.startAt) { toast('音樂還沒開始'); return; }
   net.set(rp('answers/' + pid), { ...data, pts: data.correct ? points(r, room.settings) : 0, at: net.now() });
-  clearTimeout(clipTimer); audio.pause();   // 作答後音樂馬上停
+  answeredKey = lastRoundKey; clearTimeout(clipTimer); audio.pause();   // 作答後音樂馬上停
 }
 $('gOpts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b) return;
