@@ -3019,7 +3019,7 @@ abcdefu|GAYLE|2021|en|tiktok|
 Savage Love|Jason Derulo、Jawsh 685|2020|en|tiktok|
 Unholy|Sam Smith、Kim Petras|2022|en|tiktok|
 Smart|LE SSERAFIM|2024|kr|tiktok|
-# ==== 12/18 原本的「延伸曲目」（冷門池）全部併入主要題庫 ====
+# ---- 12/18 原本的「延伸曲目」（冷門池）全部併入主要題庫 ----
 美人計|蔡依林|2009|zh||
 水手怕水|周杰倫|2011|zh||
 騎士精神|蔡依林|2003|zh||
