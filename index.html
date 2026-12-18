@@ -186,7 +186,7 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .lb-res{font-size:14px;white-space:nowrap}.lb-res small{opacity:.6}
 .lb-s{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:760px){#gSide{display:none!important}}
-.am{display:inline-block;margin-top:8px;font-weight:700;color:var(--accent);text-decoration:none;padding:8px 0;min-height:44px}
+.am{font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap;padding:6px 0}
 .am:hover{text-decoration:underline}
 /* ===== 手機、平板相容性 ===== */
 button,.chip,.mode,.tab,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -437,7 +437,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18d</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18e</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -1016,7 +1016,7 @@ function renderGame(){
     audio.pause();
     const s = BANK[r.id];
     const mine = screen ? '' : myAns ? (myAns.correct ? `<div class="big ok">答對了！+${myAns.pts}</div>` : `<div class="big no">答錯了</div>`) : `<div class="big muted">沒有作答</div>`;
-    $('gReveal').innerHTML = `${mine}<h3>${esc(s.title)}</h3><div>${esc(s.artist)}${s.year ? '・' + s.year : ''}</div>${s.work ? `<div class="muted small">${esc(s.work.replace(':', '：'))}</div>` : ''}${r.url ? `<a class="am" href="${esc(r.url)}" target="_blank" rel="noopener">在 Apple Music 聽完整版 ↗</a>` : ''}`;
+    $('gReveal').innerHTML = `${mine}<h3>${esc(s.title)}</h3><div>${esc(s.artist)}${s.year ? ' ・ ' + s.year : ''}${r.url ? ` ・ <a class="am" href="${esc(r.url)}" target="_blank" rel="noopener">Apple Music 聽完整版 ↗</a>` : ''}</div>${s.work ? `<div class="muted small">${esc(s.work.replace(':', '：'))}</div>` : ''}`;
     if (!solo) {
       const ans = room.answers || {};
       $('gReveal').insertAdjacentHTML('beforeend', '<div class="lb"><div class="lb-h">目前排名</div>' + playersSorted().map((p, i) => {
