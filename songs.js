@@ -101,7 +101,7 @@ Nothing's gonna change my love for you|方大同/Khalil Fong|2009|en||
 接下來如何|Hello Nico|2015|zh||
 在我愛你之前|艾怡良/Eve Ai|2012|zh||
 大齡女子|彭佳慧/Julia Peng|2015|zh||
-曾經瘋狂|滅火器/Fire EX.|2016|zh||
+曾經瘋狂|滅火器/Fire EX.|2016|tw||
 夜空中最亮的星|鄧紫棋/G.E.M.|2016|zh||
 拋物線|蔡健雅/Tanya Chua|2009|zh||
 親愛的|潘瑋柏/Will Pan|2009|zh||
@@ -190,7 +190,7 @@ Love Story|范逸臣/Fan Yi Chen|2006|zh||
 第三人稱|HUSH|2015|zh||
 PILLOWTALK|ZAYN|2016|en||
 同一個答案|HUSH|2015|zh||
-A Man on the Sea|滅火器/Fire EX.|2009|zh||
+A Man on the Sea|滅火器/Fire EX.|2009|tw||
 復刻回憶|薛凱琪/Fiona Sit|2008|yue||
 那年下雪的時候|BY2|2015|zh||
 斷/斷(Duan)|太妃堂toffee|2012|zh||
@@ -321,13 +321,13 @@ Fallin' All in You|Shawn Mendes|2018|en||
 更迭|康士坦的變化球|2020|zh||
 骨力走傱|拍謝少年|2017|tw||
 Room 335|LINION|2018|en||
-無題|拍謝少年|2012|zh||
+無題|拍謝少年|2012|tw||
 台十七|拍謝少年|2012|tw||
-深海的你|拍謝少年|2012|zh||
+深海的你|拍謝少年|2012|tw||
 你愛咱的無仝款|拍謝少年|2021|tw||
 歹勢中年|拍謝少年|2021|tw||
 百百人生/百百人生 (feat. the Huiting 陳惠婷)|拍謝少年|2021|tw||
-山盟|拍謝少年|2021|zh||
+山盟|拍謝少年|2021|tw||
 走建國路回家但後座少ㄌ泥|多多 x 以捷|2021|zh||
 生活袂曉過|美秀集團|2018|tw||
 Aim High|9m88|2019|en||
@@ -346,19 +346,19 @@ FaceTime|Karencici|2018|en||
 藍色的你/藍色的你 (《比悲傷更悲傷的故事》影集版 插曲)|宇宙人|2021|zh||
 我還繞著你在旋轉|宇宙人|2022|zh||
 摔碎/摔碎 (《華燈初上》插曲) [feat. 鳳小岳]|法蘭|2022|zh||
-做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|zh||
+做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|tw||
 想不起你的名字|LINION|2020|zh||
 花園裡的流星雨|Karencici|2021|zh||
 一天/一天 (電視劇《想見你》插曲)|YELLOW黃宣|2019|zh||
-白鯨|美秀集團|2021|zh||
+白鯨|美秀集團|2021|tw||
 SUNSHINE|雲端司機 CLOUDRIVER|2021|zh||
-繼續向前行|滅火器|2016|zh||
+繼續向前行|滅火器|2016|tw||
 Really Slo|Kyl Aries|2019|en||
 nervous|lullaboy|2018|en||
 過分浪漫|ERIKA & WANMEI|2022|zh||
 同個世界/同個世界 (bilibili & Disney《正義的算法》片尾曲)|J.Sheon|2022|zh||
 隔壁/隔壁 (feat. 狗柏)|張伍|2021|zh||
-我要你愛|美秀集團|2021|zh||
+我要你愛|美秀集團|2021|tw||
 Dancing with my phone|HYBS|2021|en||
 後照鏡|怕胖團|2019|zh||
 角色留給你|法蘭|2022|zh||
@@ -401,7 +401,7 @@ Goodbyes/Goodbyes (feat. Young Thug)|Post Malone|2019|en||
 蘇麗珍|方大同|2006|zh||
 入夢|wannasleep|2021|zh||
 才子|熊仔|2022|zh||
-床母記號|美秀集團|2024|zh||
+床母記號|美秀集團|2024|tw||
 關於小熊|蛋堡|2009|zh||
 I Want You|蛋堡|2010|zh||
 一二三|田馥甄|2025|zh||
@@ -418,7 +418,7 @@ blue|Keshi|2019|en||
 大霧|詹宇琦|2013|zh||
 可有可無|佛跳牆|2019|zh||
 跟悲傷結了帳|Gareth.T & 攬佬SKAI ISYOURGOD|2025|zh||
-紙花/紙花 (音樂劇《釧兒》宣傳曲) [feat. 張芳瑜]|美秀集團|2025|zh||
+紙花/紙花 (音樂劇《釧兒》宣傳曲) [feat. 張芳瑜]|美秀集團|2025|tw||
 別說再見|Juice Boy & Tyson Yoshi|2025|zh||
 不在乎|icyball 冰球樂團|2025|zh||
 無慣例的早晨|洪佩瑜|2022|zh||
@@ -453,7 +453,7 @@ The Man Who Can't Be Moved|The Script|2008|en||
 魚|李宜柏PAULYBLEE|2026|zh||
 無路用的人/無路用的人 (feat. 滅火器 & 阿跨面)|馬克SAVAGE.M|2024|tw||
 等無|美秀集團|2026|tw||
-書籤|美秀集團|2026|zh||
+書籤|美秀集團|2026|tw||
 大火車|美秀集團|2026|tw||
 大樹公|青虫 aoi|2020|tw||
 一遍兩遍|8lak 張鈞 & INHON|2026|zh||
@@ -971,11 +971,11 @@ CHANGE|瘦子E.SO|2020|zh|lang-x,rap|
 訣愛|詹雯婷|2022|zh|ost|古裝劇:蒼蘭訣
 眼淚記得你|孫盛希|2022|zh|ost|電影:想見你
 離開的一路上|理想混蛋|2023|zh|indie,rock|
-若月亮沒來/若是月亮還沒來|王宇宙Leto、喬浚丞|2024|zh|tiktok|
+若月亮沒來/若是月亮還沒來|王宇宙Leto、喬浚丞|2024|tw|tiktok|
 I Hate Myself Sometimes|派偉俊、李浩瑋|2024|zh|lang-x|
 一起寂寞|邱鋒澤、艾薇|2024|zh|lang-x|
 都是 weather 你/都是weather你|JOYCE就以斯|2024|zh||
-愛情的大壞蛋|美秀集團|2024|zh|indie,rock|
+愛情的大壞蛋|美秀集團|2024|tw|indie,rock|
 青春紀念冊|可米小子|2002|zh|grad|
 你那麼愛她|李聖傑|2002|zh|ktv,ktv100|
 一個人生活|林凡|2004|zh||
@@ -5175,6 +5175,12 @@ One More Try|5566|2004|zh||
 表面的和平|陳綺貞|2005|zh||
 煙火|陳綺貞|2009|zh||
 小船|陳綺貞|2018|zh||
+# ---- 12/18 台語補充 ----
+雨水我問你|茄子蛋|2018|tw||
+多情兄|新寶島康樂隊|1993|tw|ktv|
+虧欠|龍千玉|1999|tw|ktv|
+秋風夜雨|伍佰、China Blue|1998|tw||
+酒矸倘賣嘸|蘇芮|1983|tw|ost|
 `;
 
 /* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
