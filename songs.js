@@ -1622,7 +1622,7 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 燒金蕉|百合花|2019|tw|indie,lang-x,rock|
 鳥仔|百合花|2019|tw|indie,lang-x,rock|
 海上的人|滅火器|2009|tw|cheer,indie,lang-x,rock|
-十二月的妳/十二月的你|滅火器|2019|zh|indie,lang-x,rock|
+十二月的妳/十二月的你|滅火器|2019|tw|indie,lang-x,rock|
 有你的所在|李千娜|2019|tw|ktv|
 查某囡仔|李千娜|2018|tw|ktv,sad|
 上水的花|蕭煌奇|2014|tw||
@@ -5235,6 +5235,7 @@ Pass Away/Passaway|滅火器/Fire EX.|2007|tw|rock|
 站在這裡|滅火器/Fire EX.|2013|zh|rock|
 今天的我|滅火器/Fire EX.|2015|zh|rock|電影:冠軍之路
 無名英雄|滅火器/Fire EX.|2020|tw|rock|
+海島冒險王|滅火器/Fire EX.|2016|zh|rock|
 `;
 
 /* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
