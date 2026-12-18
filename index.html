@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-pal="latte">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1C1F24">
+<meta name="theme-color" content="#EFE6DA">
 <title>前奏一響 · 猜歌派對</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -137,6 +137,16 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .share{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;cursor:pointer}
 .chk input{width:20px;height:20px}
+.yr{position:relative;height:44px;margin-top:2px}
+.yr-track{position:absolute;left:11px;right:11px;top:19px;height:6px;border-radius:3px;background:var(--fieldLine)}
+.yr-track i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.yr input{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:44px}
+.yr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);cursor:grab;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.yr input::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);cursor:grab}
+.yr input::-moz-range-track{background:none}
+.yr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--accent2)}
+.yr-ends{display:flex;justify-content:space-between}
+#yLabel{color:var(--accent);margin-left:6px}
 /* 遊戲中 */
 .game.solo{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
 .ginfo{font-size:15px;font-weight:700;margin:2px 0 0;min-height:1.5em}
@@ -252,9 +262,15 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
           <div class="grid4">
             <div><label class="f" for="sChoices">選項數</label><select id="sChoices"><option value="4">4 選 1</option><option value="6">6 選 1</option><option value="9">9 選 1</option></select></div>
             <div><label class="f" for="sSecs">每題秒數</label><select id="sSecs"><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></div>
-            <div><label class="f" for="sYear">年份</label><select id="sYear"></select></div>
             <div id="roundsBox"><label class="f" for="sRounds">題數（好友對戰）</label><select id="sRounds"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
           </div>
+          <label class="f" for="yFrom">年份 <b id="yLabel"></b></label>
+          <div class="yr">
+            <div class="yr-track"><i id="yFill"></i></div>
+            <input type="range" id="yFrom" aria-label="從哪一年">
+            <input type="range" id="yTo" aria-label="到哪一年">
+          </div>
+          <div class="yr-ends small muted"><span id="yMin"></span><span id="yMax"></span></div>
           <label class="f" for="sPool">題庫範圍</label>
           <select id="sPool"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
         </details>
@@ -403,6 +419,7 @@ function filterPool(st){
     if (!themes.includes('kids') && s.tags.includes('kids')) return false;
     if (st.pool === 'main' && s.tags.includes('x') && !themes.includes('my') && !artists.length) return false;
     if (st.yearFrom && !(s.year >= st.yearFrom)) return false;
+    if (st.yearTo && !(s.year && s.year <= st.yearTo)) return false;
     if (st.answer === 'drama' && !s.work) return false;
     return true;
   });
@@ -550,12 +567,12 @@ const MODES = {
 };
 const ANSWERS = { choice: '選擇題', type: '打字', drama: '猜劇名' };
 const DIFFS = { easy: '簡單', normal: '普通', hard: '困難' };
-const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, pool:'main', rounds:10, level:1 };
+const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'main', rounds:10, level:1 };
 const LEVELS = 10, LEVEL_SONGS = 5;
 const levelTarget = L => 2400 + (L - 1) * 200;          // 第 1 關 2400 分，每關多 200
 const survivalClip = n => Math.max(2, 11 - n);           // 生存模式：第 1 題播 10 秒，之後每題少 1 秒，最少 2 秒
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const DAILY = { langs:['zh','tw'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:20, yearFrom:0, pool:'main', rounds:5 };
+const DAILY = { langs:['zh','tw'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:20, yearFrom:0, yearTo:0, pool:'main', rounds:5 };
 
 let cfg = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem('gs_cfg')) }; } catch (e) { return { ...DEF }; } })();
 const saveCfg = () => localStorage.setItem('gs_cfg', JSON.stringify(cfg));
@@ -571,11 +588,26 @@ function gameSettings(c){
   if (c.mode === 'levels') { base.rounds = LEVEL_SONGS; base.target = levelTarget(c.level); }
   return base;
 }
+// 年份滑桿：拉到最左邊或最右邊代表不限
+const YMIN = 1970, YMAX = new Date().getFullYear();
+function yearText(st){
+  const a = st.yearFrom, b = st.yearTo;
+  if (!a && !b) return '不限年份';
+  if (a && b) return a === b ? `${a} 年` : `${a}–${b} 年`;
+  return a ? `${a} 年以後` : `${b} 年以前`;
+}
+function renderYears(){
+  const a = cfg.yearFrom || YMIN, b = cfg.yearTo || YMAX;
+  $('yFrom').value = a; $('yTo').value = b;
+  $('yFill').style.left = ((a - YMIN) / (YMAX - YMIN) * 100) + '%';
+  $('yFill').style.right = ((YMAX - b) / (YMAX - YMIN) * 100) + '%';
+  $('yLabel').textContent = yearText(cfg);
+}
 function sumText(st){
   const scope = [st.langs.map(k => LANGS[k]).join('・'), st.themes.map(k => THEME_NAME[k]).join('・'), st.artists.join('・')].filter(Boolean).join('／') || '全部歌曲';
   const parts = [scope, ANSWERS[st.answer], DIFFS[st.diff]];
   if (st.answer !== 'type') parts.push(`${st.choices} 選 1`);
-  parts.push(`${st.secs} 秒`, st.yearFrom ? `${st.yearFrom} 年至今` : '不限年份', st.clip === 'random' ? '隨機片段' : '從頭播');
+  parts.push(`${st.secs} 秒`, yearText(st), st.clip === 'random' ? '隨機片段' : '從頭播');
   if (st.mode === 'battle' || !st.mode) parts.push(`${st.rounds} 題`);
   return parts.join(' ・ ');
 }
@@ -666,9 +698,10 @@ function renderHome(){
   $('scopeSum').innerHTML = `出題：${esc(sumText({ ...cfg, mode: null }).split(' ・ ')[0])} ・ 共 <b>${n}</b> 首` + (n < 10 ? '<span class="no">（太少了，請多選一些）</span>' : '');
   for (const [id, key] of [['ansSeg','answer'],['clipSeg','clip'],['diffSeg','diff']])
     $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg[key]));
-  $('sChoices').value = cfg.choices; $('sSecs').value = cfg.secs; $('sYear').value = cfg.yearFrom; $('sRounds').value = cfg.rounds; $('sPool').value = cfg.pool;
+  $('sChoices').value = cfg.choices; $('sSecs').value = cfg.secs; $('sRounds').value = cfg.rounds; $('sPool').value = cfg.pool;
   $('sChoices').disabled = cfg.answer === 'type';
-  $('moreSum').textContent = `${DIFFS[cfg.diff]} ・ ${cfg.answer === 'type' ? '打字' : cfg.choices + ' 選 1'} ・ ${cfg.secs} 秒 ・ ${cfg.yearFrom ? cfg.yearFrom + ' 至今' : '不限年份'}`;
+  renderYears();
+  $('moreSum').textContent = `${DIFFS[cfg.diff]} ・ ${cfg.answer === 'type' ? '打字' : cfg.choices + ' 選 1'} ・ ${cfg.secs} 秒 ・ ${yearText(cfg)}`;
   $('bGo').textContent = m === 'battle' ? '建立房間' : `▶ 開始・${MODES[m].name}${m === 'levels' ? ' 第 ' + cfg.level + ' 關' : ''}`;
   $('bGo').disabled = m !== 'daily' && n < 10;
   saveCfg();
@@ -694,8 +727,17 @@ $('artistQ').oninput = renderArtists;
 $('lvChips').onclick = e => { const b = e.target.closest('.chip'); if (b && !b.disabled) { cfg.level = +b.dataset.v; renderHome(); } };
 for (const [id, key] of [['ansSeg','answer'],['clipSeg','clip'],['diffSeg','diff']])
   $(id).onclick = e => { const b = e.target.closest('button'); if (b) { cfg[key] = b.dataset.v; renderHome(); } };
-$('sYear').innerHTML = '<option value="0">不限</option>' + [1970,1980,1985,1990,1995,2000,2005,2010,2015,2020,2024].map(y => `<option value="${y}">${y} 年至今</option>`).join('');
-for (const [id, key] of [['sChoices','choices'],['sSecs','secs'],['sYear','yearFrom'],['sRounds','rounds']]) $(id).onchange = () => { cfg[key] = +$(id).value; renderHome(); };
+for (const [id, key] of [['sChoices','choices'],['sSecs','secs'],['sRounds','rounds']]) $(id).onchange = () => { cfg[key] = +$(id).value; renderHome(); };
+for (const el of [$('yFrom'), $('yTo')]) { el.min = YMIN; el.max = YMAX; el.step = 1; }
+$('yMin').textContent = YMIN + ' 以前'; $('yMax').textContent = YMAX;
+function onYear(e){
+  let a = +$('yFrom').value, b = +$('yTo').value;
+  if (a > b) { if (e.target.id === 'yFrom') a = b; else b = a; }
+  cfg.yearFrom = a <= YMIN ? 0 : a; cfg.yearTo = b >= YMAX ? 0 : b;
+  if (e.type === 'input') { renderYears(); const n = filterPool(cfg).length; $('scopeSum').querySelector('b').textContent = n; $('moreSum').textContent = $('moreSum').textContent.replace(/[^・]+$/, ' ' + yearText(cfg)); }
+  else renderHome();
+}
+for (const el of [$('yFrom'), $('yTo')]) { el.addEventListener('input', onYear); el.addEventListener('change', onYear); }
 $('sPool').onchange = () => { cfg.pool = $('sPool').value; renderHome(); };
 
 function startGame(){
@@ -706,7 +748,7 @@ function startGame(){
 $('bGo').onclick = startGame;
 
 /* ---------- 分享設定 ---------- */
-const SHARE_KEYS = ['mode','langs','themes','artists','answer','clip','diff','choices','secs','yearFrom','pool','rounds','level'];
+const SHARE_KEYS = ['mode','langs','themes','artists','answer','clip','diff','choices','secs','yearFrom','yearTo','pool','rounds','level'];
 const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
 $('bShare').onclick = async () => {
