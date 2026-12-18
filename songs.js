@@ -101,7 +101,7 @@ Nothing's gonna change my love for you|方大同/Khalil Fong|2009|en||
 接下來如何|Hello Nico|2015|zh||
 在我愛你之前|艾怡良/Eve Ai|2012|zh||
 大齡女子|彭佳慧/Julia Peng|2015|zh||
-曾經瘋狂|滅火器/Fire EX.|2016|tw||
+曾經瘋狂|滅火器/Fire EX.|2016|zh||
 夜空中最亮的星|鄧紫棋/G.E.M.|2016|zh||
 拋物線|蔡健雅/Tanya Chua|2009|zh||
 親愛的|潘瑋柏/Will Pan|2009|zh||
@@ -346,11 +346,11 @@ FaceTime|Karencici|2018|en||
 藍色的你/藍色的你 (《比悲傷更悲傷的故事》影集版 插曲)|宇宙人|2021|zh||
 我還繞著你在旋轉|宇宙人|2022|zh||
 摔碎/摔碎 (《華燈初上》插曲) [feat. 鳳小岳]|法蘭|2022|zh||
-做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|tw||
+做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|zh||
 想不起你的名字|LINION|2020|zh||
 花園裡的流星雨|Karencici|2021|zh||
 一天/一天 (電視劇《想見你》插曲)|YELLOW黃宣|2019|zh||
-白鯨|美秀集團|2021|tw||
+白鯨|美秀集團|2021|zh||
 SUNSHINE|雲端司機 CLOUDRIVER|2021|zh||
 繼續向前行|滅火器|2016|tw||
 Really Slo|Kyl Aries|2019|en||
@@ -358,7 +358,7 @@ nervous|lullaboy|2018|en||
 過分浪漫|ERIKA & WANMEI|2022|zh||
 同個世界/同個世界 (bilibili & Disney《正義的算法》片尾曲)|J.Sheon|2022|zh||
 隔壁/隔壁 (feat. 狗柏)|張伍|2021|zh||
-我要你愛|美秀集團|2021|tw||
+我要你愛|美秀集團|2021|zh||
 Dancing with my phone|HYBS|2021|en||
 後照鏡|怕胖團|2019|zh||
 角色留給你|法蘭|2022|zh||
@@ -453,7 +453,7 @@ The Man Who Can't Be Moved|The Script|2008|en||
 魚|李宜柏PAULYBLEE|2026|zh||
 無路用的人/無路用的人 (feat. 滅火器 & 阿跨面)|馬克SAVAGE.M|2024|tw||
 等無|美秀集團|2026|tw||
-書籤|美秀集團|2026|tw||
+書籤|美秀集團|2026|zh||
 大火車|美秀集團|2026|tw||
 大樹公|青虫 aoi|2020|tw||
 一遍兩遍|8lak 張鈞 & INHON|2026|zh||
@@ -975,7 +975,7 @@ CHANGE|瘦子E.SO|2020|zh|lang-x,rap|
 I Hate Myself Sometimes|派偉俊、李浩瑋|2024|zh|lang-x|
 一起寂寞|邱鋒澤、艾薇|2024|zh|lang-x|
 都是 weather 你/都是weather你|JOYCE就以斯|2024|zh||
-愛情的大壞蛋|美秀集團|2024|tw|indie,rock|
+愛情的大壞蛋|美秀集團|2024|zh|indie,rock|
 青春紀念冊|可米小子|2002|zh|grad|
 你那麼愛她|李聖傑|2002|zh|ktv,ktv100|
 一個人生活|林凡|2004|zh||
@@ -1526,7 +1526,7 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 心花開|李千娜|2014|tw||
 癡情的男子漢/癡情男子漢|玖壹壹|2014|tw|rap|
 棉照被|許富凱|2015|tw||
-長途夜車|滅火器|2017|tw|indie,rock|
+長途夜車|滅火器|2017|zh|indie,rock|
 閣愛妳一擺/閣愛你一擺|茄子蛋|2017|tw|indie,rock|
 鄉下來的|玖壹壹|2018|tw|rap|
 愛情你比我想的閣較偉大|茄子蛋|2021|tw|indie,ktv,ktv100,ost,rock|電影:當男人戀愛時
@@ -1569,9 +1569,9 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 做夥|羅志祥|2025|tw||
 心愛的再會啦|伍佰|1998|tw|rock|
 煞到妳|伍佰|2005|tw|rock|
-歪國人|玖壹壹|2015|tw|lang-x,rap|
+歪國人|玖壹壹|2015|zh|lang-x,rap|
 嘻哈庄腳情|玖壹壹、黃路梓茵|2015|tw|rap|
-來個蹦蹦|玖壹壹、Ella|2019|tw|lang-x,rap|
+來個蹦蹦|玖壹壹、Ella|2019|zh|lang-x,rap|
 堅持|翁立友|2006|tw|cheer,ktv|
 送行|翁立友|2008|tw|ktv,lang-x|
 迷魂香|翁立友|2007|tw|ktv|
@@ -1617,12 +1617,12 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 暗流|拍謝少年|2017|tw|indie,lang-x,rock|
 歹勢好勢|拍謝少年|2021|tw|indie,lang-x,rock|
 佇世界安靜的時|拍謝少年|2021|tw|indie,lang-x,rock|
-千千萬萬|鄭宜農|2022|tw||
+千千萬萬|鄭宜農|2022|zh||
 591|百合花|2021|tw|indie,lang-x,rock|
 燒金蕉|百合花|2019|tw|indie,lang-x,rock|
 鳥仔|百合花|2019|tw|indie,lang-x,rock|
 海上的人|滅火器|2009|tw|cheer,indie,lang-x,rock|
-十二月的妳/十二月的你|滅火器|2019|tw|indie,lang-x,rock|
+十二月的妳/十二月的你|滅火器|2019|zh|indie,lang-x,rock|
 有你的所在|李千娜|2019|tw|ktv|
 查某囡仔|李千娜|2018|tw|ktv,sad|
 上水的花|蕭煌奇|2014|tw||
@@ -2979,24 +2979,24 @@ That's What I Like|Bruno Mars|2017|en||
 天外來物|薛之謙|2020|zh|tiktok|
 # ---- 12/18 玖壹壹 從冷門池移到主歌單 ----
 Oh My God|黃明志、玖壹壹|2016|zh|rap|
-9453|玖壹壹|2015|tw|rap|
-末日派對|玖壹壹、徐若瑄|2022|tw|rap|
-歡迎光臨|玖壹壹|2022|tw|rap|
-AMIGO|玖壹壹|2022|tw|rap|
-啪哩啪哩|玖壹壹|2022|tw|rap|
-極樂世界|玖壹壹|2024|tw|rap|
-哥哥帶上我|玖壹壹|2024|tw|rap|
-當我沒愛過|玖壹壹|2024|tw|rap|
+9453|玖壹壹|2015|zh|rap|
+末日派對|玖壹壹、徐若瑄|2022|zh|rap|
+歡迎光臨|玖壹壹|2022|zh|rap|
+AMIGO|玖壹壹|2022|zh|rap|
+啪哩啪哩|玖壹壹|2022|zh|rap|
+極樂世界|玖壹壹|2024|zh|rap|
+哥哥帶上我|玖壹壹|2024|zh|rap|
+當我沒愛過|玖壹壹|2024|zh|rap|
 南北二路|玖壹壹|2024|tw|rap|
 做你的格|玖壹壹|2024|tw|rap|
-籠裡|玖壹壹|2024|tw|rap|
-超級巨星|玖壹壹|2024|tw|rap|
-安娜比|玖壹壹|2024|tw|rap|
-世界都看見|玖壹壹|2022|tw|rap|
-癡人說夢|玖壹壹|2021|tw|rap|
+籠裡|玖壹壹|2024|zh|rap|
+超級巨星|玖壹壹|2024|zh|rap|
+安娜比|玖壹壹|2024|zh|rap|
+世界都看見|玖壹壹|2022|zh|rap|
+癡人說夢|玖壹壹|2021|zh|rap|
 最後的歹勢|玖壹壹|2022|tw|rap|
 嘎勒阿勒|玖壹壹|2021|tw|rap|
-都是我的錯|玖壹壹|2017|tw|rap|
+都是我的錯|玖壹壹|2017|zh|rap|
 # ---- 12/18 抖音熱門補充 ----
 你笑起來真好看|李昕融、樊桐舟、李凱稠|2019|zh|tiktok|
 可不可以|張紫豪|2018|zh|tiktok,sad|
@@ -5193,6 +5193,48 @@ One More Try|5566|2004|zh||
 刺到整身軀|春風、潤少、970|2023|tw||
 寫一條歌，寫你我爾爾|蕭煌奇、茄子蛋|2021|tw||
 別人的|徐若瑄|2020|tw||
+# ---- 12/19 拍謝少年全專輯、滅火器熱門歌 ----
+噪音公寓|拍謝少年|2024|tw|indie,rock|
+佇驚惶中騎車|拍謝少年|2024|tw|indie,rock|
+共身軀完全放予去|拍謝少年|2024|tw|indie,rock|
+踅神夢|拍謝少年|2024|tw|indie,rock|
+袂赴啊|拍謝少年|2024|tw|indie,rock|
+我閣有偌濟時間|拍謝少年|2024|tw|indie,rock|
+愛是啥貨|拍謝少年|2024|tw|indie,rock|
+世界第一戇|拍謝少年|2024|tw|indie,rock|
+時代看顧正義的人|拍謝少年|2021|tw|indie,rock|
+出巡|拍謝少年|2021|tw|indie,rock|
+望時間會留|拍謝少年|2021|tw|indie,rock|
+兄弟沒夢不應該|拍謝少年|2017|tw|indie,rock|
+北海老英雄|拍謝少年|2017|tw|indie,rock|
+佮你的灶跤|拍謝少年|2017|tw|indie,rock|
+契囝|拍謝少年|2017|tw|indie,rock|
+輸贏囥一邊|拍謝少年|2017|tw|indie,rock|
+朋友啊|拍謝少年|2017|tw|indie,rock|
+我們苦難的蘋果班|拍謝少年|2012|tw|indie,rock|
+貳伍這冬|拍謝少年|2012|tw|indie,rock|
+海馬迴|拍謝少年|2012|tw|indie,rock|
+新迪爵戀曲|拍謝少年|2012|tw|indie,rock|
+夢中見|拍謝少年|2012|tw|indie,rock|
+湯姆熊|拍謝少年|2012|tw|indie,rock|
+Song For You|滅火器/Fire EX.|2007|tw|rock|
+Let's Go/爆衝吧|滅火器/Fire EX.|2007|tw|rock|
+Pass Away/Passaway|滅火器/Fire EX.|2007|tw|rock|
+惡夢9125|滅火器/Fire EX.|2007|tw|rock|
+日子|滅火器/Fire EX.|2009|tw|rock|
+舊照片|滅火器/Fire EX.|2009|tw|rock|
+夏天結束以前|滅火器/Fire EX.|2009|zh|rock|
+南國的風|滅火器/Fire EX.|2009|tw|rock|
+黃昏公路|滅火器/Fire EX.|2009|tw|rock|
+我在哪裡|滅火器/Fire EX.|2009|zh|rock|
+欲走無路|滅火器/Fire EX.|2013|tw|rock|
+憂愁戀歌|滅火器/Fire EX.|2013|tw|rock|
+頂樓天光|滅火器/Fire EX.|2013|tw|rock|
+十九|滅火器/Fire EX.|2013|tw|rock|
+人生|滅火器/Fire EX.|2013|tw|rock|
+站在這裡|滅火器/Fire EX.|2013|zh|rock|
+今天的我|滅火器/Fire EX.|2015|zh|rock|電影:冠軍之路
+無名英雄|滅火器/Fire EX.|2020|tw|rock|
 `;
 
 /* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
