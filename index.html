@@ -364,7 +364,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
           <div class="muted small">好友對戰 ・ 房號</div>
           <div class="code big" id="lCode"></div>
           <button class="btn go" id="bCopy" style="width:100%;margin-top:10px">邀請朋友（複製連結）</button>
-          <button class="btn ghost hidden" id="bNativeShare" style="width:100%;margin-top:8px">用 LINE 或其他 App 分享</button>
+          <button class="linkbtn hidden" id="bNativeShare" style="display:block;margin:8px auto 0">只複製連結</button>
           <div class="phead"><b>玩家</b><span id="pCount"></span></div>
           <div class="players lp" id="lPlayers"></div>
           <div class="row" style="margin-top:14px">
@@ -437,7 +437,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18c</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18d</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -930,6 +930,7 @@ function renderLobby(){
   }
   if (!amHost && $('setCard').parentNode === $('lSetSlot')) $('vHome').insertBefore($('setCard'), document.querySelector('#vHome .bar'));
   $('bNativeShare').classList.toggle('hidden', !navigator.share);
+  $('bCopy').textContent = navigator.share ? '邀請朋友' : '邀請朋友（複製連結）';
   $('lSetHint').textContent = amHost ? '你是房主，可以在下面調整，所有人會同步看到。' : '只有房主可以調整設定。';
   renderLobbyPlayers(ps);
   const host = isHost();
@@ -1239,11 +1240,20 @@ $('bJoin').onclick = () => {
 $('joinCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('bJoin').click(); });
 $('bLeave').onclick = leaveRoom;
 $('bHome').onclick = leaveRoom;
-$('bNativeShare').onclick = () => navigator.share({ title: '前奏一響・猜歌對戰', text: `一起來猜歌！房號 ${roomCode}`, url: location.origin + location.pathname + '?room=' + roomCode }).catch(() => {});
-$('bCopy').onclick = async () => {
-  const url = location.origin + location.pathname + '?room=' + roomCode;
+const roomUrl = () => location.origin + location.pathname + '?room=' + roomCode;
+async function copyRoomUrl(){
+  const url = roomUrl();
   try { await navigator.clipboard.writeText(url); toast('已複製：' + url); } catch (e) { prompt('複製這個連結', url); }
+}
+/* 手機、平板：直接叫出系統分享選單（LINE、訊息、AirDrop、拷貝…）；電腦沒有分享選單就改成複製 */
+$('bCopy').onclick = async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: '前奏一響・好友對戰', text: `一起來猜歌！房號 ${roomCode}`, url: roomUrl() }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  copyRoomUrl();
 };
+$('bNativeShare').onclick = copyRoomUrl;
 $('lScreen').onchange = () => net.update(rp('players/' + pid), { screen: $('lScreen').checked || null });
 $('bStart').onclick = async () => {
   unlockAudio();
