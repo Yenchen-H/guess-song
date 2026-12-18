@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-pal="latte">
+<html lang="zh-Hant" data-pal="amber">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EFE6DA">
+<meta name="theme-color" content="#F2EDE3">
 <title>前奏一響 · 猜歌派對</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -91,6 +91,17 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 :root[data-pal=latte]{--bg:#EFE6DA;--ink:#2B2522;--paper:#FFFBF6;--paperInk:#2B2522;--field:#F3ECE3;--fieldLine:#E2D6C7;
 --accent:#2F6F73;--accentInk:#FFFFFF;--accent2:#E3A64B;--accent2Ink:#2B2522;--btn:#2B2522;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#C8553D;
 --shadow:0 8px 20px rgba(80,60,40,.10);--sleeve1:#E3A64B;--sleeve2:#2F6F73;--pop:#D9694A;--ground:rgba(80,60,40,.15);--line:rgba(43,37,34,.15)}
+/* 60／30／10 配色：60% 底色、30% 主色、10% 點綴色（主要按鈕、重點標示） */
+:root[data-pal=volt]{--bg:#161616;--ink:#F3E9DE;--paper:#212121;--paperInk:#F3E9DE;--field:#2B2B29;--fieldLine:#3A3A36;
+--accent:#E4C2A4;--accentInk:#161616;--accent2:#D6FF1F;--accent2Ink:#161616;--btn:#E4C2A4;--btnInk:#161616;--good:#7BDC8E;--bad:#FF6F5E;
+--shadow:0 10px 24px rgba(0,0,0,.4);--sleeve1:#D6FF1F;--sleeve2:#E4C2A4;--pop:#D6FF1F;--ground:rgba(0,0,0,.4);--line:rgba(255,255,255,.1)}
+:root[data-pal=amber]{--bg:#F2EDE3;--ink:#1C2A48;--paper:#FFFDF8;--paperInk:#1C2A48;--field:#EEE7DA;--fieldLine:#DDD3C2;
+--accent:#1F2E52;--accentInk:#FFFFFF;--accent2:#FFB020;--accent2Ink:#1C2A48;--btn:#1F2E52;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#D2503F;
+--shadow:0 8px 20px rgba(28,42,72,.10);--sleeve1:#FFB020;--sleeve2:#1F2E52;--pop:#FFB020;--ground:rgba(28,42,72,.15);--line:rgba(28,42,72,.15)}
+:root[data-pal=coral]{--bg:#E6EFF7;--ink:#1D3A57;--paper:#FFFFFF;--paperInk:#1D3A57;--field:#EDF3F9;--fieldLine:#D2DFEB;
+--accent:#1F4E74;--accentInk:#FFFFFF;--accent2:#FF6B5A;--accent2Ink:#FFFFFF;--btn:#1F4E74;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#E0483A;
+--shadow:0 8px 20px rgba(29,58,87,.10);--sleeve1:#FF6B5A;--sleeve2:#1F4E74;--pop:#FF6B5A;--ground:rgba(29,58,87,.15);--line:rgba(29,58,87,.15)}
+:root:is([data-pal=volt],[data-pal=amber],[data-pal=coral]) .btn.go{background:var(--accent2);color:var(--accent2Ink)}
 :root[data-pal=white]{--bg:#F6F5F2;--ink:#1E1E1E;--paper:#FFFFFF;--paperInk:#1E1E1E;--field:#F0EEEA;--fieldLine:#E2DFD8;
 --accent:#E2583E;--accentInk:#FFFFFF;--accent2:#F2C14E;--accent2Ink:#1E1E1E;--btn:#1E1E1E;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#D23C3C;
 --shadow:0 8px 20px rgba(0,0,0,.06);--sleeve1:#F2C14E;--sleeve2:#3A5BD9;--pop:#E2583E;--ground:rgba(0,0,0,.08);--line:rgba(0,0,0,.1)}
@@ -524,7 +535,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18i</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18j</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
