@@ -223,7 +223,7 @@ Take Your Time|Sam Hunt|2014|en||
 小女孩|張芸京|2012|zh||
 等不到你|汪蘇瀧/Silence Wang|2016|zh||
 於是呢|邱振哲/Pika Chiu|2016|zh||
-太陽|邱振哲/Pika Chiu|2016|zh||
+太陽|邱振哲/Pika Chiu|2016|zh|tiktok|
 我不寂寞|邱振哲/Pika Chiu|2016|zh||
 我不需要/我不需要 - 2014年版|邱振哲/Pika Chiu|2016|zh||
 陪妳過假日|Leo王|2016|zh||
@@ -668,12 +668,12 @@ Super Star|S.H.E|2003|zh|ktv,party|
 我相信|楊培安|2006|zh|cheer|
 戀愛達人|羅志祥|2008|zh||
 我愛你|盧廣仲|2008|zh||
-魚仔|盧廣仲|2017|zh|ost|台劇:花甲男孩轉大人
+魚仔|盧廣仲|2017|zh|ost,tiktok|台劇:花甲男孩轉大人
 洋蔥|楊宗緯|2008|zh|ktv,sad|
 說謊|林宥嘉|2009|zh|ktv,sad|
 王妃|蕭敬騰|2009|zh|ktv,ktv100|
 沒那麼簡單|黃小琥|2009|zh||
-紅色高跟鞋|蔡健雅|2009|zh||
+紅色高跟鞋|蔡健雅|2009|zh|tiktok|
 身騎白馬|徐佳瑩|2009|zh|ktv|
 失落沙洲|徐佳瑩|2009|zh|ktv,sad|
 給我一個理由忘記|A-Lin|2010|zh|ktv,sad|
@@ -682,7 +682,7 @@ Super Star|S.H.E|2003|zh|ktv,party|
 小幸運|田馥甄|2015|zh|crush,grad,ktv,ktv100,ost|電影:我的少女時代
 我的歌聲裡|曲婉婷|2012|zh|ktv|
 泡沫|鄧紫棋|2012|zh||
-光年之外|鄧紫棋|2016|zh|ost|電影:星際過客
+光年之外|鄧紫棋|2016|zh|ost,tiktok|電影:星際過客
 演員|薛之謙|2015|zh|ktv,sad|
 醜八怪|薛之謙|2013|zh||
 你還要我怎樣|薛之謙|2013|zh||
@@ -690,8 +690,8 @@ Super Star|S.H.E|2003|zh|ktv,party|
 剛剛好|薛之謙|2016|zh||
 認真的雪|薛之謙|2006|zh||
 你，好不好？|周興哲|2016|zh|ktv,sad|
-年少有為|李榮浩|2018|zh|ktv|
-愛人錯過|告五人|2019|zh|indie,rock,sad|
+年少有為|李榮浩|2018|zh|ktv,tiktok|
+愛人錯過|告五人|2019|zh|indie,rock,sad,tiktok|
 如果可以|韋禮安|2021|zh|ost|電影:月老
 千言萬語|鄧麗君|1972|zh||
 在水一方|鄧麗君|1980|zh||
@@ -788,7 +788,7 @@ Lydia|飛兒樂團|2004|zh|ktv,ost,rock|偶像劇:鬥魚
 背對背擁抱|林俊傑|2009|zh|ktv,sad|
 想自由|林宥嘉|2009|zh||
 怎麼說我不愛你|蕭敬騰|2009|zh||
-偏愛|張芸京|2009|zh|ost|古裝劇:仙劍奇俠傳三
+偏愛|張芸京|2009|zh|ost,tiktok|古裝劇:仙劍奇俠傳三
 最炫民族風|鳳凰傳奇|2009|zh|party|
 煙花易冷|周杰倫|2010|zh||
 寂寞寂寞就好|田馥甄|2010|zh||
@@ -822,8 +822,8 @@ Lydia|飛兒樂團|2004|zh|ktv,ost,rock|偶像劇:鬥魚
 倒數|鄧紫棋|2018|zh||
 怎麼了|周興哲|2019|zh|sad|
 Mojito|周杰倫|2020|zh||
-想見你想見你想見你|八三夭|2020|zh|crush,ost,rock|台劇:想見你
-刻在我心底的名字|盧廣仲|2020|zh|ost,sad|電影:刻在你心底的名字
+想見你想見你想見你|八三夭|2020|zh|crush,ost,rock,tiktok|台劇:想見你
+刻在我心底的名字|盧廣仲|2020|zh|ost,sad,tiktok|電影:刻在你心底的名字
 孤勇者|陳奕迅|2021|zh|cheer,game,ost,tiktok|動畫:英雄聯盟：雙城之戰
 最偉大的作品|周杰倫|2022|zh|lang-x|
 我要的幸福|孫燕姿|2000|zh||
@@ -918,7 +918,7 @@ Play我呸/我呸|蔡依林|2014|zh|party|
 如果雨之後|周興哲|2017|zh||
 愛了很久的朋友|田馥甄|2018|zh|ost|電影:後來的我們
 如願|王菲|2021|zh|ost|電影:我和我的父輩
-給你一瓶魔法藥水|告五人|2021|zh|indie,rock|
+給你一瓶魔法藥水|告五人|2021|zh|indie,rock,tiktok|
 往事只能回味|尤雅|1970|zh||
 三月裡的小雨|劉文正|1979|zh||
 雨中即景|王夢麟|1981|zh|folk|
@@ -963,7 +963,7 @@ Play我呸/我呸|蔡依林|2014|zh|party|
 飄向北方|黃明志、王力宏|2016|zh|rap,tiktok|
 有一種悲傷|A-Lin|2018|zh|ost,sad|電影:比悲傷更悲傷的故事
 起風了|吳青峰|2019|zh|grad,ost,tiktok|陸劇:加油你是最棒的
-Without You|高爾宣|2019|zh||
+Without You|高爾宣|2019|zh|tiktok|
 CHANGE|瘦子E.SO|2020|zh|lang-x,rap|
 我這個人|艾怡良|2021|zh||
 好不容易|告五人|2021|zh|indie,ost,rock|台劇:華燈初上
@@ -1096,7 +1096,7 @@ Kiss Goodbye|王力宏|2006|zh||
 你被寫在我的歌裡|蘇打綠、Ella|2006|zh|rock|
 最重要的小事|五月天|2007|zh|rock|
 殺手|林俊傑|2007|zh||
-大眠|王心凌|2007|zh|ktv,ktv100|
+大眠|王心凌|2007|zh|ktv,ktv100,tiktok|
 被風吹過的夏天|林俊傑、金莎|2008|zh||
 不潮不用花錢|林俊傑|2008|zh||
 帶我走|楊丞琳|2008|zh|ost|偶像劇:不良笑花
@@ -1127,7 +1127,7 @@ Kiss Goodbye|王力宏|2006|zh||
 淋雨一直走|張韶涵|2017|zh|cheer,lang-x|
 還是會|韋禮安|2011|zh|ost|偶像劇:我可能不會愛你
 不愛我就拉倒|周杰倫|2018|zh|lang-x|
-慢慢喜歡你|莫文蔚|2018|zh|wed|
+慢慢喜歡你|莫文蔚|2018|zh|wed,tiktok|
 句號|鄧紫棋|2019|zh||
 交換餘生|林俊傑|2020|zh||
 很久以後|鄧紫棋|2020|zh|lang-x|
@@ -1226,11 +1226,11 @@ I Believe|范逸臣|2001|zh||
 專屬天使|Tank|2006|zh|crush,ost|偶像劇:花樣少年少女
 夏天的風/夏日の風|溫嵐|2004|zh||
 寂寞先生|曹格|2009|zh|ktv,sad|
-一個人想著一個人|曾沛慈|2012|zh|ost,sad|偶像劇:終極一班2
+一個人想著一個人|曾沛慈|2012|zh|ost,sad,tiktok|偶像劇:終極一班2
 全世界誰傾聽你|林宥嘉|2016|zh|ost|電影:從你的全世界路過
 再見|張震嶽|2007|zh|grad,rock|
-唯一|告五人|2021|zh|indie,rock|
-任性|五月天|2024|zh|rock|
+唯一|告五人|2021|zh|indie,rock,tiktok|
+任性|五月天|2024|zh|rock,tiktok|
 太陽與地球|盧廣仲|2025|zh||
 怪情歌|林宥嘉|2025|zh|lang-x|
 瞬間的瞬間|林俊傑|2025|zh|lang-x|
@@ -1297,7 +1297,7 @@ Dan Dan Dan Dan|YOYO家族藝人|2018|zh|kids|
 高手|潘瑋柏|2005|zh|lang-x,rap|
 我要快樂|張惠妹|2006|zh||
 一想到你呀|張惠妹|1996|zh|lang-x|
-Letting Go|蔡健雅|2013|zh||
+Letting Go|蔡健雅|2013|zh|tiktok|
 我不會喜歡你|陳柏霖|2012|zh|ost|偶像劇:我可能不會愛你
 解脫|張惠妹|2001|zh|ktv,ktv100|
 不醉不會|田馥甄|2016|zh|lang-x|
@@ -1344,8 +1344,8 @@ Someday or One Day|孫盛希|2019|zh|ost|台劇:想見你
 致青春|王菲|2013|zh|grad,ost|電影:致我們終將逝去的青春
 時間煮雨|郁可唯|2013|zh|ost|電影:小時代
 我們|陳奕迅|2018|zh|ost,sad|電影:後來的我們
-說散就散|袁婭維|2017|zh|ost,sad|電影:前任3：再見前任
-體面|于文文|2017|zh|ost,sad|電影:前任3：再見前任
+說散就散|袁婭維|2017|zh|ost,sad,tiktok|電影:前任3：再見前任
+體面|于文文|2017|zh|ost,sad,tiktok|電影:前任3：再見前任
 卡路里|火箭少女101|2018|zh|ost,party|電影:西虹市首富
 小蘋果|筷子兄弟|2014|zh|ost,party|電影:老男孩之猛龍過江
 平凡之路|朴樹|2014|zh|grad,ost|電影:後會無期
@@ -1481,7 +1481,7 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 憨人|五月天|2000|tw|cheer,rock|
 阿嬤的話|蕭煌奇|2007|tw|ktv,ktv100|
 姐姐|謝金燕|2010|tw|party|
-浪子回頭|茄子蛋|2017|tw|indie,ktv,ktv100,rock|
+浪子回頭|茄子蛋|2017|tw|indie,ktv,ktv100,rock,tiktok|
 思慕的人|洪一峰|1957|tw||
 黃昏的故鄉|文夏|1958|tw||
 孤女的願望|陳芬蘭|1959|tw||
@@ -1532,7 +1532,7 @@ Can You Hear Me|蔡旻佑|2006|zh|crush,ost|偶像劇:轉角遇到愛
 愛情你比我想的閣較偉大|茄子蛋|2021|tw|indie,ktv,ktv100,ost,rock|電影:當男人戀愛時
 必巡|曾瑋中|2022|tw||
 運轉人生|邱軍|2024|tw||
-若無你我欲去佗位|黃奇斌|2025|tw||
+若無你我欲去佗位|黃奇斌|2025|tw|tiktok|
 燒肉粽|郭金發|1960|tw||
 望月想愛人|洪榮宏|1985|tw||
 一支小雨傘|洪榮宏、江淑娜|1986|tw||
@@ -1710,7 +1710,7 @@ See You Again|Wiz Khalifa、Charlie Puth|2015|en|ost,rap|電影:玩命關頭7
 Sorry|Justin Bieber|2015|en||
 Faded|Alan Walker|2015|en|edm|
 Closer|The Chainsmokers|2016|en|edm|
-Shape of You|Ed Sheeran|2017|en||
+Shape of You|Ed Sheeran|2017|en|tiktok|
 Perfect|Ed Sheeran|2017|en|wed|
 Believer|Imagine Dragons|2017|en|cheer,rock|
 Attention|Charlie Puth|2017|en||
@@ -1718,15 +1718,15 @@ Havana|Camila Cabello|2017|en||
 Shallow|Lady Gaga、Bradley Cooper|2018|en|ost|電影:一個巨星的誕生
 Sunflower|Post Malone、Swae Lee|2018|en|rap|
 Someone You Loved|Lewis Capaldi|2018|en||
-bad guy|Billie Eilish|2019|en||
-Blinding Lights|The Weeknd|2019|en||
-Levitating|Dua Lipa|2020|en||
+bad guy|Billie Eilish|2019|en|tiktok|
+Blinding Lights|The Weeknd|2019|en|tiktok|
+Levitating|Dua Lipa|2020|en|tiktok|
 drivers license|Olivia Rodrigo|2021|en||
-As It Was|Harry Styles|2022|en||
+As It Was|Harry Styles|2022|en|tiktok|
 Anti-Hero|Taylor Swift|2022|en||
-Flowers|Miley Cyrus|2023|en||
-Espresso|Sabrina Carpenter|2024|en||
-Die With A Smile|Lady Gaga、Bruno Mars|2024|en|wed|
+Flowers|Miley Cyrus|2023|en|tiktok|
+Espresso|Sabrina Carpenter|2024|en|tiktok|
+Die With A Smile|Lady Gaga、Bruno Mars|2024|en|wed,tiktok|
 Stand by Me|Ben E. King|1961|en|ost|電影:站在我這邊
 What a Wonderful World|Louis Armstrong|1967|en||
 My Way|Frank Sinatra|1969|en||
@@ -1755,17 +1755,17 @@ Let It Go|Idina Menzel|2013|en|anime|動畫電影:冰雪奇緣
 Chandelier|Sia|2014|en||
 Love Yourself|Justin Bieber|2015|en||
 Cheap Thrills|Sia|2016|en||
-Dance Monkey|Tones and I|2019|en||
+Dance Monkey|Tones and I|2019|en|tiktok|
 Old Town Road|Lil Nas X|2019|en|rap|
-Señorita|Shawn Mendes、Camila Cabello|2019|en||
+Señorita|Shawn Mendes、Camila Cabello|2019|en|tiktok|
 Cruel Summer|Taylor Swift|2019|en||
 Watermelon Sugar|Harry Styles|2020|en||
-Stay|The Kid LAROI、Justin Bieber|2021|en||
-Beautiful Things|Benson Boone|2024|en||
-Birds of a Feather|Billie Eilish|2024|en||
-Golden|HUNTR/X|2025|en|anime|動畫電影:KPop 獵魔女團
-Soda Pop|Saja Boys|2025|en|anime|動畫電影:KPop 獵魔女團
-Ordinary|Alex Warren|2025|en||
+Stay|The Kid LAROI、Justin Bieber|2021|en|tiktok|
+Beautiful Things|Benson Boone|2024|en|tiktok|
+Birds of a Feather|Billie Eilish|2024|en|tiktok|
+Golden|HUNTR/X|2025|en|anime,tiktok|動畫電影:KPop 獵魔女團
+Soda Pop|Saja Boys|2025|en|anime,tiktok|動畫電影:KPop 獵魔女團
+Ordinary|Alex Warren|2025|en|tiktok|
 Something Just Like This|The Chainsmokers、Coldplay|2017|en|edm,rock|
 Dancing With Your Ghost|Sasha Alex Sloan|2018|en||
 We Don't Talk Anymore|Charlie Puth、Selena Gomez|2016|en||
@@ -1773,7 +1773,7 @@ Lemon Tree|Fool's Garden|1995|en|rock|
 Big Big World|Emilia|1998|en||
 Let Her Go|Passenger|2012|en||
 Nothing's Gonna Change My Love for You|Glenn Medeiros|1987|en||
-Heat Waves|Glass Animals|2020|en|rock|
+Heat Waves|Glass Animals|2020|en|rock,tiktok|
 Love Me Like You Do|Ellie Goulding|2015|en|ost|電影:格雷的五十道陰影
 Because of You|Kelly Clarkson|2004|en||
 Apologize|Timbaland、OneRepublic|2007|en|rock|
@@ -1829,7 +1829,7 @@ Hymn for the Weekend|Coldplay|2016|en|rock|
 The Scientist|Coldplay|2002|en|rock|
 Fix You|Coldplay|2005|en|cheer,rock|
 A Sky Full of Stars|Coldplay|2014|en|rock|
-Abracadabra|Lady Gaga|2025|en||
+Abracadabra|Lady Gaga|2025|en|tiktok|
 That's So True|Gracie Abrams|2024|en||
 lovely|Billie Eilish、Khalid|2018|en||
 vampire|Olivia Rodrigo|2023|en||
@@ -1868,8 +1868,8 @@ Stressed Out|Twenty One Pilots|2015|en|rock|
 This Is Me|Keala Settle|2017|en|cheer,ost|電影:大娛樂家
 Before You Go|Lewis Capaldi|2019|en||
 Save Your Tears|The Weeknd|2020|en||
-Calm Down|Rema、Selena Gomez|2022|en||
-Kill Bill|SZA|2022|en||
+Calm Down|Rema、Selena Gomez|2022|en|tiktok|
+Kill Bill|SZA|2022|en|tiktok|
 Please Please Please|Sabrina Carpenter|2024|en||
 Lose Control|Teddy Swims|2023|en||
 A Whole New World|Peabo Bryson、Regina Belle|1992|en|anime,wed|動畫電影:阿拉丁
@@ -2012,20 +2012,20 @@ Boy With Luv/작은 것들을 위한 시|BTS|2019|kr||
 Kill This Love|BLACKPINK|2019|kr||
 Fancy|TWICE|2019|kr||
 Psycho|Red Velvet|2019|kr||
-Dynamite|BTS|2020|kr||
+Dynamite|BTS|2020|kr|tiktok|
 How You Like That|BLACKPINK|2020|kr||
-Butter|BTS|2021|kr||
+Butter|BTS|2021|kr|tiktok|
 Celebrity|IU|2021|kr||
 Next Level|aespa|2021|kr||
-Pink Venom|BLACKPINK|2022|kr||
-Hype Boy|NewJeans|2022|kr||
+Pink Venom|BLACKPINK|2022|kr|tiktok|
+Hype Boy|NewJeans|2022|kr|tiktok|
 Ditto|NewJeans|2022|kr||
-LOVE DIVE|IVE|2022|kr||
-ANTIFRAGILE|LE SSERAFIM|2022|kr||
-Super Shy|NewJeans|2023|kr||
-I AM|IVE|2023|kr||
-Seven|Jung Kook|2023|kr||
-Supernova|aespa|2024|kr||
+LOVE DIVE|IVE|2022|kr|tiktok|
+ANTIFRAGILE|LE SSERAFIM|2022|kr|tiktok|
+Super Shy|NewJeans|2023|kr|tiktok|
+I AM|IVE|2023|kr|tiktok|
+Seven|Jung Kook|2023|kr|tiktok|
+Supernova|aespa|2024|kr|tiktok|
 APT.|ROSÉ、Bruno Mars|2024|kr|tiktok|
 Lies/거짓말|BIGBANG|2007|kr||
 Abracadabra|Brown Eyed Girls|2009|kr||
@@ -2044,7 +2044,7 @@ Spring Day/봄날|BTS|2017|kr||
 IDOL|BTS|2018|kr||
 Love Scenario/사랑을 했다|iKON|2018|kr||
 LALISA|LISA|2021|kr||
-MONEY|LISA|2021|kr||
+MONEY|LISA|2021|kr|tiktok|
 On The Ground|ROSÉ|2021|kr||
 ELEVEN|IVE|2021|kr||
 TOMBOY|(G)I-DLE|2022|kr||
@@ -2052,33 +2052,33 @@ FEARLESS|LE SSERAFIM|2022|kr||
 Attention|NewJeans|2022|kr||
 OMG|NewJeans|2023|kr||
 FLOWER/꽃|JISOO|2023|kr||
-Queencard/퀸카|(G)I-DLE|2023|kr||
-Drama|aespa|2023|kr||
-Magnetic|ILLIT|2024|kr||
-Whiplash|aespa|2024|kr||
+Queencard/퀸카|(G)I-DLE|2023|kr|tiktok|
+Drama|aespa|2023|kr|tiktok|
+Magnetic|ILLIT|2024|kr|tiktok|
+Whiplash|aespa|2024|kr|tiktok|
 Small girl|李泳知、D.O.|2024|kr||
 SPOT!|ZICO、JENNIE|2024|kr|rap|
-Cupid|FIFTY FIFTY|2023|kr||
+Cupid|FIFTY FIFTY|2023|kr|tiktok|
 Lovesick Girls|BLACKPINK|2020|kr||
 Feel Special|TWICE|2019|kr||
 Bad Boy|BIGBANG|2012|kr||
 Winter Ahead|V、朴孝信|2025|kr||
 Who|Jimin|2024|kr||
-like JENNIE|JENNIE|2025|kr||
+like JENNIE|JENNIE|2025|kr|tiktok|
 JUMP|BLACKPINK|2025|kr||
 Heartbreaker|G-DRAGON|2009|kr|rap|
 Crayon/크레용|G-DRAGON|2012|kr|rap|
 Loser|BIGBANG|2015|kr||
 Still Life/봄여름가을겨울|BIGBANG|2022|kr||
 Into the New World/다시 만난 세계|少女時代|2007|kr||
-Shut Down|BLACKPINK|2022|kr||
+Shut Down|BLACKPINK|2022|kr|tiktok|
 Playing with Fire/불장난|BLACKPINK|2016|kr||
 SOLO|JENNIE|2018|kr||
 Nxde|(G)I-DLE|2022|kr||
 Spicy|aespa|2023|kr||
 After LIKE|IVE|2022|kr||
 Kitsch|IVE|2023|kr||
-How Sweet|NewJeans|2024|kr||
+How Sweet|NewJeans|2024|kr|tiktok|
 God of Music/음악의 신|SEVENTEEN|2023|kr||
 Super/손오공|SEVENTEEN|2023|kr||
 Rockstar|LISA|2024|kr||
@@ -2401,7 +2401,7 @@ Happiness|嵐|2007|jp||
 前前前世|RADWIMPS|2016|jp|anime,rock|動畫電影:你的名字。
 Lemon|米津玄師|2018|jp|ost|日劇:Unnatural
 マリーゴールド|あいみょん|2018|jp||
-夜に駆ける|YOASOBI|2019|jp||
+夜に駆ける|YOASOBI|2019|jp|tiktok|
 紅蓮華|LiSA|2019|jp|anime,cheer|動畫:鬼滅之刃
 Pretender|Official髭男dism|2019|jp|ost,rock|電影:信用詐欺師JP
 白日|King Gnu|2019|jp|ost,rock|日劇:イノセンス 冤罪弁護士
@@ -2413,8 +2413,8 @@ KICK BACK|米津玄師|2022|jp|anime|動畫:鏈鋸人
 新時代|Ado|2022|jp|anime|動畫電影:航海王劇場版：紅髮歌姬
 Subtitle|Official髭男dism|2022|jp|ost,rock|日劇:silent
 残響散歌|Aimer|2022|jp|anime|動畫:鬼滅之刃 遊郭篇
-アイドル/Idol|YOASOBI|2023|jp|anime|動畫:我推的孩子
-Bling-Bang-Bang-Born|Creepy Nuts|2024|jp|anime,rap|動畫:肌肉魔法使
+アイドル/Idol|YOASOBI|2023|jp|anime,tiktok|動畫:我推的孩子
+Bling-Bang-Bang-Born|Creepy Nuts|2024|jp|anime,rap,tiktok|動畫:肌肉魔法使
 島唄|THE BOOM|1992|jp|lang-x,rock|
 Tomorrow never knows|Mr.Children|1994|jp|ost,rock|日劇:若者のすべて
 春よ、来い|松任谷由実|1994|jp|ost|日劇:春よ、来い
@@ -2617,7 +2617,7 @@ Shall We Talk|陳奕迅|2001|yue||
 歲月如歌|陳奕迅|2003|yue||
 下一站天后|Twins|2003|yue||
 我的驕傲|容祖兒|2003|yue||
-無賴|鄭中基|2004|yue||
+無賴|鄭中基|2004|yue|tiktok|
 浮誇|陳奕迅|2005|yue|ktv,ktv100|
 葡萄成熟時|陳奕迅|2005|yue||
 好人|側田|2005|yue||
@@ -2787,7 +2787,7 @@ Let It Go|周興哲|2016|zh|lang-x|
 一夜一夜一夜|盧廣仲|2025|zh||
 像晴天像雨天|汪蘇瀧|2025|zh|ost,tiktok|陸劇:難哄
 不愛就不愛|艾薇|2024|zh||
-看著我的眼睛說|張遠|2025|zh||
+看著我的眼睛說|張遠|2025|zh|tiktok|
 在加納共和國離婚|菲道爾、DIOR 大穎|2023|zh|tiktok|
 推開世界的門|楊乃文|2016|zh||
 蘇州河|薛凱琪|2009|zh||
@@ -2876,7 +2876,7 @@ La Bicicleta|Carlos Vives、Shakira|2016|ot||
 Si Antes Te Hubiera Conocido|KAROL G|2024|ot||
 Naatu Naatu|Rahul Sipligunj、Kaala Bhairava、M.M. Keeravani|2021|ot|ost|電影:RRR
 Sarà perché ti amo/Sara Perche Ti Amo|Ricchi & Poveri|1981|ot||
-有一種遺憾叫我們|于冬然|2025|zh|new|
+有一種遺憾叫我們|于冬然|2025|zh|new,tiktok|
 這是你期盼的長大嗎|ZQS|2023|zh|new|
 我走後|en|2023|zh|new|
 可能是風太大了吧|GooGoo|2023|zh|new|
@@ -2915,10 +2915,10 @@ Sarà perché ti amo/Sara Perche Ti Amo|Ricchi & Poveri|1981|ot||
 有點甜|汪蘇瀧、BY2|2012|zh|crush|
 一直很安靜|阿桑|2005|zh|ost,sad|
 寂寞在唱歌|阿桑|2005|zh||
-消愁|毛不易|2017|zh||
+消愁|毛不易|2017|zh|tiktok|
 像我這樣的人|毛不易|2017|zh||
 借|毛不易|2018|zh||
-飛雲之下|韓紅、林俊傑|2018|zh||
+飛雲之下|韓紅、林俊傑|2018|zh|tiktok|
 病變|Cubi、Fickle|2017|zh|rap|
 你一定要幸福|何潔|2008|zh||
 重來|黃小琥|2006|zh||
@@ -2997,6 +2997,28 @@ AMIGO|玖壹壹|2022|tw|rap|
 最後的歹勢|玖壹壹|2022|tw|rap|
 嘎勒阿勒|玖壹壹|2021|tw|rap|
 都是我的錯|玖壹壹|2017|tw|rap|
+# ---- 12/18 抖音熱門補充 ----
+你笑起來真好看|李昕融、樊桐舟、李凱稠|2019|zh|tiktok|
+可不可以|張紫豪|2018|zh|tiktok,sad|
+不僅僅是喜歡|蕭全、孫語賽|2018|zh|tiktok|
+生僻字|陳柯宇|2018|zh|tiktok|
+往後餘生|馬良|2018|zh|tiktok,sad|
+酒醉的蝴蝶|崔偉立|2018|zh|tiktok|
+囂張|en|2019|zh|tiktok,sad|
+情人|蔡徐坤|2021|zh|tiktok|
+一百萬個可能|Christine Welch|2015|zh|tiktok|
+會不會（你閉上眼睛）/會不會|劉大壯|2020|zh|tiktok,sad|
+在你的身邊|盛哲|2022|zh|tiktok,sad|
+字字句句|盧盧快閉嘴|2023|zh|tiktok,sad|
+晚安|顏人中|2019|zh|tiktok|
+大田後生仔|林啟得|2019|zh|tiktok|
+Gnarly|KATSEYE|2025|en|tiktok|
+Gabriela|KATSEYE|2025|en|tiktok|
+Mood|24kGoldn、iann dior|2020|en|tiktok|
+abcdefu|GAYLE|2021|en|tiktok|
+Savage Love|Jason Derulo、Jawsh 685|2020|en|tiktok|
+Unholy|Sam Smith、Kim Petras|2022|en|tiktok|
+Smart|LE SSERAFIM|2024|kr|tiktok|
 `;
 
 /* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
