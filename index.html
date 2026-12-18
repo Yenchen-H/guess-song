@@ -267,6 +267,25 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .linkbtn{background:none;border:0;color:inherit;opacity:.6;text-decoration:underline;margin-top:10px;cursor:pointer;min-height:44px}
 .code.big{font-size:clamp(48px,9vw,80px);line-height:1}
 .lobby>div{min-width:0}
+.lobbycard .hero{text-align:center}
+.lobbycard .pill{display:inline-block;margin-top:6px;padding:4px 14px;border:1.5px solid var(--accent);border-radius:99px;font-size:13px;letter-spacing:2px;opacity:.85}
+.lobbycard .code.big{margin:8px 0 0;letter-spacing:.18em;padding-left:.18em}
+.rname,.rname-ro{display:block;width:100%;text-align:center;font:800 22px/1.3 var(--font);margin:0}
+input.rname{background:transparent;border:0;border-bottom:1.5px dashed var(--fieldLine);border-radius:0;padding:4px 0;color:inherit;box-shadow:none;min-height:0}
+input.rname:focus{outline:none;border-bottom-color:var(--accent)}
+.rname-ro:empty{display:none}
+.jwho{margin:6px 0 14px;opacity:.75}.jwho:empty{display:none}
+/* 等待室底部固定列：人數一直看得到，房主隨時能按開始 */
+#vLobby{padding-bottom:96px}
+.lbar{color:var(--paperInk);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--fieldLine);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.lbar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.lbar-who{display:flex;align-items:center;gap:8px;min-width:0;flex:none}
+.lbar .avs{display:flex}.lbar .avs i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--font);font-style:normal;background:var(--accent);color:#fff;border:2px solid var(--paper);margin-left:-8px}
+.lbar .avs i:first-child{margin-left:0}
+.lbar #bStart{flex:1;min-width:0}
+.lbar-wait{flex:1;font-size:14px;opacity:.75;text-align:center}.lbar-wait:empty{display:none}
+.lbar .bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
 #lSetSlot #setCard{margin-top:0}
 .lb{margin:16px auto 0;max-width:520px;text-align:left;border-top:2px solid var(--fieldLine);padding-top:10px}
 .lb-h{font-size:13px;font-weight:700;opacity:.6;margin-bottom:6px}
@@ -438,7 +457,9 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
   <section id="vJoin" class="hidden">
     <div class="card joincard">
       <div class="muted small">朋友邀請你加入房間</div>
+      <div class="rname-ro" id="jName"></div>
       <div class="code" id="jCode"></div>
+      <div class="jwho small" id="jWho"></div>
       <label class="f" for="jNick">你的暱稱（必填，大家會看到）</label>
       <input type="text" id="jNick" maxlength="12" placeholder="例如：小美" autocomplete="nickname">
       <button class="btn go" id="bJoinGo" style="width:100%;margin-top:14px">加入房間</button>
@@ -452,17 +473,25 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     <div class="grid2 lobby">
       <div>
         <div class="card lobbycard">
-          <div class="muted small">好友對戰 ・ 房號</div>
-          <div class="code big" id="lCode"></div>
-          <button class="btn go" id="bCopy" style="width:100%;margin-top:10px">邀請朋友（複製連結）</button>
+          <div class="hero">
+            <input type="text" id="lName" class="rname" maxlength="20" placeholder="✎ 幫房間取個名字" aria-label="房間名稱">
+            <div class="rname-ro" id="lNameRo"></div>
+            <div class="pill">好友對戰 ・ 房號</div>
+            <div class="code big" id="lCode"></div>
+            <p class="muted small" id="lTip" style="margin:6px 0 0">把房號或邀請連結傳給朋友，大家進來後由房主按開始。</p>
+          </div>
+          <button class="btn go" id="bCopy" style="width:100%;margin-top:14px">邀請朋友（複製連結）</button>
           <button class="linkbtn hidden" id="bNativeShare" style="display:block;margin:8px auto 0">只複製連結</button>
           <div class="phead"><b>玩家</b><span id="pCount"></span></div>
           <div class="players lp" id="lPlayers"></div>
-          <div class="row" style="margin-top:14px">
-            <button class="btn" id="bStart" style="flex:1">開始遊戲</button>
-            <button class="btn ghost" id="bLeave">離開</button>
+          <div class="lbar" id="lBar">
+            <div class="lbar-in">
+              <div class="lbar-who"><span class="avs" id="lAvs"></span><b id="lNum"></b></div>
+              <button class="btn" id="bStart">開始遊戲</button>
+              <span class="lbar-wait" id="waitHost"></span>
+              <button class="btn ghost" id="bLeave">離開</button>
+            </div>
           </div>
-          <p class="muted small" id="waitHost" style="text-align:center"></p>
           <label class="chk"><input type="checkbox" id="lScreen"> 這台當主持螢幕（投到電視，不參加作答）</label>
         </div>
       </div>
@@ -541,7 +570,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18k</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18l</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -669,11 +698,13 @@ async function FirebaseNet(cfg){
     removeOnLeave(path){ d.onDisconnect(d.ref(db, path)).remove(); },
     /* 切到 LINE 分享、手機鎖屏時連線會暫時斷掉：只標記「離線」，不把人踢出房間；連回來自動恢復 */
     presence(path){
-      return d.onValue(d.ref(db, '.info/connected'), s => {
+      const off = d.ref(db, path + '/off');
+      const un = d.onValue(d.ref(db, '.info/connected'), s => {
         if (!s.val()) return;
         d.onDisconnect(d.ref(db, path + '/off')).set(true);
         d.get(d.ref(db, path)).then(x => { if (x.exists()) d.update(d.ref(db, path), { off: null }); });
       });
+      return () => { un(); d.onDisconnect(off).cancel(); };
     }
   };
 }
@@ -839,7 +870,7 @@ const rp = p => `rooms/${roomCode}/${p}`;
 
 async function getNet(forSolo){
   if (forSolo || !FIREBASE_CONFIG.databaseURL) return LocalNet();
-  return FirebaseNet(FIREBASE_CONFIG);
+  return cloud();
 }
 let fbNet = null;   // 每日挑戰排行榜一定走 Firebase
 async function cloud(){ if (!FIREBASE_CONFIG.databaseURL) return null; if (!fbNet) fbNet = FirebaseNet(FIREBASE_CONFIG); return fbNet; }
@@ -859,7 +890,7 @@ async function enterRoom(code, create, settings){
   }
   roomCode = code;
   if (create) {
-    await net.set(`rooms/${code}`, { host: pid, owner: pid, status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
+    await net.set(`rooms/${code}`, { host: pid, owner: pid, name: solo ? null : nick() + ' 的房間', status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
   }
   const mine = create ? null : await net.get(rp('players/' + pid));
   if (mine) await net.update(rp('players/' + pid), { off: null });
@@ -997,7 +1028,7 @@ async function loadBoard(el){
 
 /* ---------- 畫面 ---------- */
 function playersSorted(){
-  const ps = Object.entries(room?.players || {}).map(([id, p]) => ({ id, ...p })).filter(p => !p.screen);
+  const ps = Object.entries(room?.players || {}).map(([id, p]) => ({ id, ...p })).filter(p => !p.screen && p.name);
   return ps.sort((a, b) => (b.score || 0) - (a.score || 0) || (a.joined || 0) - (b.joined || 0));
 }
 function renderPlayers(el, withAnswer){
@@ -1031,7 +1062,9 @@ function render(){
 let seenPlayers = null, seenRoom = null;
 function joinToasts(ps){
   if (seenRoom !== roomCode) { seenRoom = roomCode; seenPlayers = new Set(ps.map(p => p.id)); return; }
-  ps.forEach(p => { if (!seenPlayers.has(p.id) && p.id !== pid) toast(`${p.name} 加入了`); seenPlayers.add(p.id); });
+  let any = false;
+  ps.forEach(p => { if (!seenPlayers.has(p.id) && p.id !== pid) { toast(`${p.name} 加入了`); any = true; } seenPlayers.add(p.id); });
+  if (any) { try { sfx(true); navigator.vibrate && navigator.vibrate(60); } catch (e) {} }
 }
 function renderLobbyPlayers(ps){
   $('lPlayers').innerHTML = ps.map(p => {
@@ -1042,6 +1075,8 @@ function renderLobbyPlayers(ps){
 function renderLobby(){
   show('vLobby');
   $('lCode').textContent = roomCode;
+  const rn = room.name || '';
+  if (document.activeElement !== $('lName')) $('lName').value = rn;
   $('lSum').textContent = sumText(room.settings);
   $('lScreen').checked = !!room.players[pid].screen;
   const ps = playersSorted();
@@ -1059,10 +1094,16 @@ function renderLobby(){
   $('lSetHint').textContent = amHost ? '你是房主，可以在下面調整，所有人會同步看到。' : '只有房主可以調整設定。';
   renderLobbyPlayers(ps);
   const host = isHost();
+  $('lName').classList.toggle('hidden', !host);
+  $('lNameRo').textContent = host ? '' : rn;
   $('bStart').classList.toggle('hidden', !host);
   $('bStart').disabled = !ps.length;
-  $('bStart').textContent = ps.length <= 1 ? '開始（朋友還沒進來也可以先試玩）' : `開始遊戲（${ps.length} 人）`;
-  $('waitHost').innerHTML = room.err ? `<span class="no">${esc(room.err)}</span>` : (host ? (ps.length ? '' : '至少要有一位玩家（主持螢幕不算）') : '等待房主開始遊戲…');
+  $('bStart').textContent = ps.length <= 1 ? '先開始（等朋友也可以）' : `開始遊戲（${ps.length} 人）`;
+  $('lAvs').innerHTML = ps.slice(0, 5).map(p => `<i title="${esc(p.name)}">${esc([...(p.name || '?')][0])}</i>`).join('');
+  const num = `${ps.length} 人`;
+  if ($('lNum').textContent && $('lNum').textContent !== num) { $('lNum').classList.remove('bump'); void $('lNum').offsetWidth; $('lNum').classList.add('bump'); }
+  $('lNum').textContent = num;
+  $('waitHost').innerHTML = room.err ? `<span class="no">${esc(room.err)}</span>` : (host ? (ps.length ? '' : '至少要有一位玩家') : '等房主按開始…');
 }
 
 function roundLabel(st, n){
@@ -1492,6 +1533,9 @@ $('bJoin').onclick = () => {
 };
 $('joinCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('bJoin').click(); });
 $('bLeave').onclick = leaveRoom;
+/* 房主幫房間取名字：打完（離開輸入框或按 Enter）就同步給大家 */
+$('lName').addEventListener('change', () => { if (isHost()) net.update(`rooms/${roomCode}`, { name: $('lName').value.trim().slice(0, 20) || null }); });
+$('lName').addEventListener('keydown', e => { if (e.key === 'Enter') $('lName').blur(); });
 $('bHome').onclick = leaveRoom;
 const roomUrl = () => location.origin + location.pathname + '?room=' + roomCode;
 async function copyRoomUrl(){
@@ -1501,7 +1545,7 @@ async function copyRoomUrl(){
 /* 手機、平板：直接叫出系統分享選單（LINE、訊息、AirDrop、拷貝…）；電腦沒有分享選單就改成複製 */
 $('bCopy').onclick = async () => {
   if (navigator.share) {
-    try { await navigator.share({ title: '前奏一響・好友對戰', text: `一起來猜歌！房號 ${roomCode}`, url: roomUrl() }); return; }
+    try { await navigator.share({ title: '前奏一響・好友對戰', text: `${room?.name ? '「' + room.name + '」' : ''}一起來猜歌！房號 ${roomCode}`, url: roomUrl() }); return; }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   copyRoomUrl();
@@ -1591,6 +1635,12 @@ if (!FIREBASE_CONFIG.databaseURL) {
     const code = qs.get('room').toUpperCase();
     $('jCode').textContent = code; $('jNick').value = localStorage.getItem('gs_nick') || '';
     show('vJoin');
+    getNet(false).then(n => n.get(`rooms/${code}`)).then(r => {
+      if (!r) return;
+      $('jName').textContent = r.name || '';
+      const ps = Object.values(r.players || {}).filter(p => p.name && !p.screen).sort((a, b) => a.joined - b.joined);
+      $('jWho').textContent = ps.length ? `房間裡已經有 ${ps.length} 人：` + ps.map(p => p.name).join('、') : '';
+    }).catch(() => {});
     const go = async () => {
       const nm = $('jNick').value.trim();
       if (!nm) { $('jMsg').innerHTML = '<span class="no">請先輸入暱稱</span>'; $('jNick').focus(); return; }
