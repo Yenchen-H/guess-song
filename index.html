@@ -250,6 +250,11 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
   .opt b{font-size:14px!important}
   .reveal>div{font-size:12px}
 }
+.who{margin:14px 0 0;text-align:left}
+.who .lb-r{padding:10px 12px;border-radius:12px;background:var(--field);margin-top:6px}
+.who .lb-r.me{box-shadow:inset 0 0 0 2px var(--accent2)}
+.who .you{font-style:normal;font-size:11px;padding:0 6px;border-radius:99px;background:var(--accent2);color:var(--accent2Ink);vertical-align:2px}
+@media(max-width:600px){.who .lb-r{padding:8px 10px;font-size:14px}}
 .end-big{font:900 44px/1.1 var(--font);margin:4px 0;color:var(--accent)}
 .songs{display:flex;flex-direction:column;gap:6px;font-size:14px}
 .songs div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--fieldLine)}
@@ -501,6 +506,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
           </div>
         </div>
         <div id="gNextWrap"></div>
+        <div id="gWho" class="who hidden"></div>
         <button class="linkbtn" id="bReplay">沒聲音？點這裡</button>
       </div>
       <div class="card" id="gSide">
@@ -535,7 +541,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18j</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/18k</footer>
 </div>
 
 <script src="songs.js?v=202612181230"></script>
@@ -632,8 +638,8 @@ function LocalNet(){
   const save = db => { localStorage.setItem(KEY, JSON.stringify(db)); fire(); ch && ch.postMessage(1); };
   ch && (ch.onmessage = fire);
   window.addEventListener('storage', e => { if (e.key === KEY) fire(); });
-  const leaving = [];
-  window.addEventListener('pagehide', () => { const db = load(); leaving.forEach(p => setPath(db, p, null)); save(db); });
+  const leaving = [], offing = [];
+  window.addEventListener('pagehide', () => { const db = load(); leaving.forEach(p => setPath(db, p, null)); offing.forEach(p => { if (getPath(db, p)) setPath(db, p + '/off', true); }); save(db); });
   return {
     kind: 'local',
     now: () => Date.now(),
@@ -641,7 +647,8 @@ function LocalNet(){
     async get(path){ return structuredClone(getPath(load(), path) ?? null); },
     async set(path, val){ const db = load(); setPath(db, path, JSON.parse(JSON.stringify(val ?? null))); save(db); },
     async update(path, obj){ const db = load(); for (const [k, v] of Object.entries(obj)) setPath(db, path + '/' + k, JSON.parse(JSON.stringify(v ?? null))); save(db); },
-    removeOnLeave(path){ leaving.push(path); }
+    removeOnLeave(path){ leaving.push(path); },
+    presence(path){ offing.push(path); return () => { const i = offing.indexOf(path); if (i >= 0) offing.splice(i, 1); }; }
   };
 }
 
@@ -659,7 +666,15 @@ async function FirebaseNet(cfg){
     async get(path){ return (await d.get(d.ref(db, path))).val(); },
     set(path, val){ return d.set(d.ref(db, path), val ?? null); },
     update(path, obj){ return d.update(d.ref(db, path), obj); },
-    removeOnLeave(path){ d.onDisconnect(d.ref(db, path)).remove(); }
+    removeOnLeave(path){ d.onDisconnect(d.ref(db, path)).remove(); },
+    /* 切到 LINE 分享、手機鎖屏時連線會暫時斷掉：只標記「離線」，不把人踢出房間；連回來自動恢復 */
+    presence(path){
+      return d.onValue(d.ref(db, '.info/connected'), s => {
+        if (!s.val()) return;
+        d.onDisconnect(d.ref(db, path + '/off')).set(true);
+        d.get(d.ref(db, path)).then(x => { if (x.exists()) d.update(d.ref(db, path), { off: null }); });
+      });
+    }
   };
 }
 
@@ -829,6 +844,7 @@ async function getNet(forSolo){
 let fbNet = null;   // 每日挑戰排行榜一定走 Firebase
 async function cloud(){ if (!FIREBASE_CONFIG.databaseURL) return null; if (!fbNet) fbNet = FirebaseNet(FIREBASE_CONFIG); return fbNet; }
 
+let unpresence = null;
 async function enterRoom(code, create, settings){
   unlockAudio();
   localStorage.setItem('gs_nick', $('nick').value.trim());
@@ -843,11 +859,13 @@ async function enterRoom(code, create, settings){
   }
   roomCode = code;
   if (create) {
-    await net.set(`rooms/${code}`, { host: pid, status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
+    await net.set(`rooms/${code}`, { host: pid, owner: pid, status: solo ? 'starting' : 'lobby', settings, lives: settings.lives || 0, items: { cut: 1, ext: 1, skip: 1 }, created: net.now() });
   }
-  await net.set(rp('players/' + pid), { name: nick(), score: 0, joined: net.now() });
-  net.removeOnLeave(rp('players/' + pid));
-  if (!solo) history.replaceState(null, '', '?room=' + code);
+  const mine = create ? null : await net.get(rp('players/' + pid));
+  if (mine) await net.update(rp('players/' + pid), { off: null });
+  else await net.set(rp('players/' + pid), { name: nick(), score: 0, joined: net.now() });
+  unpresence && unpresence(); unpresence = net.presence(rp('players/' + pid)) || null;
+  if (!solo) { history.replaceState(null, '', '?room=' + code); localStorage.setItem('gs_lastroom_' + pid, JSON.stringify({ code, pid, at: Date.now() })); }
   unwatch && unwatch();
   unwatch = net.watch(`rooms/${code}`, r => { room = r; render(); });
   clearInterval(hostTimer); hostTimer = setInterval(hostTick, 300);
@@ -855,7 +873,8 @@ async function enterRoom(code, create, settings){
 }
 
 function leaveRoom(){
-  unwatch && unwatch(); unwatch = null;
+  unwatch && unwatch(); unwatch = null; unpresence && unpresence(); unpresence = null;
+  localStorage.removeItem('gs_lastroom_' + pid);
   if (net && roomCode) net.set(solo ? `rooms/${roomCode}` : rp('players/' + pid), null);
   clearInterval(hostTimer); clearInterval(uiTimer); clearTimeout(clipTimer);
   audio.pause(); room = null; roomCode = null; solo = false;
@@ -997,9 +1016,12 @@ function renderPlayers(el, withAnswer){
 function render(){
   if (!room) { if (roomCode) { toast('房間已關閉'); leaveRoom(); } return; }
   if (!room.players || !room.players[pid]) { net.set(rp('players/' + pid), { name: nick(), score: 0, joined: net.now() }); return; }
-  if (!room.players[room.host]) {
-    const first = Object.entries(room.players).sort((a, b) => a[1].joined - b[1].joined)[0];
-    if (first && first[0] === pid) net.update(`rooms/${roomCode}`, { host: pid });
+  if (room.players[pid].off) net.update(rp('players/' + pid), { off: null });
+  const hp = room.players[room.host];
+  if (room.owner === pid && room.host !== pid) net.update(`rooms/${roomCode}`, { host: pid });   // 開房的人回來，房主還給他
+  else if (!hp || hp.off) {   // 房主斷線：先交給在線上的第一個人，避免遊戲卡住
+    const first = Object.entries(room.players).filter(([, p]) => !p.off).sort((a, b) => a[1].joined - b[1].joined)[0];
+    if (first && first[0] === pid && room.host !== pid) net.update(`rooms/${roomCode}`, { host: pid });
   }
   if (room.status === 'lobby') renderLobby();
   else if (room.status === 'end') renderEnd();
@@ -1014,7 +1036,7 @@ function joinToasts(ps){
 function renderLobbyPlayers(ps){
   $('lPlayers').innerHTML = ps.map(p => {
     const host = p.id === room.host, me = p.id === pid;
-    return `<div class="player ${me ? 'me' : ''}"><span class="pl"><span class="av">${esc([...(p.name || '?')][0])}</span>${host ? '<span class="crown" title="房主">👑</span>' : ''}<span>${esc(p.name)}</span>${me ? '<span class="you">你</span>' : ''}</span>${host ? '<span class="tag">房主</span>' : ''}</div>`;
+    return `<div class="player ${me ? 'me' : ''}"><span class="pl"><span class="av">${esc([...(p.name || '?')][0])}</span>${host ? '<span class="crown" title="房主">👑</span>' : ''}<span>${esc(p.name)}</span>${me ? '<span class="you">你</span>' : ''}${p.off ? '<span class="muted small">（離線）</span>' : ''}</span>${host ? '<span class="tag">房主</span>' : ''}</div>`;
   }).join('') + (ps.length < 2 ? '<div class="player pending">等朋友點連結加入…</div>' : '');
 }
 function renderLobby(){
@@ -1065,6 +1087,20 @@ function playRound(r, key){
   if (len) clipTimer = setTimeout(() => { if (lastRoundKey === key) audio.pause(); }, len * 1000);
 }
 
+function renderWho(r){
+  if (solo) { $('gWho').classList.add('hidden'); return; }
+  const ans = room.answers || {}, ps = playersSorted(), rev = room.status === 'reveal';
+  const done = ps.filter(p => ans[p.id]).length;
+  const head = rev ? '這首結束 ・ 下一首馬上開始' : `${done === ps.length ? '大家都答完了' : '等其他人作答'} ・ ${done} / ${ps.length}`;
+  $('gWho').innerHTML = `<div class="lb-h">${head}</div>` + ps.map((p, i) => {
+    const a = ans[p.id];
+    let res;
+    if (!rev) res = a ? '<span class="ok">已作答</span>' : p.off ? '<span class="muted">離線</span>' : '<span class="muted">作答中…</span>';
+    else res = a ? (a.correct ? `<span class="ok">${a.fast ? '🥇 ' : '✓ '}${((a.at - r.startAt) / 1000).toFixed(1)}s ・ +${a.pts.toLocaleString()}</span>` : '<span class="no">✗ 答錯</span>') : '<span class="muted">沒作答</span>';
+    return `<div class="lb-r ${p.id === pid ? 'me' : ''}"><b class="lb-n">${i + 1}</b><span class="lb-name">${esc(p.name)}${p.id === pid ? ' <i class="you">你</i>' : ''}</span><span class="lb-res">${res}</span><b class="lb-s">${(p.score || 0).toLocaleString()}</b></div>`;
+  }).join('') + (rev && ps.some(p => ans[p.id]?.fast) ? '<div class="small muted" style="margin-top:4px">🥇 最快答對 +200</div>' : '');
+  $('gWho').classList.remove('hidden');
+}
 function renderGame(){
   show('vGame');
   const st = room.settings;
@@ -1116,6 +1152,7 @@ function renderGame(){
     $('gType').disabled = !!myAns || room.status !== 'playing';
   }
 
+  renderWho(r);
   // 極速題標示、片段按鈕、道具
   $('gSpeed').classList.toggle('hidden', !r.speed);
   $('bReplay').classList.toggle('hidden', room.status !== 'playing' || !!myAns);
@@ -1141,14 +1178,6 @@ function renderGame(){
     const sec = myAns ? ((myAns.at - r.startAt) / 1000).toFixed(1) : '';
     const mine = screen ? '' : myAns ? (myAns.correct ? `<div class="big ok">答對了！${sec} 秒 ・ +${myAns.pts}${myAns.combo >= 2 ? ` ・ ${myAns.combo} 連擊` : ''}</div>` : `<div class="big no">答錯了</div>`) : `<div class="big muted">沒有作答</div>`;
     $('gReveal').innerHTML = `${mine}<h3>${esc(s.title)}</h3><div>${esc(s.artist)}${s.year ? ' ・ ' + s.year : ''}${r.url ? ` ・ <a class="am" href="${esc(r.url)}" target="_blank" rel="noopener">Apple Music 聽完整版 ↗</a>` : ''}</div>${s.work ? `<div class="muted small">${esc(s.work.replace(':', '：'))}</div>` : ''}`;
-    if (!solo) {
-      const ans = room.answers || {};
-      $('gReveal').insertAdjacentHTML('beforeend', '<div class="lb"><div class="lb-h">目前排名</div>' + playersSorted().map((p, i) => {
-        const a = ans[p.id];
-        const res = a ? (a.correct ? `<span class="ok">✓ +${a.pts}</span> <small>${((a.at - r.startAt) / 1000).toFixed(1)} 秒</small>` : '<span class="no">✗ 答錯</span>') : '<span class="muted">沒作答</span>';
-        return `<div class="lb-r ${p.id === pid ? 'me' : ''}"><b class="lb-n">${i + 1}</b><span class="lb-name">${esc(p.name)}</span><span class="lb-res">${res}</span><b class="lb-s">${p.score || 0}</b></div>`;
-      }).join('') + '</div>');
-    }
     $('gReveal').insertAdjacentHTML('beforeend', `<div class="report">片段有問題？<button data-why="${st.clip === 'chorus' ? 'not-chorus' : 'bad-clip'}">${st.clip === 'chorus' ? '不是副歌' : '片段不好猜'}</button>・<button data-why="wrong-song">放錯歌</button></div>`);
     if (solo) $('gNextWrap').innerHTML = (`<button class="btn go next" id="bNext">${(room.played || []).length >= st.rounds && st.mode !== 'survival' ? '看結果' : '下一首'} →</button><div class="keys small muted">鍵盤：1–9 選答案 ・ 空白鍵 重播 ・ Enter 下一首</div>`);
     $('gReveal').classList.remove('hidden');
@@ -1416,11 +1445,13 @@ async function hostTick(){
       await nextRound();
     } else if (room.status === 'playing' && r) {
       const ans = room.answers || {};
-      const ids = Object.keys(room.players || {}).filter(id => !room.players[id].screen);
+      const ids = Object.keys(room.players || {}).filter(id => !room.players[id].screen && (!room.players[id].off || ans[id]));
       const allDone = ids.length && ids.every(id => ans[id]);
       if (now >= r.endAt || (allDone && now >= r.startAt)) {
         // 單人：等玩家按「下一首」；對戰：5 秒後自動下一首
-        const upd = { status: 'reveal', revealUntil: now + (solo ? 3600000 : 5000) };
+        const upd = { status: 'reveal', revealUntil: now + (solo ? 3600000 : 6000) };
+        // 對戰：最快答對的人 +200
+        const fastest = solo ? null : ids.filter(id => ans[id] && ans[id].correct).sort((a, b) => ans[a].at - ans[b].at)[0];
         for (const id of ids) {
           const a = ans[id], p = room.players[id];
           const ok = !!(a && a.correct);
@@ -1430,7 +1461,8 @@ async function hostTick(){
           upd[`players/${id}/marks`] = [...(p.marks || []), ok ? 1 : 0];
           upd[`players/${id}/times`] = [...(p.times || []), ok ? Math.round((a.at - r.startAt) / 100) / 10 : -1];
           if (ok) {
-            const pts = Math.round(a.pts * comboMult(streak));
+            const pts = Math.round(a.pts * comboMult(streak)) + (id === fastest && ids.length > 1 ? 200 : 0);
+            if (id === fastest && ids.length > 1) upd[`answers/${id}/fast`] = true;
             upd[`answers/${id}/pts`] = pts; upd[`answers/${id}/combo`] = streak;
             upd[`players/${id}/score`] = (p.score || 0) + pts;
           }
@@ -1549,7 +1581,13 @@ if (!FIREBASE_CONFIG.databaseURL) {
 }
 {
   const qs = new URLSearchParams(location.search);
-  if (qs.get('room')) {
+  let last = null; try { last = JSON.parse(localStorage.getItem('gs_lastroom_' + pid)); } catch (e) {}
+  const back = qs.get('room') && last && last.code === qs.get('room').toUpperCase() && last.pid === pid && Date.now() - last.at < 3 * 3600e3;
+  if (back) {
+    // 已經在這個房間裡（例如切去 LINE 分享後頁面被重新整理）：直接回到房間，不用再填暱稱
+    solo = false; cfg.mode = 'battle';
+    enterRoom(last.code, false).then(ok => { if (!ok) { localStorage.removeItem('gs_lastroom_' + pid); history.replaceState(null, '', location.pathname); } });
+  } else if (qs.get('room')) {
     const code = qs.get('room').toUpperCase();
     $('jCode').textContent = code; $('jNick').value = localStorage.getItem('gs_nick') || '';
     show('vJoin');
@@ -1574,7 +1612,7 @@ if (!FIREBASE_CONFIG.databaseURL) {
     } catch (e) {}
   }
   renderHome();
-  if (qs.get('room')) setTimeout(() => $('jNick').focus(), 50);
+  if (qs.get('room') && !back) setTimeout(() => $('jNick').focus(), 50);
 }
 </script>
 </body>
