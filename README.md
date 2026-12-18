@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-19
+- **12/19a**: Added 11 Taiwanese songs from my list (e.g. 我甘願重新愛過, 綿綿無絕期, 講袂出喙的情話, 鹹酸苦汫, 寫一條歌，寫你我爾爾, 別人的); 5 others were already in the bank.
 - **12/18u**: Removed the "by theme" scope tab. Any saved theme filter is cleared.
 - **12/18t**: Taiwanese songs:
   - fixed 14 songs by 美秀集團, 滅火器, and 拍謝少年 (plus 若月亮沒來) that were labelled as Mandarin
