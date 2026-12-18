@@ -1,90 +1,170 @@
-# 前奏一響 · 猜歌派對
+# 前奏一響 · Guess-the-Song Party
 
-聽 30 秒試聽片段，跟朋友比誰最快猜出歌名的多人猜歌遊戲。
+A multiplayer guess-the-song game. Listen to a short preview clip and race your friends to name the song.
 
-**線上遊玩：** https://yenchen-h.github.io/guess-song/
+**Play online:** https://yenchen-h.github.io/guess-song/
 
-## 玩法
+## Credits and inspiration
 
-| 玩法 | 說明 |
+This project is based on the original design and game structure of **耳熟能詳 · 華語金曲猜歌王** ([songla.codegi.org](https://songla.codegi.org/)). The game modes, scope tabs, answer types, settings, and battle-room flow all follow songla's original concept. All credit for that concept belongs to its creator.
+
+This version does three things:
+
+- **Expands the song bank** to about 5,100 songs (Mandarin, Taiwanese, Cantonese, English, Korean, and Japanese), including my own playlists.
+- Uses its own visual design (a record-shop theme).
+- Runs multiplayer on its own Firebase database.
+
+It is a personal, non-commercial project for playing with friends. If you enjoy it, please visit and support the original at [songla.codegi.org](https://songla.codegi.org/).
+
+## Game modes
+
+| Mode | How it works |
 |---|---|
-| 經典 10 題 | 一個人玩 10 首歌，答得越快分數越高 |
-| 生存模式 | 3 條命，答錯扣一條；第 1 題播 10 秒，之後每題少 1 秒，最少 2 秒 |
-| 闖關模式 | 10 關，每關 5 首；第 1 關要 2400 分，每關多 200 分，過關才解鎖下一關 |
-| 每日挑戰 | 每天所有人同一組 5 首（華語＋台語熱門歌），第一次的成績會上當天排行榜 |
-| 好友對戰 | 開房間把連結傳給朋友，各自用手機搶答；也可以勾「主持螢幕」把一台投到電視 |
+| Classic | 10 songs; the faster you answer, the more points you get |
+| Survival | 3 lives; a wrong answer costs one. The clip starts at 10 s and gets 1 s shorter each round (minimum 2 s) |
+| Levels | 10 levels of 5 songs each. Level 1 needs 2,400 points, and each level after that needs 200 more |
+| Daily challenge | The same 5 songs for everyone each day. Your first score goes on the daily leaderboard |
+| Battle with friends | Create a room and share the link, then everyone answers on their own phone. One device can also be the "host screen" on a TV |
 
-## 設定
+## Settings
 
-- **出題範圍**（可複選）：依語言、依主題、依歌手，每個選項旁邊會顯示有幾首歌
-- **作答方式**：選擇題、打字（分數 ×1.6）、猜劇名（聽主題曲選電影或劇名）
-- **更多設定**：出題片段（從頭播／隨機片段）、難度（簡單／普通／困難）、4／6／9 選 1、每題秒數、年份、題庫範圍、題數（好友對戰）
-- **減少重複**：最近玩過的歌會排到最後才出
-- **Apple Music 連結**：公布答案時可以點「在 Apple Music 聽完整版」
-- **分享設定**：按「分享設定」會複製一個連結，朋友打開就能玩同一組設定
-- 倒數 3、2、1 和最後 5 秒會有嗶聲提醒
+- **Song scope**, multi-select: by language or by artist. Each chip shows how many songs it covers.
+- **Answer type**: multiple choice, typing (×1.6 points), or guess the movie or drama from its theme song.
+- **More**:
+  - clip start (from the beginning or a random part)
+  - difficulty
+  - 4, 6, or 9 options
+  - seconds per round
+  - year range slider (up to the current year)
+  - number of rounds in battle
+- **Fair rotation**: songs that have been played less often are drawn first, and recently played songs go to the back.
+- **Extras**:
+  - Apple Music link for every song
+  - sound effects and countdown beeps
+  - combo multiplier
+  - speed rounds
+  - lifelines (cut half, extend time, skip)
+  - share a result image or a settings link
 
-## 運作方式
+## How it works
 
-遊戲由 `index.html`（程式與畫面）和 `songs.js`（歌單）兩個檔案組成，分成三個部分：
+The game is two files:
 
-- **題庫**：寫在 `songs.js`，約 4,700 首歌，一行一首
-- **音樂**：播放的是 Apple iTunes 官方 30 秒試聽片段。程式每題即時向 iTunes 查詢試聽網址，不下載、不轉存任何音檔。找不到試聽的歌會自動換下一首
-- **多人連線**：用 Firebase Realtime Database。每個房間存在資料庫的 `rooms/房號` 底下，房主寫入「現在播第幾題」，所有玩家的瀏覽器會即時同步看到
+- `index.html`: the app and its UI
+- `songs.js`: the song bank, one line per song
 
-## 維護歌單
+**Audio**: each round looks up the official 30-second preview from the Apple iTunes Search API. No audio is downloaded or stored. If a song has no preview, the game moves on to the next song.
 
-所有歌都在 **`songs.js`**，一行一首，格式是 `歌名|歌手|年份|語言|標籤|出處`。檔案分成四區：
+**Multiplayer**: uses Firebase Realtime Database. Each room lives at `rooms/<code>`. The host's browser draws the songs and writes the current round, and every player's browser syncs in real time.
 
-| 區塊 | 用途 |
-|---|---|
-| `MY_SONGS` | 我的歌單，會出現在「我的歌單」主題 |
-| `EXTRA_SONGS` | 近期新增（抖音熱門等） |
-| `MAIN_SONGS` | 主要題庫，預設只從這裡和上面兩區出題 |
-| `MORE_SONGS` | 延伸曲目，較冷門，只有選「全部歌曲」才會出 |
+## Maintaining the song list
 
-- **刪除**：整行刪掉
-- **暫時不出**：行首加 `#`，之後拿掉就恢復
-- **覺得太冷門但不想刪**：把那一行剪下，貼到 `MORE_SONGS` 區
-- **新增**：在任一區加一行。語言代碼 `zh` 華語、`tw` 台語、`yue` 粵語、`en` 英語、`jp` 日語、`kr` 韓語、`ot` 其他
-- 歌名或歌手有其他寫法（簡體、英文名）用 `/` 接在後面，例如 `漠河舞廳/漠河舞厅|柳爽|2021|zh|tiktok|`
-- 標籤用逗號分開，常用的有 `tiktok`、`ktv`、`ost`、`sad`、`crush`、`wed`、`grad`、`cheer`、`party`、`rock`、`rap`、`anime`、`kids`
-- 出處寫成 `電影:片名` 或 `台劇:劇名`，猜劇名模式會用到
+Each line in `songs.js` has this format:
 
-在 GitHub 上改：打開 `songs.js` → 右上角鉛筆圖示 → `Ctrl + F` 找歌名 → 修改 → 綠色 **Commit changes**，一兩分鐘後網站更新。
+```
+title[/alias]|artist[/alias]|year|lang|tags|source
+```
 
-## 自己架一份
+- **Languages**: `zh` Mandarin, `tw` Taiwanese, `yue` Cantonese, `en` English, `jp` Japanese, `kr` Korean, `ot` other.
+- **Aliases** (simplified Chinese, English names) go after `/`.
+- **Tags** are comma-separated, for example `tiktok`, `ktv`, `ost`, `sad`, `party`, `rock`, or `rap`.
+- **Source** has the form `電影:片名` or `台劇:劇名`. It is used by the guess-the-drama mode.
+- **To disable a line** without deleting it, start it with `#`. Section headers start with `# ----`.
+- **Blocks**: `MY_SONGS` holds my own playlist. `EXTRA_SONGS` holds recent additions. `MAIN_SONGS` holds everything else. All blocks are in the draw pool.
 
-1. **Firebase**：到 [Firebase 主控台](https://console.firebase.google.com) 建立專案，開一個 Realtime Database（建議選新加坡 asia-southeast1），規則設成：
+Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check, where a duplicate means the same title **and** artist. The sheet is then imported into `songs.js`.
+
+## Hosting your own copy
+
+1. Create a Firebase project with a Realtime Database (asia-southeast1 is a good region), then set these rules:
 
    ```json
    {
      "rules": {
-       "rooms": {
-         "$room": { ".read": true, ".write": true }
-       },
-       "daily": {
-         "$date": { ".read": true, "$uid": { ".write": true } }
-       },
-       "reports": {
-         "$id": { ".write": "!data.exists()" }
-       }
+       "rooms":   { "$room": { ".read": true, ".write": true } },
+       "daily":   { "$date": { ".read": true, "$uid": { ".write": true } } },
+       "reports": { "$id":   { ".write": "!data.exists()" } }
      }
    }
    ```
 
-   這樣只開放 `rooms`（房間）和 `daily`（每日挑戰排行榜）讓玩家讀寫；`reports` 是玩家按「片段有問題」的回報，只能新增、不能讀，你到 Firebase 主控台的 Data 分頁就看得到。資料庫其他地方保持鎖住。
+2. In `index.html`, set `FIREBASE_CONFIG.databaseURL` to your database URL. If you leave it empty, the game runs in local test mode, where multiple tabs in one browser simulate players.
+3. Put `index.html` and `songs.js` on any static host, such as GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
 
-2. **設定**：打開 `index.html`，把 `FIREBASE_CONFIG` 裡的 `databaseURL` 換成你自己的資料庫網址。`databaseURL` 留空時，遊戲會進入「本機測試模式」，只能在同一個瀏覽器開多個分頁模擬多人。
+## Known limitations
 
-3. **上線**：把 `index.html` 和 `songs.js` 放在同一個資料夾，上傳到任何靜態網頁空間，例如 GitHub Pages（Settings → Pages → Deploy from a branch → `main` / root）。
+- The `rooms` rules are open, which is fine for friends but not for public competitions.
+- Some school or office networks block Apple's music service. If that happens, try mobile data.
+- A phone that is locked, or that switches to another app, stays marked "answering" until the network notices it went offline. Until then, the round waits for the timer.
 
-## 已知限制
+## Changelog
 
-- 遊戲中如果房主斷線，會由最早加入的玩家接手，那一題可能會停幾秒才繼續
-- 規則允許任何人讀寫 `rooms`，適合朋友間遊玩，不適合公開比賽
-- 部分學校或公司網路會擋 Apple 的音樂服務，聽不到歌時可以換手機網路試試
+The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
-## 版權說明
+### 2026-12-19
+- **12/18u**: Removed the "by theme" scope tab. Any saved theme filter is cleared.
+- **12/18t**: Taiwanese songs:
+  - fixed 14 songs by 美秀集團, 滅火器, and 拍謝少年 (plus 若月亮沒來) that were labelled as Mandarin
+  - added 雨水我問你, 多情兄, 虧欠, 秋風夜雨, and 酒矸倘賣嘸
+- **12/18s**: The room creator gets the host role back after closing the page or leaving and coming back. The same phone is recognized, so the score carries over and there is no duplicate player.
+- **12/18r**: Battle moves to the next song automatically 2 s after everyone has answered, with no host tap needed. The next preview is prefetched while players answer.
+- **12/18q**: Merged the former "extended/cold" pool into the main bank, so all songs can be drawn. Draws are balanced by play count.
+- **12/18p**: Added 21 viral TikTok hits and tagged 68 existing songs as `tiktok`.
+- **12/18o**: All 玖壹壹 songs (29) are now in the main bank.
 
-試聽音樂由 Apple iTunes 提供，本遊戲只播放官方公開的 30 秒試聽片段，歌曲版權屬於原權利人。
+### 2026-12-18
+- **12/18n**: The reveal after everyone answers is shorter.
+- **12/18m**: Fixed a blank lobby with Firebase. Firebase drops empty arrays, which broke the settings summary and the player list.
+- **12/18l**: Lobby redesign:
+  - room name, editable by the host
+  - large centered room code
+  - fixed bottom bar with player avatars, count, and the Start button
+  - join sound and vibration
+  - the invite screen shows who is already in the room
+- **12/18k**: Battle updates:
+  - the fastest correct answer gets **+200** and a 🥇
+  - a table under the options shows who has answered and who is still answering
+  - the host is no longer removed when switching to LINE to share; disconnected players are marked offline instead
+- **12/18j**: New 60/30/10 palette: linen, navy, and amber.
+- **12/18i**: The phone layout fits on one screen.
+- Imported my Spotify playlist: 253 songs into `MY_SONGS`, 110 duplicates skipped.
+- **12/18h**:
+  - speed rounds and "listen longer"
+  - lifelines: cut half, extend, skip
+  - volume control
+  - clip reporting
+  - shareable result image
+  - ring countdown timer
+- **12/18g**:
+  - correct and wrong sound effects, plus combo bonus
+  - battle reveals the answer only after everyone answers
+  - solo mode waits for "next"
+  - keyboard shortcuts
+  - end screen with a per-round right/wrong row, stats, title, and personal best
+- **12/18f**: Apple Music links on the end-screen song list.
+- **12/18e**: The Apple Music link sits on the same line as the artist and year.
+- **12/18d**: The invite button opens the phone's native share sheet.
+- Song bank update from my Excel sheet:
+  - removed 37 songs and added 181
+  - added 45 popular 2000–2026 Mandarin songs
+- **12/18b**:
+  - music always stops after answering
+  - the lobby shows every player as they join
+  - version label in the footer
+- The song list moved into `songs.js`, one line per song.
+- First release:
+  - record-shop design and Firebase multiplayer
+  - 9-option answers and countdown beeps
+  - survival, levels, and daily challenge modes, plus the TV host screen
+  - scope tabs and answer types
+  - share-settings link
+  - year range slider
+  - invite link goes straight to the lobby
+  - host-only settings
+  - live leaderboard
+  - TikTok theme
+  - Apple Music link
+
+## Copyright
+
+Audio previews are provided by Apple iTunes. The game only plays the official public 30-second previews. All songs belong to their respective rights holders.
