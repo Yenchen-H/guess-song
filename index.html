@@ -412,7 +412,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
       <div id="setBody">
         <h2>出題範圍 <span class="muted small">可複選</span></h2>
         <div class="tabs" role="tablist">
-          <button class="tab on" data-t="tLang">依語言</button><button class="tab" data-t="tArtist">依歌手</button>
+          <button class="tab on" data-t="tLang">依語言</button><button class="tab" data-t="tTheme">依主題</button><button class="tab" data-t="tArtist">依歌手</button>
         </div>
         <div id="tLang" class="chips tpane"></div>
         <div id="tTheme" class="chips tpane hidden"></div>
@@ -454,8 +454,8 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
             <input type="range" id="yTo" aria-label="到哪一年">
           </div>
           <div class="yr-ends small muted"><span id="yMin"></span><span id="yMax"></span></div>
-          <label class="f hidden" for="sPool">題庫範圍</label>
-          <select id="sPool" class="hidden"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
+          <label class="f" for="sPool">題庫範圍</label>
+          <select id="sPool"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
         </details>
       </div>
     </div>
@@ -622,11 +622,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19j</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19k</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612191405"></script>
+<script src="songs.js?v=202612191400k"></script>
 <script type="module">
 /* =========================================================
    1. 設定區：把 Firebase 的設定值貼在這裡
@@ -859,7 +859,7 @@ const MODES = {
 };
 const ANSWERS = { choice: '選擇題', type: '打字', drama: '猜劇名' };
 const DIFFS = { easy: '簡單', normal: '普通', hard: '困難' };
-const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'all', rounds:10, level:1 };
+const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'main', rounds:10, level:1 };
 const LEVELS = 10, LEVEL_SONGS = 5;
 const levelTarget = L => 2400 + (L - 1) * 200;          // 第 1 關 2400 分，每關多 200
 const survivalClip = n => Math.max(2, 11 - n);           // 生存模式：第 1 題播 10 秒，之後每題少 1 秒，最少 2 秒
@@ -867,7 +867,8 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const DAILY = { langs:['zh','tw'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:20, yearFrom:0, yearTo:0, pool:'main', rounds:5 };
 
 let cfg = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem('gs_cfg')) }; } catch (e) { return { ...DEF }; } })();
-cfg.themes = [];   // 「依主題」已拿掉：清掉以前存的主題篩選，免得看不到卻還在作用
+// 12/19k：冷門歌移回延伸曲目，預設只從主要題庫出題（之前存成「全部」的改回來一次）
+if (!localStorage.getItem('gs_pool_v2')) { cfg.pool = 'main'; localStorage.setItem('gs_pool_v2', '1'); }
 const saveCfg = () => localStorage.setItem('gs_cfg', JSON.stringify(cfg));
 const unlockedLevel = () => +localStorage.getItem('gs_level') || 1;
 const uid = (() => { let v = localStorage.getItem('gs_uid'); if (!v) { v = 'u' + Math.random().toString(36).slice(2, 12); localStorage.setItem('gs_uid', v); } return v; })();

@@ -70,7 +70,7 @@ title[/alias]|artist[/alias]|year|lang|tags|source
 - **Tags** are comma-separated, for example `tiktok`, `ktv`, `ost`, `sad`, `party`, `rock`, or `rap`.
 - **Source** has the form `電影:片名` or `台劇:劇名`. It is used by the guess-the-drama mode.
 - **To disable a line** without deleting it, start it with `#`. Section headers start with `# ----`.
-- **Blocks**: `MY_SONGS` holds my own playlist. `EXTRA_SONGS` holds recent additions. `MAIN_SONGS` holds everything else. All blocks are in the draw pool.
+- **Blocks**: `MY_SONGS` holds my own playlist. `EXTRA_SONGS` holds recent additions. `MAIN_SONGS` holds the main bank. `MORE_SONGS` holds less-known songs, which are only drawn when "all songs" is selected.
 
 Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check, where a duplicate means the same title **and** artist. The sheet is then imported into `songs.js`.
 
@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-19
+- **12/19k**: Brought back the "by theme" scope tab and the song-pool setting. The 2,155 less-known songs are back in the extended pool (`MORE_SONGS`). By default only the main pool is drawn; choose "all songs" to include the extended pool.
 - **12/19j**: Checked the bank against Wikipedia's list of most-viewed Chinese music videos on YouTube (top 60, all 90M+ views). Added the 7 that were missing (再見公主, 是什麼讓我遇見這樣的你, 剛好遇見你, 愛你 by 陳芳語, 想你的夜, 沒有你陪伴真的好孤單, 過客 by 阿涵).
 - **12/19i**: Added 假性愛 (薇薇) and 崴孟三百天禮物 (崴崴孟孟).
 - **12/19h**: Reverted the 12/19g timing change (back to 2 s reveal after everyone answers).

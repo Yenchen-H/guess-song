@@ -3019,7 +3019,82 @@ abcdefu|GAYLE|2021|en|tiktok|
 Savage Love|Jason Derulo、Jawsh 685|2020|en|tiktok|
 Unholy|Sam Smith、Kim Petras|2022|en|tiktok|
 Smart|LE SSERAFIM|2024|kr|tiktok|
-# ---- 12/18 原本的「延伸曲目」（冷門池）全部併入主要題庫 ----
+# ---- 12/18 台語補充 ----
+雨水我問你|茄子蛋|2018|tw||
+多情兄|新寶島康樂隊|1993|tw|ktv|
+虧欠|龍千玉|1999|tw|ktv|
+秋風夜雨|伍佰、China Blue|1998|tw||
+酒矸倘賣嘸|蘇芮|1983|tw|ost|
+# ---- 12/19 使用者指定台語歌 ----
+我甘願重新愛過|洋蔥、狗柏|2026|tw||
+綿綿無絕期|黃奇斌|2026|tw||
+講袂出喙的情話|許富凱|2026|tw||
+有你有我|春風、王識賢|2026|tw||
+總有一工|理想混蛋|2026|tw||
+鹹酸苦汫|麋先生聖皓、王識賢|2026|tw||
+咱到遮就為止|黃奇斌|2026|tw||
+伊的身邊已經有別人2023/伊的身邊已經有別人 2023|許富凱、血肉果汁機|2023|tw||
+刺到整身軀|春風、潤少、970|2023|tw||
+寫一條歌，寫你我爾爾|蕭煌奇、茄子蛋|2021|tw||
+別人的|徐若瑄|2020|tw||
+# ---- 12/19 拍謝少年全專輯、滅火器熱門歌 ----
+噪音公寓|拍謝少年|2024|tw|indie,rock|
+佇驚惶中騎車|拍謝少年|2024|tw|indie,rock|
+共身軀完全放予去|拍謝少年|2024|tw|indie,rock|
+踅神夢|拍謝少年|2024|tw|indie,rock|
+袂赴啊|拍謝少年|2024|tw|indie,rock|
+我閣有偌濟時間|拍謝少年|2024|tw|indie,rock|
+愛是啥貨|拍謝少年|2024|tw|indie,rock|
+世界第一戇|拍謝少年|2024|tw|indie,rock|
+時代看顧正義的人|拍謝少年|2021|tw|indie,rock|
+出巡|拍謝少年|2021|tw|indie,rock|
+望時間會留|拍謝少年|2021|tw|indie,rock|
+兄弟沒夢不應該|拍謝少年|2017|tw|indie,rock|
+北海老英雄|拍謝少年|2017|tw|indie,rock|
+佮你的灶跤|拍謝少年|2017|tw|indie,rock|
+契囝|拍謝少年|2017|tw|indie,rock|
+輸贏囥一邊|拍謝少年|2017|tw|indie,rock|
+朋友啊|拍謝少年|2017|tw|indie,rock|
+我們苦難的蘋果班|拍謝少年|2012|tw|indie,rock|
+貳伍這冬|拍謝少年|2012|tw|indie,rock|
+海馬迴|拍謝少年|2012|tw|indie,rock|
+新迪爵戀曲|拍謝少年|2012|tw|indie,rock|
+夢中見|拍謝少年|2012|tw|indie,rock|
+湯姆熊|拍謝少年|2012|tw|indie,rock|
+Song For You|滅火器/Fire EX.|2007|tw|rock|
+Let's Go/爆衝吧|滅火器/Fire EX.|2007|tw|rock|
+Pass Away/Passaway|滅火器/Fire EX.|2007|tw|rock|
+惡夢9125|滅火器/Fire EX.|2007|tw|rock|
+日子|滅火器/Fire EX.|2009|tw|rock|
+舊照片|滅火器/Fire EX.|2009|tw|rock|
+夏天結束以前|滅火器/Fire EX.|2009|zh|rock|
+南國的風|滅火器/Fire EX.|2009|tw|rock|
+黃昏公路|滅火器/Fire EX.|2009|tw|rock|
+我在哪裡|滅火器/Fire EX.|2009|zh|rock|
+欲走無路|滅火器/Fire EX.|2013|tw|rock|
+憂愁戀歌|滅火器/Fire EX.|2013|tw|rock|
+頂樓天光|滅火器/Fire EX.|2013|tw|rock|
+十九|滅火器/Fire EX.|2013|tw|rock|
+人生|滅火器/Fire EX.|2013|tw|rock|
+站在這裡|滅火器/Fire EX.|2013|zh|rock|
+今天的我|滅火器/Fire EX.|2015|zh|rock|電影:冠軍之路
+無名英雄|滅火器/Fire EX.|2020|tw|rock|
+海島冒險王|滅火器/Fire EX.|2016|zh|rock|
+# ---- 12/19 使用者加歌 ----
+假性愛|薇薇||zh||
+崴孟三百天禮物|崴崴孟孟||zh||
+# ---- 12/19 YouTube 破億華語 MV 補漏（維基百科列表比對） ----
+再見公主|李毓芬|2022|zh||
+是什麼讓我遇見這樣的你|白安|2012|zh|ktv|
+剛好遇見你|李玉剛|2016|zh||
+愛你|陳芳語|2012|zh||
+想你的夜|關喆|2013|zh|sad|
+沒有你陪伴真的好孤單|夢然|2018|zh|tiktok,sad|
+過客|阿涵|2019|zh|tiktok,sad|
+`;
+
+/* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
+window.MORE_SONGS = `
 美人計|蔡依林|2009|zh||
 水手怕水|周杰倫|2011|zh||
 騎士精神|蔡依林|2003|zh||
@@ -5175,80 +5250,4 @@ One More Try|5566|2004|zh||
 表面的和平|陳綺貞|2005|zh||
 煙火|陳綺貞|2009|zh||
 小船|陳綺貞|2018|zh||
-# ---- 12/18 台語補充 ----
-雨水我問你|茄子蛋|2018|tw||
-多情兄|新寶島康樂隊|1993|tw|ktv|
-虧欠|龍千玉|1999|tw|ktv|
-秋風夜雨|伍佰、China Blue|1998|tw||
-酒矸倘賣嘸|蘇芮|1983|tw|ost|
-# ---- 12/19 使用者指定台語歌 ----
-我甘願重新愛過|洋蔥、狗柏|2026|tw||
-綿綿無絕期|黃奇斌|2026|tw||
-講袂出喙的情話|許富凱|2026|tw||
-有你有我|春風、王識賢|2026|tw||
-總有一工|理想混蛋|2026|tw||
-鹹酸苦汫|麋先生聖皓、王識賢|2026|tw||
-咱到遮就為止|黃奇斌|2026|tw||
-伊的身邊已經有別人2023/伊的身邊已經有別人 2023|許富凱、血肉果汁機|2023|tw||
-刺到整身軀|春風、潤少、970|2023|tw||
-寫一條歌，寫你我爾爾|蕭煌奇、茄子蛋|2021|tw||
-別人的|徐若瑄|2020|tw||
-# ---- 12/19 拍謝少年全專輯、滅火器熱門歌 ----
-噪音公寓|拍謝少年|2024|tw|indie,rock|
-佇驚惶中騎車|拍謝少年|2024|tw|indie,rock|
-共身軀完全放予去|拍謝少年|2024|tw|indie,rock|
-踅神夢|拍謝少年|2024|tw|indie,rock|
-袂赴啊|拍謝少年|2024|tw|indie,rock|
-我閣有偌濟時間|拍謝少年|2024|tw|indie,rock|
-愛是啥貨|拍謝少年|2024|tw|indie,rock|
-世界第一戇|拍謝少年|2024|tw|indie,rock|
-時代看顧正義的人|拍謝少年|2021|tw|indie,rock|
-出巡|拍謝少年|2021|tw|indie,rock|
-望時間會留|拍謝少年|2021|tw|indie,rock|
-兄弟沒夢不應該|拍謝少年|2017|tw|indie,rock|
-北海老英雄|拍謝少年|2017|tw|indie,rock|
-佮你的灶跤|拍謝少年|2017|tw|indie,rock|
-契囝|拍謝少年|2017|tw|indie,rock|
-輸贏囥一邊|拍謝少年|2017|tw|indie,rock|
-朋友啊|拍謝少年|2017|tw|indie,rock|
-我們苦難的蘋果班|拍謝少年|2012|tw|indie,rock|
-貳伍這冬|拍謝少年|2012|tw|indie,rock|
-海馬迴|拍謝少年|2012|tw|indie,rock|
-新迪爵戀曲|拍謝少年|2012|tw|indie,rock|
-夢中見|拍謝少年|2012|tw|indie,rock|
-湯姆熊|拍謝少年|2012|tw|indie,rock|
-Song For You|滅火器/Fire EX.|2007|tw|rock|
-Let's Go/爆衝吧|滅火器/Fire EX.|2007|tw|rock|
-Pass Away/Passaway|滅火器/Fire EX.|2007|tw|rock|
-惡夢9125|滅火器/Fire EX.|2007|tw|rock|
-日子|滅火器/Fire EX.|2009|tw|rock|
-舊照片|滅火器/Fire EX.|2009|tw|rock|
-夏天結束以前|滅火器/Fire EX.|2009|zh|rock|
-南國的風|滅火器/Fire EX.|2009|tw|rock|
-黃昏公路|滅火器/Fire EX.|2009|tw|rock|
-我在哪裡|滅火器/Fire EX.|2009|zh|rock|
-欲走無路|滅火器/Fire EX.|2013|tw|rock|
-憂愁戀歌|滅火器/Fire EX.|2013|tw|rock|
-頂樓天光|滅火器/Fire EX.|2013|tw|rock|
-十九|滅火器/Fire EX.|2013|tw|rock|
-人生|滅火器/Fire EX.|2013|tw|rock|
-站在這裡|滅火器/Fire EX.|2013|zh|rock|
-今天的我|滅火器/Fire EX.|2015|zh|rock|電影:冠軍之路
-無名英雄|滅火器/Fire EX.|2020|tw|rock|
-海島冒險王|滅火器/Fire EX.|2016|zh|rock|
-# ---- 12/19 使用者加歌 ----
-假性愛|薇薇||zh||
-崴孟三百天禮物|崴崴孟孟||zh||
-# ---- 12/19 YouTube 破億華語 MV 補漏（維基百科列表比對） ----
-再見公主|李毓芬|2022|zh||
-是什麼讓我遇見這樣的你|白安|2012|zh|ktv|
-剛好遇見你|李玉剛|2016|zh||
-愛你|陳芳語|2012|zh||
-想你的夜|關喆|2013|zh|sad|
-沒有你陪伴真的好孤單|夢然|2018|zh|tiktok,sad|
-過客|阿涵|2019|zh|tiktok,sad|
-`;
-
-/* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */
-window.MORE_SONGS = `
 `;
