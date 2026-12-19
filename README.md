@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-19
+- **12/19j**: Checked the bank against Wikipedia's list of most-viewed Chinese music videos on YouTube (top 60, all 90M+ views). Added the 7 that were missing (再見公主, 是什麼讓我遇見這樣的你, 剛好遇見你, 愛你 by 陳芳語, 想你的夜, 沒有你陪伴真的好孤單, 過客 by 阿涵).
 - **12/19i**: Added 假性愛 (薇薇) and 崴孟三百天禮物 (崴崴孟孟).
 - **12/19h**: Reverted the 12/19g timing change (back to 2 s reveal after everyone answers).
 - **12/19g**: Shorter gap between songs. The answer shows for 1.2 s after everyone answers (2.5 s if time ran out), and the next song starts after a 1.5 s countdown (3 s for the first song).
