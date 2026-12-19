@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-19
+- **12/19i**: Added 假性愛 (薇薇) and 崴孟三百天禮物 (崴崴孟孟).
 - **12/19h**: Reverted the 12/19g timing change (back to 2 s reveal after everyone answers).
 - **12/19g**: Shorter gap between songs. The answer shows for 1.2 s after everyone answers (2.5 s if time ran out), and the next song starts after a 1.5 s countdown (3 s for the first song).
 - **12/19f**: Share-score screen redesigned (layout inspired by songla): the image now shows a preview with the mode, title, score, right/wrong per round with seconds, stats, and a QR code friends can scan to play with the same settings. The screen has three buttons: share image, download image, and copy text and link. The QR code is drawn with qrcode-generator (MIT, Kazuhiko Arase).
