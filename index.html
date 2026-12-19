@@ -267,6 +267,9 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .linkbtn{background:none;border:0;color:inherit;opacity:.6;text-decoration:underline;margin-top:10px;cursor:pointer;min-height:44px}
 .code.big{font-size:clamp(48px,9vw,80px);line-height:1}
 .lobby>div{min-width:0}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,24,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow:auto}
+.modal-box{background:var(--paper);color:var(--paperInk);border-radius:22px;padding:16px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-box img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:var(--field)}
 .mebtn{display:flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--fieldLine);border-radius:99px;padding:4px 14px 4px 4px;color:inherit;font:600 14px/1 var(--font);cursor:pointer;min-height:40px;max-width:60%}
 .mebtn #meLbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mebtn .av,.me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;flex:none}
@@ -581,6 +584,20 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
+  <!-- ===== 分享成績圖 ===== -->
+  <div id="shareModal" class="modal hidden" role="dialog" aria-label="分享成績">
+    <div class="modal-box">
+      <img id="shImg" alt="成績圖預覽">
+      <p class="small muted" style="text-align:center;margin:10px 0 12px">圖片裡有分數和遊戲連結，朋友掃 QR code 就能用同一組設定來挑戰。</p>
+      <button class="btn go" id="bShGo" style="width:100%">分享圖片給朋友</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost" id="bShDl" style="flex:1">下載圖片</button>
+        <button class="btn ghost" id="bShCopy" style="flex:1">複製文字和連結</button>
+      </div>
+      <button class="linkbtn" id="bShClose" style="display:block;margin:4px auto 0">關閉</button>
+    </div>
+  </div>
+
   <section id="vEnd" class="hidden">
     <div class="grid2">
       <div class="card">
@@ -605,9 +622,10 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19e</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19f</footer>
 </div>
 
+<script src="qrcode.js"></script>
 <script src="songs.js?v=202612190135"></script>
 <script type="module">
 /* =========================================================
@@ -1687,44 +1705,92 @@ $('eSongs').addEventListener('click', e => {
 });
 audio.addEventListener('ended', () => document.querySelectorAll('.es-play.on').forEach(x => { x.classList.remove('on'); x.textContent = '▶'; }));
 /* 分享成績圖：用 canvas 畫一張 1080×1350 的圖，手機直接叫出分享選單，電腦下載 */
+/* 成績圖：品牌標題、稱號、分數、每題對錯和秒數、統計，加上 QR code（掃了用同一組設定來挑戰） */
+const TITLE_LINE = { '金耳朵': '前奏一下就知道，根本人體 Shazam。', '人體點唱機': '這首我會！下一首應該也會。', 'KTV 常客': '副歌一出來就想拿麥克風。', '還在暖身': '耳朵剛開機，下一局會更好。', '耳朵放假中': '今天耳朵請假，明天再來。' };
+function challengeUrl(){
+  const st = room.settings;
+  const pick = Object.fromEntries(SHARE_KEYS.map(k => [k, k === 'mode' ? (MODES[st.mode]?.solo && st.mode !== 'daily' ? st.mode : 'classic') : st[k] ?? DEF[k]]));
+  return location.origin + location.pathname + '?s=' + b64(JSON.stringify(pick));
+}
 function resultImage(){
   const st = room.settings, me = room.players[pid] || {}, cs = getComputedStyle(document.documentElement);
-  const v = k => cs.getPropertyValue(k).trim();
+  const v = (k, d) => cs.getPropertyValue(k).trim() || d;
   const font = getComputedStyle(document.body).fontFamily;
-  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
-  g.fillStyle = v('--bg') || '#EFE6DA'; g.fillRect(0, 0, W, H);
-  g.fillStyle = v('--paper') || '#FFFBF6'; g.beginPath(); g.roundRect(60, 60, W - 120, H - 120, 48); g.fill();
-  const ink = v('--ink') || '#2B2522', acc = v('--accent') || '#2F6F73';
+  const ink = v('--paperInk', '#1C2A48'), paper = v('--paper', '#FFFDF8'), field = v('--field', '#EEE7DA'), acc = v('--accent', '#1C2A48'), acc2 = v('--accent2', '#F2A62B');
+  const rr = (x, y, w, h, r, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  g.fillStyle = v('--bg', '#F2EDE3'); g.fillRect(0, 0, W, H);
+  rr(40, 40, W - 80, H - 80, 44, paper);
+  // 上方深色橫幅＋唱片
+  g.save(); g.beginPath(); g.roundRect(40, 40, W - 80, 430, [44, 44, 0, 0]); g.clip();
+  g.fillStyle = ink; g.fillRect(40, 40, W - 80, 430);
+  g.fillStyle = '#111'; g.beginPath(); g.arc(W - 150, 230, 230, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 3; for (let r = 90; r < 230; r += 22) { g.beginPath(); g.arc(W - 150, 230, r, 0, 7); g.stroke(); }
+  g.fillStyle = acc2; g.beginPath(); g.arc(W - 150, 230, 70, 0, 7); g.fill();
+  g.fillStyle = ink; g.font = `900 64px ${font}`; g.textAlign = 'center'; g.fillText('響', W - 150, 252);
+  g.restore();
+  g.textAlign = 'left';
+  const pill = (MODES[st.mode]?.name || '好友對戰') + ' ・ ' + (st.langs || []).map(k => LANGS[k]).join('・');
+  g.font = `700 30px ${font}`; const pw = Math.min(g.measureText(pill).width + 48, 640);
+  g.strokeStyle = acc2; g.lineWidth = 3; g.beginPath(); g.roundRect(96, 100, pw, 56, 28); g.stroke();
+  g.fillStyle = acc2; g.fillText(pill.length > 26 ? pill.slice(0, 25) + '…' : pill, 120, 140);
+  g.fillStyle = '#fff'; g.font = `900 120px ${font}`; g.fillText('前奏', 92, 300); g.fillStyle = acc2; g.fillText('一響', 92 + g.measureText('前奏').width, 300);
+  g.fillStyle = 'rgba(255,255,255,.7)'; g.font = `600 34px ${font}`; g.fillText('猜歌派對 ・ ' + (localStorage.getItem('gs_nick') || nick()), 96, 380);
+  // 成績卡
+  rr(90, 420, W - 180, 640, 36, field);
   g.textAlign = 'center'; g.fillStyle = ink;
-  g.font = `900 64px ${font}`; g.fillText('前奏一響', W / 2, 190);
-  g.font = `500 30px ${font}`; g.globalAlpha = .7;
-  const sum = $('eSum').textContent; g.fillText(sum.length > 34 ? sum.slice(0, 33) + '…' : sum, W / 2, 250); g.globalAlpha = 1;
-  g.font = `800 56px ${font}`; g.fillText($('eTitle').textContent, W / 2, 380);
-  g.fillStyle = acc; g.font = `900 150px ${font}`; g.fillText(String(me.score || 0), W / 2, 560);
-  g.fillStyle = ink; g.font = `600 36px ${font}`; g.fillText('分', W / 2, 620);
-  const marks = me.marks || [], sz = Math.min(64, Math.floor(860 / Math.max(1, marks.length)) - 10), tot = marks.length * (sz + 10) - 10;
-  marks.forEach((m, i) => { g.fillStyle = m ? '#3E9B5F' : '#D9694A'; g.beginPath(); g.roundRect(W / 2 - tot / 2 + i * (sz + 10), 690, sz, sz, 10); g.fill(); });
-  const times = (me.times || []).filter(t => t >= 0);
-  const stats = [[`${marks.filter(Boolean).length}/${marks.length}`, '答對'], [String(me.best || 0), '最高連擊'], [times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) + 's' : '—', '平均答對秒數']];
-  stats.forEach(([val, k], i) => {
-    const x = 120 + i * 290; g.fillStyle = v('--field') || '#F1EAE0'; g.beginPath(); g.roundRect(x, 830, 260, 200, 28); g.fill();
-    g.fillStyle = ink; g.font = `800 64px ${font}`; g.fillText(val, x + 130, 935); g.font = `500 28px ${font}`; g.globalAlpha = .65; g.fillText(k, x + 130, 990); g.globalAlpha = 1;
+  const title = $('eTitle').textContent;
+  g.font = `900 72px ${font}`; g.fillText('♪ ' + title, W / 2, 530);
+  g.font = `500 32px ${font}`; g.globalAlpha = .7; g.fillText(TITLE_LINE[title] || $('eSub').textContent || '', W / 2, 585); g.globalAlpha = 1;
+  const score = (me.score || 0).toLocaleString();
+  g.font = `900 170px ${font}`; const sw = g.measureText(score).width;
+  g.fillText(score, W / 2 - 20, 770); g.font = `700 40px ${font}`; g.textAlign = 'left'; g.fillText('分', W / 2 - 20 + sw / 2 + 10, 770); g.textAlign = 'center';
+  const marks = me.marks || [], tms = me.times || [], n = Math.max(1, marks.length);
+  const gap = 12, sz = Math.min(72, Math.floor((W - 260 - gap * (n - 1)) / n)), tot = n * sz + (n - 1) * gap, x0 = W / 2 - tot / 2;
+  marks.forEach((m, i) => {
+    const x = x0 + i * (sz + gap);
+    rr(x, 820, sz, sz, 12, m ? '#3E9B5F' : '#D9694A');
+    g.fillStyle = '#fff'; g.font = `900 ${Math.round(sz * .55)}px ${font}`; g.fillText(m ? '✓' : '✕', x + sz / 2, 820 + sz * .7);
+    if (m && tms[i] >= 0 && sz >= 44) { g.fillStyle = ink; g.globalAlpha = .6; g.font = `500 22px ${font}`; g.fillText(tms[i].toFixed(1) + 's', x + sz / 2, 820 + sz + 30); g.globalAlpha = 1; }
   });
-  if (!solo) { const rank = playersSorted().findIndex(p => p.id === pid) + 1; g.font = `700 40px ${font}`; g.fillText(`好友對戰第 ${rank} 名（共 ${playersSorted().length} 人）`, W / 2, 1110); }
-  g.font = `500 30px ${font}`; g.globalAlpha = .6; g.fillText((location.host + location.pathname).replace(/\/$/, ''), W / 2, 1220); g.globalAlpha = 1;
+  const times = tms.filter(t => t >= 0);
+  const stats = [[`${marks.filter(Boolean).length}/${marks.length}`, '答對'], [String(me.best || 0), '最高連擊'], [times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) + 's' : '—', '平均秒數']];
+  if (!solo) stats[1] = [`第 ${playersSorted().findIndex(p => p.id === pid) + 1} 名`, `好友對戰 ${playersSorted().length} 人`];
+  stats.forEach(([val, k], i) => { const x = 90 + (W - 180) / 6 * (i * 2 + 1); g.fillStyle = ink; g.font = `800 54px ${font}`; g.fillText(val, x, 990); g.font = `500 26px ${font}`; g.globalAlpha = .6; g.fillText(k, x, 1030); g.globalAlpha = 1; });
+  // 下方：換你來挑戰 + QR
+  g.textAlign = 'left'; g.fillStyle = ink;
+  g.font = `900 64px ${font}`; g.fillText('換你來挑戰！', 96, 1190);
+  g.font = `500 30px ${font}`; g.globalAlpha = .7; g.fillText('掃描 QR code，用同一組設定來玩', 96, 1245); g.globalAlpha = 1;
+  g.fillStyle = acc; g.font = `700 32px ${font}`; g.fillText((location.host + location.pathname).replace(/\/$/, ''), 96, 1300);
+  g.fillStyle = ink; g.globalAlpha = .5; g.font = `500 22px ${font}`; g.fillText(`題庫 ${BANK.length.toLocaleString()}+ 首 ・ 靈感來自 songla.codegi.org`, 96, 1350); g.globalAlpha = 1;
+  try {
+    const qr = window.qrcode(0, 'M'); qr.addData(challengeUrl()); qr.make();
+    const cnt = qr.getModuleCount(), box = 300, qx = W - 96 - box, qy = 1110, cell = (box - 32) / cnt;
+    rr(qx, qy, box, box, 20, '#fff');
+    g.fillStyle = '#111';
+    for (let r = 0; r < cnt; r++) for (let col = 0; col < cnt; col++) if (qr.isDark(r, col)) g.fillRect(qx + 16 + col * cell, qy + 16 + r * cell, Math.ceil(cell), Math.ceil(cell));
+  } catch (e) { console.warn('QR', e); }
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
+let shBlob = null;
+const shText = () => `我在「前奏一響」猜歌拿了 ${((room.players[pid] || {}).score || 0).toLocaleString()} 分（${$('eTitle').textContent}），換你來挑戰！ ${challengeUrl()}`;
 $('bShareRes').onclick = async () => {
-  const blob = await resultImage(); if (!blob) return;
-  const file = new File([blob], '前奏一響成績.png', { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], text: '我在前奏一響猜歌拿了 ' + ((room.players[pid] || {}).score || 0) + ' 分，來挑戰！ ' + location.origin + location.pathname }); return; }
-    catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
-  toast('成績圖已下載');
+  shBlob = await resultImage(); if (!shBlob) return;
+  $('shImg').src = URL.createObjectURL(shBlob);
+  $('shareModal').classList.remove('hidden');
 };
+$('bShGo').onclick = async () => {
+  const file = new File([shBlob], '前奏一響成績.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: shText() }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  $('bShDl').click();
+};
+$('bShDl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(shBlob); a.download = '前奏一響成績.png'; a.click(); toast('成績圖已下載'); };
+$('bShCopy').onclick = async () => { try { await navigator.clipboard.writeText(shText()); toast('已複製文字和連結'); } catch (e) { prompt('複製這段文字', shText()); } };
+$('bShClose').onclick = () => $('shareModal').classList.add('hidden');
+$('shareModal').onclick = e => { if (e.target === $('shareModal')) $('shareModal').classList.add('hidden'); };
 $('bReplay').onclick = () => { unlockAudio(); if (room?.round && room.status === 'playing' && !(room.answers || {})[pid]) playRound(room.round, lastRoundKey); };
 
 /* ---------- 啟動 ---------- */
