@@ -267,6 +267,17 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .linkbtn{background:none;border:0;color:inherit;opacity:.6;text-decoration:underline;margin-top:10px;cursor:pointer;min-height:44px}
 .code.big{font-size:clamp(48px,9vw,80px);line-height:1}
 .lobby>div{min-width:0}
+.mebtn{display:flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--fieldLine);border-radius:99px;padding:4px 14px 4px 4px;color:inherit;font:600 14px/1 var(--font);cursor:pointer;min-height:40px;max-width:60%}
+.mebtn #meLbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mebtn .av,.me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;flex:none}
+.me .av.big{width:56px;height:56px;font-size:24px}
+.me-head{display:flex;align-items:center;gap:14px}
+.me h2{margin:22px 0 10px;font-size:17px}
+.me .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.me .stats div{background:var(--field);border-radius:12px;padding:12px;text-align:center}
+.me .stats b{display:block;font-size:22px}.me .stats span{font-size:12px;opacity:.7}
+.me-hist .h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--fieldLine)}
+.me-hist .h small{opacity:.6}.me-hist .h b{font-size:16px}
 .lobbycard .hero{text-align:center}
 .lobbycard .pill{display:inline-block;margin-top:6px;padding:4px 14px;border:1.5px solid var(--accent);border-radius:99px;font-size:13px;letter-spacing:2px;opacity:.85}
 .lobbycard .code.big{margin:8px 0 0;letter-spacing:.18em;padding-left:.18em}
@@ -334,7 +345,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><h1>前奏一響</h1><p class="sub">猜歌派對</p></header>
+  <header class="top"><h1>前奏一響</h1><button class="mebtn" id="bMe" aria-label="我的成績"><span class="av" id="meAv">?</span><span id="meLbl">我的成績</span></button></header>
   <div id="modeNotice" class="notice hidden"></div>
 
   <!-- ===== 首頁：選玩法與設定 ===== -->
@@ -546,6 +557,30 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
   </section>
 
   <!-- ===== 結算 ===== -->
+  <!-- ===== 我的成績（記在這支手機，不用登入） ===== -->
+  <section id="vMe" class="hidden">
+    <div class="card me">
+      <div class="me-head">
+        <span class="av big" id="meAv2">?</span>
+        <div style="flex:1;min-width:0">
+          <label class="f" for="meNick">我的暱稱</label>
+          <input type="text" id="meNick" maxlength="12" placeholder="輸入一次，之後都會記住">
+        </div>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">暱稱和成績都存在這支手機的瀏覽器裡，不用登入。換手機或清除瀏覽器資料就會重新開始。</p>
+      <h2>總覽</h2>
+      <div class="stats" id="meStats"></div>
+      <h2>最佳紀錄</h2>
+      <div class="stats" id="meBest"></div>
+      <h2>最近玩過</h2>
+      <div class="me-hist" id="meHist"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="bMeBack" style="flex:1">回首頁</button>
+        <button class="btn ghost" id="bMeClear">清除紀錄</button>
+      </div>
+    </div>
+  </section>
+
   <section id="vEnd" class="hidden">
     <div class="grid2">
       <div class="card">
@@ -570,7 +605,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19d</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19e</footer>
 </div>
 
 <script src="songs.js?v=202612190135"></script>
@@ -863,7 +898,7 @@ function renderHostMsg(){ if (room && !room.round && room.status === 'starting')
 audio.addEventListener('error', () => { if (unlocked && audio.src.startsWith('http')) toast('這首歌的試聽檔載入失敗'); });
 
 let curView = 'vHome';
-function show(v){ if (v === curView) return; curView = v; document.body.classList.toggle('ingame', v === 'vGame'); ['vHome','vJoin','vLobby','vGame','vEnd'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
+function show(v){ if (v === curView) return; curView = v; document.body.classList.toggle('ingame', v === 'vGame'); ['vHome','vJoin','vLobby','vGame','vEnd','vMe'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
 function nick(){ return ($('nick').value.trim() || '玩家' + uid.slice(-3)).slice(0, 12); }
 function newCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; return Array.from({length:4}, () => A[Math.floor(Math.random() * A.length)]).join(''); }
 const isHost = () => room && room.host === pid;
@@ -884,7 +919,7 @@ function fixRoom(r){
 }
 async function enterRoom(code, create, settings){
   unlockAudio();
-  localStorage.setItem('gs_nick', $('nick').value.trim());
+  localStorage.setItem('gs_nick', $('nick').value.trim()); syncMe();
   try { net = await getNet(solo); }
   catch (e) { toast('連不上 Firebase，請檢查設定'); console.error(e); return; }
   endHandled = '';
@@ -1326,6 +1361,42 @@ function tickUI(){
   }
 }
 
+/* ---------- 我的成績：每局結束記一筆在這支手機 ---------- */
+const histList = () => { try { return JSON.parse(localStorage.getItem('gs_hist')) || []; } catch (e) { return []; } };
+function recordGame(st, me, log){
+  const key = roomCode + ':' + (room.created || '') + ':' + (room.played || []).length + ':' + (st.level || '') + ':' + (me.score || 0);
+  if (me.screen || localStorage.getItem('gs_hist_last') === key) return;
+  localStorage.setItem('gs_hist_last', key);
+  const marks = me.marks || [], times = (me.times || []).filter(t => t >= 0);
+  const ps = solo ? [] : playersSorted();
+  const h = { at: Date.now(), mode: st.mode || 'battle', level: st.level || null, score: me.score || 0, ok: marks.filter(Boolean).length, n: marks.length,
+    best: me.best || 0, avg: times.length ? +(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : null,
+    rank: solo ? null : ps.findIndex(p => p.id === pid) + 1, players: solo ? null : ps.length, pass: st.mode === 'levels' ? (me.score || 0) >= st.target : null };
+  const l = histList(); l.push(h); localStorage.setItem('gs_hist', JSON.stringify(l.slice(-300)));
+}
+function renderMe(){
+  const nm = localStorage.getItem('gs_nick') || '';
+  $('meNick').value = nm; $('meAv2').textContent = [...(nm || '?')][0];
+  const l = histList(), q = l.reduce((a, h) => a + h.n, 0), ok = l.reduce((a, h) => a + h.ok, 0);
+  const avgs = l.filter(h => h.avg != null);
+  const tile = ([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`;
+  $('meStats').innerHTML = [[l.length, '玩過幾局'], [q, '答過幾題'], [q ? Math.round(ok / q * 100) + '%' : '—', '答對率'],
+    [avgs.length ? (avgs.reduce((a, h) => a + h.avg, 0) / avgs.length).toFixed(1) + 's' : '—', '平均答對秒數'],
+    [l.filter(h => h.mode === 'battle' && h.rank === 1 && h.players > 1).length, '對戰拿第一']].map(tile).join('');
+  const max = (m, f) => l.filter(h => h.mode === m).reduce((a, h) => Math.max(a, f(h)), 0);
+  const best = m => Math.max(max(m, h => h.score), +localStorage.getItem('gs_best_' + m) || 0);
+  const lv = Math.max(unlockedLevel() - 1, 0);
+  const top = Math.max(0, ...l.map(h => h.score), +localStorage.getItem('gs_best_classic') || 0);
+  $('meBest').innerHTML = [[top.toLocaleString(), '個人最高分'], [best('classic').toLocaleString(), '經典最高分'], [max('survival', h => h.ok) + ' 題', '生存最多撐過'],
+    [lv ? `第 ${lv} 關` : '—', '闖關已過'], [max('daily', h => h.score).toLocaleString(), '每日挑戰最高'], [max('battle', h => h.score).toLocaleString(), '對戰最高分']].map(tile).join('');
+  const name = h => h.mode === 'levels' ? `闖關 第 ${h.level} 關${h.pass ? ' ✓' : ''}` : (MODES[h.mode] || MODES.battle).name;
+  const when = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  $('meHist').innerHTML = l.slice(-30).reverse().map(h => `<div class="h"><small>${when(h.at)}</small><span>${name(h)}${h.rank ? ` ・ 第 ${h.rank} 名／${h.players} 人` : ''}<br><small>答對 ${h.ok}/${h.n}${h.best >= 2 ? ` ・ 最高 ${h.best} 連擊` : ''}</small></span><b>${h.score.toLocaleString()}</b></div>`).join('')
+    || '<p class="small muted">還沒有紀錄，玩一局就會出現在這裡。</p>';
+  $('bMeClear').textContent = '清除紀錄';
+}
+function syncMe(){ const nm = localStorage.getItem('gs_nick') || ''; $('meAv').textContent = [...(nm || '?')][0]; $('meLbl').textContent = nm || '我的成績'; }
+
 function renderEnd(){
   show('vEnd');
   clearInterval(uiTimer); clearTimeout(clipTimer); audio.pause();
@@ -1366,6 +1437,7 @@ function renderEnd(){
     if (endHandled !== 'best' + roomCode) { endHandled = 'best' + roomCode; if (score > prev) { localStorage.setItem(bk, score); bestNew = prev > 0; } else bestNew = false; }
     if (bestNew) big += '<span class="newrec">新紀錄！</span>';
   }
+  recordGame(st, me, log);
   $('eSum').textContent = (st.mode === 'battle' ? '好友對戰' : MODES[st.mode].name) + ' ・ ' + sumText(st);
   $('eTitle').textContent = title; $('eBig').innerHTML = big; $('eSub').textContent = sub;
   const screenMe = !!me.screen;
@@ -1568,6 +1640,14 @@ $('bLeave').onclick = leaveRoom;
 $('lName').addEventListener('change', () => { if (isHost()) net.update(`rooms/${roomCode}`, { name: $('lName').value.trim().slice(0, 20) || null }); });
 $('lName').addEventListener('keydown', e => { if (e.key === 'Enter') $('lName').blur(); });
 $('bHome').onclick = leaveRoom;
+$('bMe').onclick = () => { if (curView === 'vMe') { show('vHome'); return; } if (['vGame', 'vLobby'].includes(curView)) return; renderMe(); show('vMe'); };
+$('bMeBack').onclick = () => show('vHome');
+$('meNick').addEventListener('input', () => { const v = $('meNick').value.trim(); localStorage.setItem('gs_nick', v); $('nick').value = v; $('meAv2').textContent = [...(v || '?')][0]; syncMe(); });
+$('nick').addEventListener('input', () => { localStorage.setItem('gs_nick', $('nick').value.trim()); syncMe(); });
+$('bMeClear').onclick = () => {
+  if ($('bMeClear').textContent !== '再按一次確認清除') { $('bMeClear').textContent = '再按一次確認清除'; return; }
+  ['gs_hist', 'gs_hist_last', 'gs_best_classic', 'gs_best_survival', 'gs_plays'].forEach(k => localStorage.removeItem(k)); renderMe(); toast('紀錄已清除');
+};
 const roomUrl = () => location.origin + location.pathname + '?room=' + roomCode;
 async function copyRoomUrl(){
   const url = roomUrl();
@@ -1649,6 +1729,7 @@ $('bReplay').onclick = () => { unlockAudio(); if (room?.round && room.status ===
 
 /* ---------- 啟動 ---------- */
 $('nick').value = localStorage.getItem('gs_nick') || '';
+syncMe();
 $('bankN').textContent = BANK.length.toLocaleString();
 if (!FIREBASE_CONFIG.databaseURL) {
   $('modeNotice').textContent = '目前是本機測試模式：還沒填 Firebase 設定，只能在同一個瀏覽器開多個分頁模擬多人。填好設定後就能跟朋友連線。';
