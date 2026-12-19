@@ -622,7 +622,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19g</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19h</footer>
 </div>
 
 <script src="qrcode.js"></script>
@@ -1582,7 +1582,7 @@ async function nextRound(){
   const song = BANK[found.id];
   const options = st.answer === 'type' ? [] : makeOptions(song, pool, st);
   const n = played.length + 1;
-  const start = net.now() + (!played.length ? 3000 : 1500);
+  const start = net.now() + (solo || !played.length ? 3000 : 2000);
   // 極速題：第 2 題起約每 5 題出現 1 次（每日挑戰、生存模式不出）
   const speed = n >= 2 && !['daily', 'survival'].includes(st.mode) && Math.random() < 0.2;
   await net.update(`rooms/${roomCode}`, {
@@ -1610,8 +1610,8 @@ async function hostTick(){
       const ids = Object.keys(room.players || {}).filter(id => !room.players[id].screen && (!room.players[id].off || ans[id]));
       const allDone = ids.length && ids.every(id => ans[id]);
       if (now >= r.endAt || (allDone && now >= r.startAt)) {
-        // 所有玩法：答完 1.2 秒後自動下一首（單人也可以按「下一首」更快跳過）；沒作答就等時間到，2.5 秒後下一首
-        const upd = { status: 'reveal', revealUntil: now + (allDone ? 1200 : 2500) };
+        // 所有玩法：答完 2 秒後自動下一首（單人也可以按「下一首」更快跳過）；沒作答就等時間到，3.5 秒後下一首
+        const upd = { status: 'reveal', revealUntil: now + (allDone ? 2000 : 3500) };
         // 對戰：最快答對的人 +200
         const fastest = solo ? null : ids.filter(id => ans[id] && ans[id].correct).sort((a, b) => ans[a].at - ans[b].at)[0];
         for (const id of ids) {
