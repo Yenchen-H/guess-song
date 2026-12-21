@@ -144,6 +144,16 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 .seg button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 14px;min-height:56px;border:0;border-radius:12px;background:var(--field);box-shadow:inset 0 0 0 2px var(--fieldLine);cursor:pointer;color:var(--paperInk)}
 .seg button span{font-size:12px;opacity:.7}
 .seg button.on{box-shadow:inset 0 0 0 3px var(--accent);background:var(--paper)}
+.seg.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.seg5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seg3 button,.seg.btns button{align-items:center;text-align:center;justify-content:center;padding:10px 6px}
+.seg.btns button b{font-size:17px}
+.yrcard{border:2px solid var(--fieldLine);border-radius:16px;padding:14px 16px}
+.yr-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.yr-head b{font-size:22px;color:var(--accent)}
+.yr-ends{display:flex;justify-content:space-between}
+.yq{margin-top:12px}
+.xbtn{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--fieldLine);background:transparent;color:inherit;font-size:18px;cursor:pointer;margin-right:4px}
+.xbtn.armed{background:#D9694A;color:#fff;border-color:#D9694A}
 details#more{margin-top:20px;border-top:2px solid var(--fieldLine);padding-top:8px}
 details#more summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer;padding:8px 0;min-height:44px;align-items:center}
 details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
@@ -429,31 +439,47 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
           <button data-v="drama"><b>猜劇名</b><span>聽主題曲，選出電影或劇名</span></button>
         </div>
 
-        <details id="more">
-          <summary><b>難度與更多設定</b><span id="moreSum"></span></summary>
-          <label class="f">出題片段</label>
-          <div class="seg" id="clipSeg">
-            <button data-v="chorus"><b>從頭播</b><span>播試聽片段開頭，通常是副歌</span></button>
-            <button data-v="random"><b>隨機片段</b><span>從片段中間隨機一段開始</span></button>
+        <h2>難度 <span class="muted small">片段播多長</span></h2>
+        <div class="seg seg3" id="diffSeg">
+          <button data-v="easy"><b>輕鬆</b><span>5 秒片段</span></button>
+          <button data-v="normal"><b>普通</b><span>3 秒片段</span></button>
+          <button data-v="hard"><b>地獄</b><span>1.5 秒片段</span></button>
+        </div>
+        <div id="choiceBox">
+          <h2>選項數量</h2>
+          <div class="seg seg3 btns" id="choiceSeg">
+            <button data-v="4"><b>4 選 1</b></button><button data-v="6"><b>6 選 1</b></button><button data-v="9"><b>9 選 1</b></button>
           </div>
-          <label class="f">難度</label>
-          <div class="seg" id="diffSeg">
-            <button data-v="easy"><b>簡單</b><span>錯的選項隨便抽</span></button>
-            <button data-v="normal"><b>普通</b><span>同語言、年代相近</span></button>
-            <button data-v="hard"><b>困難</b><span>年代很接近，常有同歌手</span></button>
+        </div>
+        <h2>時間限制 <span class="muted small">答得越快分數越高</span></h2>
+        <div class="seg seg5 btns" id="secsSeg">
+          <button data-v="5"><b>5</b><span>秒</span></button><button data-v="10"><b>10</b><span>秒</span></button><button data-v="15"><b>15</b><span>秒</span></button><button data-v="20"><b>20</b><span>秒</span></button><button data-v="30"><b>30</b><span>秒</span></button>
+        </div>
+        <div id="roundsBox">
+          <h2>題數 <span class="muted small">好友對戰</span></h2>
+          <div class="seg seg4 btns" id="roundsSeg">
+            <button data-v="5"><b>5</b><span>首</span></button><button data-v="10"><b>10</b><span>首</span></button><button data-v="15"><b>15</b><span>首</span></button><button data-v="20"><b>20</b><span>首</span></button>
           </div>
-          <div class="grid4">
-            <div><label class="f" for="sChoices">選項數</label><select id="sChoices"><option value="4">4 選 1</option><option value="6">6 選 1</option><option value="9">9 選 1</option></select></div>
-            <div><label class="f" for="sSecs">每題秒數</label><select id="sSecs"><option value="3">3 秒</option><option value="5">5 秒</option><option value="7">7 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="20">20 秒</option><option value="30">30 秒</option></select></div>
-            <div id="roundsBox"><label class="f" for="sRounds">題數（好友對戰）</label><select id="sRounds"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
-          </div>
-          <label class="f" for="yFrom">年份 <b id="yLabel"></b></label>
+        </div>
+        <h2>年代範圍</h2>
+        <div class="yrcard">
+          <div class="yr-head"><b id="yLabel"></b><span class="small muted" id="yCount"></span></div>
           <div class="yr">
             <div class="yr-track"><i id="yFill"></i></div>
             <input type="range" id="yFrom" aria-label="從哪一年">
             <input type="range" id="yTo" aria-label="到哪一年">
           </div>
-          <div class="yr-ends small muted"><span id="yMin"></span><span id="yMax"></span></div>
+          <div class="yr-ends small muted"><span id="yMin"></span><span>拖動兩端調整年份</span><span id="yMax"></span></div>
+          <div class="chips yq" id="yQuick"></div>
+        </div>
+
+        <details id="more">
+          <summary><b>更多設定</b><span id="moreSum"></span></summary>
+          <label class="f">出題片段</label>
+          <div class="seg" id="clipSeg">
+            <button data-v="chorus"><b>從頭播</b><span>播試聽片段開頭，通常是副歌</span></button>
+            <button data-v="random"><b>隨機片段</b><span>從片段中間隨機一段開始</span></button>
+          </div>
           <label class="f" for="sPool">題庫範圍</label>
           <select id="sPool"><option value="main">主要題庫（較耳熟的歌）</option><option value="all">全部歌曲（含冷門延伸曲）</option></select>
         </details>
@@ -524,7 +550,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
   <section id="vGame" class="hidden">
     <div class="game">
       <div class="card stage">
-        <div class="ghead"><div><div class="qno" id="gNo"></div><div class="ginfo" id="gInfo"></div></div>
+        <div class="ghead"><button class="xbtn" id="bQuit" aria-label="離開這局" title="離開">✕</button><div style="flex:1;min-width:0"><div class="qno" id="gNo"></div><div class="ginfo" id="gInfo"></div></div>
           <div class="gright"><button class="volbtn hidden" id="bVol" aria-label="音量">🔊 <span>100%</span></button><b class="gscore" id="gScore"></b></div></div>
         <div class="timer"><i id="gBar"></i></div>
         <div class="speed hidden" id="gSpeed">⚡ <b>極速題</b> 片段只播 5 秒，分數 ×1.5</div>
@@ -622,7 +648,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/19k</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/21a</footer>
 </div>
 
 <script src="qrcode.js"></script>
@@ -858,7 +884,8 @@ const MODES = {
   battle:   { name: '好友對戰', solo: false }
 };
 const ANSWERS = { choice: '選擇題', type: '打字', drama: '猜劇名' };
-const DIFFS = { easy: '簡單', normal: '普通', hard: '困難' };
+const DIFFS = { easy: '輕鬆', normal: '普通', hard: '地獄' };
+const DIFF_CLIP = { easy: 5, normal: 3, hard: 1.5 };   // 難度＝片段播幾秒
 const DEF = { mode:'classic', langs:['zh'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:15, yearFrom:0, yearTo:0, pool:'main', rounds:10, level:1 };
 const LEVELS = 10, LEVEL_SONGS = 5;
 const levelTarget = L => 2400 + (L - 1) * 200;          // 第 1 關 2400 分，每關多 200
@@ -866,7 +893,9 @@ const survivalClip = n => Math.max(2, 11 - n);           // 生存模式：第 1
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const DAILY = { langs:['zh','tw'], themes:[], artists:[], answer:'choice', clip:'chorus', diff:'normal', choices:9, secs:20, yearFrom:0, yearTo:0, pool:'main', rounds:5 };
 
+const SECS_OK = [5, 10, 15, 20, 30];
 let cfg = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem('gs_cfg')) }; } catch (e) { return { ...DEF }; } })();
+if (!SECS_OK.includes(cfg.secs)) cfg.secs = SECS_OK.reduce((a, b) => Math.abs(b - cfg.secs) < Math.abs(a - cfg.secs) ? b : a);
 // 12/19k：冷門歌移回延伸曲目，預設只從主要題庫出題（之前存成「全部」的改回來一次）
 if (!localStorage.getItem('gs_pool_v2')) { cfg.pool = 'main'; localStorage.setItem('gs_pool_v2', '1'); }
 const saveCfg = () => localStorage.setItem('gs_cfg', JSON.stringify(cfg));
@@ -890,7 +919,11 @@ function yearText(st){
   if (a && b) return a === b ? `${a} 年` : `${a}–${b} 年`;
   return a ? `${a} 年以後` : `${b} 年以前`;
 }
+const SEGS = [['ansSeg','answer'],['clipSeg','clip'],['diffSeg','diff'],['choiceSeg','choices',1],['secsSeg','secs',1],['roundsSeg','rounds',1]];
+const YQUICK = [['1985 至今', 1985, 0], ['全部', 0, 0], ['80 年代以前', 0, 1989], ['90 年代', 1990, 1999], ['2000 年代', 2000, 2009], ['2010 以後', 2010, 0], ['近十年', YMAX - 9, 0], ['懷舊（2000 前）', 0, 1999], ['千禧世代', 2000, 2012]];
 function renderYears(){
+  $('yQuick').innerHTML = YQUICK.map(([t, a, z]) => `<button class="chip ${(cfg.yearFrom || 0) === a && (cfg.yearTo || 0) === z ? 'on' : ''}" data-v="${a},${z}">${t}</button>`).join('');
+  $('yCount').textContent = '共 ' + filterPool(cfg).length.toLocaleString() + ' 首';
   const a = cfg.yearFrom || YMIN, b = cfg.yearTo || YMAX;
   $('yFrom').value = a; $('yTo').value = b;
   $('yFill').style.left = ((a - YMIN) / (YMAX - YMIN) * 100) + '%';
@@ -1021,12 +1054,12 @@ function renderHome(){
   renderArtists();
   const n = filterPool(cfg).length;
   $('scopeSum').innerHTML = `出題：${esc(sumText({ ...cfg, mode: null }).split(' ・ ')[0])} ・ 共 <b>${n}</b> 首` + (n < 10 ? '<span class="no">（太少了，請多選一些）</span>' : '');
-  for (const [id, key] of [['ansSeg','answer'],['clipSeg','clip'],['diffSeg','diff']])
-    $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg[key]));
-  $('sChoices').value = cfg.choices; $('sSecs').value = cfg.secs; $('sRounds').value = cfg.rounds; $('sPool').value = cfg.pool;
-  $('sChoices').disabled = cfg.answer === 'type';
+  for (const [id, key] of SEGS)
+    $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(cfg[key])));
+  $('sPool').value = cfg.pool;
+  $('choiceBox').classList.toggle('hidden', cfg.answer === 'type');
   renderYears();
-  $('moreSum').textContent = `${DIFFS[cfg.diff]} ・ ${cfg.answer === 'type' ? '打字' : cfg.choices + ' 選 1'} ・ ${cfg.secs} 秒 ・ ${yearText(cfg)}`;
+  $('moreSum').textContent = `${cfg.clip === 'random' ? '隨機片段' : '從頭播'} ・ ${cfg.pool === 'all' ? '全部歌曲' : '主要題庫'}`;
   $('bGo').innerHTML = m === 'battle' ? '建立房間' : `▶ 開始<span class="gm">・${MODES[m].name}${m === 'levels' ? ' 第 ' + cfg.level + ' 關' : ''}</span>`;
   $('bGo').disabled = m !== 'daily' && n < 10;
   saveCfg();
@@ -1054,16 +1087,17 @@ $('tTheme').onclick = e => { const b = e.target.closest('.chip'); if (b) { cfg.t
 $('artistChips').onclick = e => { const b = e.target.closest('.chip'); if (b) { cfg.artists = toggle(cfg.artists, b.dataset.v); renderHome(); } };
 $('artistQ').oninput = renderArtists;
 $('lvChips').onclick = e => { const b = e.target.closest('.chip'); if (b && !b.disabled) { cfg.level = +b.dataset.v; renderHome(); } };
-for (const [id, key] of [['ansSeg','answer'],['clipSeg','clip'],['diffSeg','diff']])
-  $(id).onclick = e => { const b = e.target.closest('button'); if (b) { cfg[key] = b.dataset.v; renderHome(); } };
-for (const [id, key] of [['sChoices','choices'],['sSecs','secs'],['sRounds','rounds']]) $(id).onchange = () => { cfg[key] = +$(id).value; renderHome(); };
+for (const [id, key, num] of SEGS)
+  $(id).onclick = e => { const b = e.target.closest('button'); if (b) { cfg[key] = num ? +b.dataset.v : b.dataset.v; renderHome(); } };
+/* 年代快選 */
+$('yQuick').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; const [a, z] = b.dataset.v.split(',').map(Number); cfg.yearFrom = a; cfg.yearTo = z; renderHome(); };
 for (const el of [$('yFrom'), $('yTo')]) { el.min = YMIN; el.max = YMAX; el.step = 1; }
 $('yMin').textContent = YMIN + ' 以前'; $('yMax').textContent = YMAX;
 function onYear(e){
   let a = +$('yFrom').value, b = +$('yTo').value;
   if (a > b) { if (e.target.id === 'yFrom') a = b; else b = a; }
   cfg.yearFrom = a <= YMIN ? 0 : a; cfg.yearTo = b >= YMAX ? 0 : b;
-  if (e.type === 'input') { renderYears(); const n = filterPool(cfg).length; $('scopeSum').querySelector('b').textContent = n; $('moreSum').textContent = $('moreSum').textContent.replace(/[^・]+$/, ' ' + yearText(cfg)); }
+  if (e.type === 'input') { renderYears(); const n = filterPool(cfg).length; $('scopeSum').querySelector('b').textContent = n; }
   else renderHome();
 }
 for (const el of [$('yFrom'), $('yTo')]) { el.addEventListener('input', onYear); el.addEventListener('change', onYear); }
@@ -1591,7 +1625,7 @@ async function nextRound(){
     round: { n, id: found.id, preview: found.preview, art: found.art || '', url: found.url || '', options,
       answer: options.findIndex(o => o.id === found.id),
       offset: st.clip === 'random' ? 3 + Math.floor(Math.random() * 15) : 0,
-      speed, clip: st.mode === 'survival' ? survivalClip(n) : speed ? 5 : 0,
+      speed, clip: st.mode === 'survival' ? survivalClip(n) : speed ? Math.max(1, (DIFF_CLIP[st.diff] || 3) / 2) : (DIFF_CLIP[st.diff] || 3),
       startAt: start, endAt: start + st.secs * 1000 }
   });
 }
@@ -1659,6 +1693,13 @@ $('bLeave').onclick = leaveRoom;
 $('lName').addEventListener('change', () => { if (isHost()) net.update(`rooms/${roomCode}`, { name: $('lName').value.trim().slice(0, 20) || null }); });
 $('lName').addEventListener('keydown', e => { if (e.key === 'Enter') $('lName').blur(); });
 $('bHome').onclick = leaveRoom;
+/* 遊戲中（含對戰）左上角 ✕：按兩次才離開，避免誤觸 */
+let quitTimer = null;
+$('bQuit').onclick = () => {
+  const b = $('bQuit');
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); toast(solo ? '再按一次 ✕ 結束這局' : '再按一次 ✕ 離開對戰'); clearTimeout(quitTimer); quitTimer = setTimeout(() => b.classList.remove('armed'), 3000); return; }
+  b.classList.remove('armed'); clearTimeout(quitTimer); leaveRoom();
+};
 $('bMe').onclick = () => { if (curView === 'vMe') { show('vHome'); return; } if (['vGame', 'vLobby'].includes(curView)) return; renderMe(); show('vMe'); };
 $('bMeBack').onclick = () => show('vHome');
 $('meNick').addEventListener('input', () => { const v = $('meNick').value.trim(); localStorage.setItem('gs_nick', v); $('nick').value = v; $('meAv2').textContent = [...(v || '?')][0]; syncMe(); });

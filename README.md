@@ -32,10 +32,10 @@ It is a personal, non-commercial project for playing with friends. If you enjoy 
 - **Answer type**: multiple choice, typing (×1.6 points), or guess the movie or drama from its theme song.
 - **More**:
   - clip start (from the beginning or a random part)
-  - difficulty
+  - difficulty = clip length (5 / 3 / 1.5 s)
   - 4, 6, or 9 options
-  - seconds per round
-  - year range slider (up to the current year)
+  - time limit per round
+  - year range slider with quick picks
   - number of rounds in battle
 - **Fair rotation**: songs that have been played less often are drawn first, and recently played songs go to the back.
 - **Extras**:
@@ -100,6 +100,14 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 ## Changelog
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
+
+### 2026-12-21
+- **12/21a**: Settings redesign (layout inspired by songla):
+  - difficulty now sets how long the clip plays: Easy 5 s, Normal 3 s, Hell 1.5 s
+  - separate time-limit buttons (5/10/15/20/30 s)
+  - option count and battle round count are buttons
+  - year range card with a song count and quick picks (1985–now, all, pre-80s, 90s, 2000s, 2010+, last ten years, pre-2000, millennial)
+  - ✕ button in every game, including battles, to leave (tap twice)
 
 ### 2026-12-19
 - **12/19k**: Brought back the "by theme" scope tab and the song-pool setting. The 2,155 less-known songs are back in the extended pool (`MORE_SONGS`). By default only the main pool is drawn; choose "all songs" to include the extended pool.
