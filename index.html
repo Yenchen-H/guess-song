@@ -277,6 +277,12 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .linkbtn{background:none;border:0;color:inherit;opacity:.6;text-decoration:underline;margin-top:10px;cursor:pointer;min-height:44px}
 .code.big{font-size:clamp(48px,9vw,80px);line-height:1}
 .lobby>div{min-width:0}
+.artsongs details{margin-top:12px;border:1.5px solid var(--fieldLine);border-radius:12px;padding:10px 14px}
+.artsongs summary{cursor:pointer}
+.artsongs ol{margin:8px 0 0;padding-left:22px;max-height:320px;overflow:auto}
+.artsongs li{padding:5px 0;border-bottom:1px solid var(--fieldLine)}
+.artsongs li{display:flex;justify-content:space-between;gap:10px}.artsongs li>small{opacity:.6;white-space:nowrap}
+.artsongs li.x{opacity:.5}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(20,24,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow:auto}
 .modal-box{background:var(--paper);color:var(--paperInk);border-radius:22px;padding:16px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .modal-box img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:var(--field)}
@@ -429,6 +435,8 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
         <div id="tArtist" class="tpane hidden">
           <input type="text" id="artistQ" placeholder="搜尋歌手，例如：五月天" aria-label="搜尋歌手">
           <div class="chips" id="artistChips" style="margin-top:10px"></div>
+          <p class="small muted" id="artHint" style="margin:8px 0 0">點歌手可以選來出題，選了之後下面會列出他所有的歌。</p>
+          <div class="artsongs" id="artSongs"></div>
         </div>
         <p class="scope" id="scopeSum"></p>
 
@@ -648,11 +656,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/21a</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/23a</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612191400k"></script>
+<script src="songs.js?v=202612231000a"></script>
 <script type="module">
 /* =========================================================
    1. 設定區：把 Firebase 的設定值貼在這裡
@@ -1075,6 +1083,11 @@ function renderArtists(){
   let list = Object.entries(cnt).filter(([a]) => !q || norm(a).includes(q)).sort((a, b) => b[1] - a[1]).slice(0, q ? 40 : 24).map(([a]) => a);
   list = [...cfg.artists, ...list.filter(a => !cfg.artists.includes(a))];
   $('artistChips').innerHTML = list.map(a => chip(cfg.artists.includes(a), a, a, cnt[a] || 0)).join('') || '<span class="muted small">找不到這位歌手</span>';
+  // 選了的歌手：列出題庫裡他所有的歌（含延伸曲目、其他語言），方便檢查
+  $('artSongs').innerHTML = cfg.artists.map(a => {
+    const songs = BANK.filter(s => splitArtists(s.artist).includes(a)).sort((x, y) => (y.year || 0) - (x.year || 0));
+    return `<details open><summary><b>${esc(a)}</b> <span class="muted small">共 ${songs.length} 首，目前範圍會出 ${cnt[a] || 0} 首（灰色＝不在範圍內）</span></summary><ol>${songs.map(s => `<li class="${pool.includes(s) ? '' : 'x'}"><span>${esc(s.title)}${s.artist !== a ? ` <small>（${esc(s.artist)}）</small>` : ''}</span><small>${s.year || '—'} ・ ${LANGS[s.lang] || ''}</small></li>`).join('')}</ol></details>`;
+  }).join('');
 }
 function toggle(arr, v){ return arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]; }
 document.querySelectorAll('.mode').forEach(b => b.onclick = () => { cfg.mode = b.dataset.m; renderHome(); });
