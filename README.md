@@ -102,6 +102,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-23
+- **12/23b**: Removed the in-game artist song list again; the artist overview lives only in the maintainer's Excel.
 - **12/23a**: "By artist" tab now lists every song of each selected artist (year and language), with songs outside the current scope greyed out. The song-list Excel gained an artist overview sheet, and its existing-song sheet is sorted by artist.
 
 ### 2026-12-21
