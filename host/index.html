@@ -71,6 +71,10 @@ a{color:inherit}
     <label class="f" for="find">找歌手或歌名，題庫沒有的也能找</label>
     <input type="text" id="find" autocomplete="off" placeholder="例如：周杰倫、小幸運">
     <div class="hits" id="hits"></div>
+    <details id="logBox"><summary>出過的題<span id="logSum"></span></summary>
+      <p class="note">關掉這個頁面就會重新計。點歌名可以再放一次。</p>
+      <div class="hits" id="log"></div>
+    </details>
     <details><summary>出題範圍<span id="scopeSum"></span></summary>
       <div id="artBox" class="hidden"><p class="f">歌手</p><div class="chips" id="cArt"></div></div>
       <div id="langBox"><p class="f">語言</p><div class="chips" id="cLang"></div></div>
@@ -82,7 +86,7 @@ a{color:inherit}
     <p class="note">點歌名就會換成那首，再按播放。</p>
     <div class="hits" id="list"></div>
     <button class="more hidden" id="bMore"></button>
-    <footer>12/24d ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
+    <footer>12/24e ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
   </div></section>
 </main>
 
@@ -221,7 +225,19 @@ document.addEventListener('visibilitychange', keepAwake);
 
 /* ---------- 選歌 ---------- */
 const used = new Set(store.get('bz_used', []));
-function markUsed(){ const k = songKey(song); used.delete(k); used.add(k); store.set('bz_used', [...used].slice(-600)); renderList(); }
+/* 出過的題：依順序記，題庫外的歌也記。存在 sessionStorage，重新整理還在，關掉頁面就清空 */
+let played = (() => { try { return JSON.parse(sessionStorage.getItem('bz_log')) || []; } catch (e) { return []; } })();
+function logSong(){
+  if (played.some(s => songKey(s) === songKey(song))) return;   // 暫停後繼續、從頭放都算同一題
+  played.push(song); try { sessionStorage.setItem('bz_log', JSON.stringify(played)); } catch (e) {}
+  renderLog();
+}
+function renderLog(){
+  $('logSum').textContent = played.length + ' 題';
+  $('log').innerHTML = played.map((s, i) => `<button data-i="${i}"><span>${i + 1}. <b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>${s.year || ''}</small></button>`).join('') || '<p class="note">還沒有出過題。</p>';
+}
+$('log').onclick = e => { const b = e.target.closest('button'); if (b) { drawId++; setSong(played[b.dataset.i]); window.scrollTo(0, 0); } };
+function markUsed(){ logSong(); const k = songKey(song); used.delete(k); used.add(k); store.set('bz_used', [...used].slice(-600)); renderList(); }
 const cardMsg = t => { $('card').innerHTML = `<div class="song"><div class="noart"></div><div>${t}</div></div>`; };
 function setSong(s){
   audio.pause(); song = s;
@@ -372,10 +388,10 @@ function buildList(){
   listShown = PAGE; renderList();
 }
 function renderList(){
-  const now = song && songKey(song), left = listSongs.length - listShown;
+  const done = new Set(played.map(songKey)), now = song && songKey(song), left = listSongs.length - listShown;
   $('listTitle').textContent = `歌曲選單 ・ ${listSongs.length.toLocaleString()} 首`;
   $('list').innerHTML = listSongs.slice(0, listShown).map((s, i) => { const k = songKey(s), on = k === now;
-    return `<button data-i="${i}" class="${on ? 'now' : ''}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>${on ? '現在這首' : used.has(k) ? '放過了' : s.year || ''}</small></button>`; }).join('')
+    return `<button data-i="${i}" class="${on ? 'now' : ''}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>${on ? '現在這首' : done.has(k) ? '放過了' : s.year || ''}</small></button>`; }).join('')
     || '<p class="note">這個範圍沒有歌，請放寬一點。</p>';
   toggle($('bMore'), left > 0); $('bMore').textContent = `再看 ${Math.min(PAGE, left)} 首`;
 }
@@ -387,7 +403,7 @@ for (const [id, fn] of [['cLang', v => scope.langs = flip(scope.langs, v)], ['cT
   $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); scopeChanged(); } };
 
 /* ---------- 開頁：重新整理會接回剛才那首 ---------- */
-renderScope(); buildList();
+renderScope(); buildList(); renderLog();
 const last = store.get('bz_song');
 if (!BANK.length) fail('讀不到歌單，請重新整理。');
 else if (last?.preview) setSong(last); else draw();
