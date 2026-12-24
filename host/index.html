@@ -49,6 +49,9 @@ summary span{font-weight:400;font-size:14px;text-align:right}
 .hits{display:flex;flex-direction:column;margin-top:6px}
 .hits button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:50px;padding:6px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .hits small{flex:none;opacity:.8}
+.hits .now{background:var(--amber);border-radius:10px;border-color:transparent;padding:6px 10px}
+h2{font-size:18px;font-weight:900;margin:22px 0 0}
+.more{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700}
 .hits p{margin:14px 0 2px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:90;width:max-content;max-width:90vw}
 footer{text-align:center;font-size:13px;margin-top:26px;opacity:.8}
@@ -75,7 +78,11 @@ a{color:inherit}
       <p class="f">年代</p><div class="chips" id="cYear"></div>
       <p class="f">冷門歌</p><div class="chips" id="cPool"></div>
     </details>
-    <footer>12/24b ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
+    <h2 id="listTitle"></h2>
+    <p class="note">點歌名就會換成那首，再按播放。</p>
+    <div class="hits" id="list"></div>
+    <button class="more hidden" id="bMore"></button>
+    <footer>12/24c ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
   </div></section>
 </main>
 
@@ -124,6 +131,7 @@ BANK.forEach(s => {
 const scope = { langs: ['zh'], themes: [], artists: [], years: '0-0', pool: 'main', ...store.get('bz_scope', {}) };
 function pool(){
   const [from, to] = scope.years.split('-').map(Number);
+  const seen = new Set();   // 同一首歌可能在不同區塊各有一筆，只算一次
   return BANK.filter(s => {
     if (scope.artists.length) { if (!splitArtists(s.artist).some(a => scope.artists.includes(a))) return false; }
     else if (scope.langs.length && !scope.langs.includes(s.lang)) return false;   // 指定歌手時不看語言，他的歌都會出
@@ -132,7 +140,8 @@ function pool(){
     if (scope.pool === 'main' && s.tags.includes('x') && !scope.themes.includes('tiktok') && !scope.artists.length) return false;
     if (from && !(s.year >= from)) return false;
     if (to && !(s.year && s.year <= to)) return false;
-    return true;
+    if (seen.has(songKey(s))) return false;
+    seen.add(songKey(s)); return true;
   });
 }
 
@@ -209,7 +218,7 @@ document.addEventListener('visibilitychange', keepAwake);
 
 /* ---------- 選歌 ---------- */
 const used = new Set(store.get('bz_used', []));
-function markUsed(){ const k = songKey(song); used.delete(k); used.add(k); store.set('bz_used', [...used].slice(-600)); }
+function markUsed(){ const k = songKey(song); used.delete(k); used.add(k); store.set('bz_used', [...used].slice(-600)); renderList(); }
 const cardMsg = t => { $('card').innerHTML = `<div class="song"><div class="noart"></div><div>${t}</div></div>`; };
 function setSong(s){
   audio.pause(); song = s;
@@ -217,6 +226,7 @@ function setSong(s){
     store.set('bz_song', s);
     audio.src = s.preview; audio.load();
     const link = /^https:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">在 Apple Music 聽整首</a>` : '';
+    renderList();
     $('card').innerHTML = `<div class="song">${s.art ? `<img src="${esc(s.art)}" alt="">` : '<div class="noart"></div>'}<div><b>${esc(s.title)}</b><span>${esc(s.artist)}${s.year ? ' ・ ' + s.year : ''}</span><br>${link}</div></div>`;
   }
   renderPlay();
@@ -306,13 +316,31 @@ function renderScope(){
   const what = scope.artists.length ? scope.artists : scope.langs.map(k => LANGS[k]);
   $('scopeSum').textContent = [what.join('、'), scope.themes.map(k => THEMES[k]).join('、'), scope.years !== '0-0' && YEARS[scope.years], pool().length.toLocaleString() + ' 首'].filter(Boolean).join(' ・ ');
 }
-function scopeChanged(){ store.set('bz_scope', scope); renderScope(); draw(); }
+/* 歌曲選單：跟著出題範圍變，依歌手、年份排好；一次先列 100 首，手機才不會卡 */
+const PAGE = 100;
+let listSongs = [], listShown = PAGE;
+function buildList(){
+  const byName = new Intl.Collator('zh-Hant');
+  listSongs = pool().sort((a, b) => byName.compare(a.artist, b.artist) || b.year - a.year || byName.compare(a.title, b.title));
+  listShown = PAGE; renderList();
+}
+function renderList(){
+  const now = song && songKey(song), left = listSongs.length - listShown;
+  $('listTitle').textContent = `歌曲選單 ・ ${listSongs.length.toLocaleString()} 首`;
+  $('list').innerHTML = listSongs.slice(0, listShown).map((s, i) => { const k = songKey(s), on = k === now;
+    return `<button data-i="${i}" class="${on ? 'now' : ''}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>${on ? '現在這首' : used.has(k) ? '放過了' : s.year || ''}</small></button>`; }).join('')
+    || '<p class="note">這個範圍沒有歌，請放寬一點。</p>';
+  toggle($('bMore'), left > 0); $('bMore').textContent = `再看 ${Math.min(PAGE, left)} 首`;
+}
+$('list').onclick = e => { const b = e.target.closest('button'); if (b) choose(listSongs[b.dataset.i]); };
+$('bMore').onclick = () => { listShown += PAGE; renderList(); };
+function scopeChanged(){ store.set('bz_scope', scope); renderScope(); buildList(); if (audio.paused) draw(); }   // 正在放歌就不打斷，下一首才用新範圍
 const flip = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
 for (const [id, fn] of [['cLang', v => scope.langs = flip(scope.langs, v)], ['cTheme', v => scope.themes = flip(scope.themes, v)], ['cArt', v => scope.artists = flip(scope.artists, v)], ['cYear', v => scope.years = v], ['cPool', v => scope.pool = v]])
   $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); scopeChanged(); } };
 
 /* ---------- 開頁：重新整理會接回剛才那首 ---------- */
-renderScope();
+renderScope(); buildList();
 const last = store.get('bz_song');
 if (!BANK.length) fail('讀不到歌單，請重新整理。');
 else if (last?.preview) setSong(last); else draw();
