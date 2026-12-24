@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F2E52">
-<title>猜歌關主</title>
+<title>即時搶答</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F2EDE3;--ink:#1C2A48;--paper:#FFFDF8;--field:#EEE7DA;--line:#DDD3C2;--navy:#1F2E52;--deep:#141F3A;--amber:#FFB020;--amber2:#C97F00;
@@ -20,6 +20,7 @@ h1,p{margin:0}
 /* 上半：唱盤，中間的琥珀色標籤就是播放／暫停鍵 */
 .deck{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:max(14px,env(safe-area-inset-top)) 18px 20px}
 .in{max-width:520px;margin:0 auto}
+h1{font-size:16px;font-weight:700;color:var(--amber)}
 .song{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;min-height:92px}
 .song img,.noart{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--deep);display:block}
 .song b{display:block;font-size:24px;line-height:1.25;font-weight:900;overflow-wrap:anywhere}
@@ -48,6 +49,7 @@ summary span{font-weight:400;font-size:14px;text-align:right}
 .hits{display:flex;flex-direction:column;margin-top:6px}
 .hits button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:50px;padding:6px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .hits small{flex:none;opacity:.8}
+.hits p{margin:14px 0 2px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:90;width:max-content;max-width:90vw}
 footer{text-align:center;font-size:13px;margin-top:26px;opacity:.8}
 a{color:inherit}
@@ -57,12 +59,13 @@ a{color:inherit}
 <body>
 <main>
   <section class="deck"><div class="in">
+    <h1>即時搶答</h1>
     <div id="card" aria-live="polite"></div>
     <div class="disc" id="disc"><button id="bPlay" disabled></button></div>
     <div class="two"><button class="btn line" id="bRestart" disabled>從頭放</button><button class="btn" id="bNext">下一首</button></div>
   </div></section>
   <section class="pick"><div class="in">
-    <label class="f" for="find">找歌手，或直接指定一首歌</label>
+    <label class="f" for="find">找歌手或歌名，題庫沒有的也能找</label>
     <input type="text" id="find" autocomplete="off" placeholder="例如：周杰倫、小幸運">
     <div class="hits" id="hits"></div>
     <details><summary>出題範圍<span id="scopeSum"></span></summary>
@@ -72,14 +75,14 @@ a{color:inherit}
       <p class="f">年代</p><div class="chips" id="cYear"></div>
       <p class="f">冷門歌</p><div class="chips" id="cPool"></div>
     </details>
-    <footer>12/24a ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
+    <footer>12/24b ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
   </div></section>
 </main>
 
 <script src="../songs.js?v=202612240900a"></script>
 <script type="module">
 /* =========================================================
-   猜歌關主：關主用手機放歌，大家現場舉手搶答，有人舉手就按暫停。
+   即時搶答：關主用手機放歌，大家現場舉手搶答，有人舉手就按暫停。
    只有這一支手機在用，沒有連線。
    題庫 (../songs.js) 跟猜歌派對共用；題庫解析、出題範圍、試聽搜尋的規則
    跟 ../index.html 相同，那邊改了這邊要一起改。
@@ -240,13 +243,33 @@ async function draw(){
 }
 function fail(t){ cardMsg(t); $('bPlay').dataset.t = ''; $('bPlay').innerHTML = '<span>沒有歌</span>'; }
 async function choose(s){
-  const id = ++drawId; setSong(null); cardMsg('正在找試聽…'); $('find').value = ''; renderHits(); window.scrollTo(0, 0);
+  const id = ++drawId; setSong(null); cardMsg('正在找試聽…'); clearFind(); window.scrollTo(0, 0);
   try { if (!await load(s, id)) fail(`《${esc(s.title)}》在 Apple Music 沒有試聽，請換一首。`); }
   catch (e) { if (id === drawId) fail('連不上 Apple Music，請檢查網路後再試一次。'); }
 }
 $('bNext').onclick = draw;
 
 let hitSongs = [], hitArtists = [];
+/* 題庫沒有的歌：停止打字後直接搜 Apple Music */
+let web = { q: '', state: '', list: [] }, webTimer = 0;
+async function searchWeb(q){
+  let list = [], state = 'done';
+  try {
+    let res = await itunesSearch(q, 'tw');
+    if (!res.length) res = await itunesSearch(q, 'us');
+    const seen = new Set(hitSongs.map(s => norm(s.title) + '|' + norm(s.artist)));
+    list = res.filter(t => { const k = norm(t.trackName) + '|' + norm(t.artistName); return t.previewUrl && !seen.has(k) && seen.add(k); })
+      .map(t => ({ title: t.trackName, artist: t.artistName, year: parseInt(t.releaseDate) || 0, preview: t.previewUrl, art: (t.artworkUrl100 || '').replace('100x100', '300x300'), url: t.trackViewUrl || '' }))
+      .sort((a, b) => BAD_VERSION.test(a.title) - BAD_VERSION.test(b.title)).slice(0, 10);   // 伴奏、翻唱、現場版排後面
+  } catch (e) { state = 'error'; }
+  if (web.q === q) { web = { q, state, list }; renderHits(); }
+}
+function onFind(e){
+  if (e.isComposing) return;   // 注音還沒選完字先不搜
+  const q = $('find').value.trim(); clearTimeout(webTimer);
+  if (q !== web.q) { web = { q, state: q ? 'busy' : '', list: [] }; if (q) webTimer = setTimeout(searchWeb, 600, q); }
+  renderHits();
+}
 function renderHits(){
   const q = $('find').value.trim().toLowerCase();
   hitSongs = []; hitArtists = [];
@@ -258,13 +281,18 @@ function renderHits(){
   }
   $('hits').innerHTML = hitArtists.map(([a, e], i) => `<button data-a="${i}"><span>只出 <b>${esc(a)}</b> 的歌</span><small>${e.n} 首</small></button>`).join('')
     + hitSongs.map((s, i) => `<button data-s="${i}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>就放這首</small></button>`).join('')
-    + (q && !hitArtists.length && !hitSongs.length ? '<p class="note">題庫裡找不到。</p>' : '');
+    + (web.state ? '<p class="f">Apple Music 上的歌</p>' : '')
+    + web.list.map((s, i) => `<button data-w="${i}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>就放這首</small></button>`).join('')
+    + (web.state === 'busy' ? '<p class="note">搜尋中…</p>' : web.state === 'error' ? '<p class="note">連不上 Apple Music，請稍後再試。</p>' : web.state && !web.list.length ? '<p class="note">沒有其他結果。</p>' : '');
 }
-$('find').oninput = renderHits;
+$('find').oninput = onFind;
+$('find').addEventListener('compositionend', onFind);
+function clearFind(){ $('find').value = ''; clearTimeout(webTimer); web = { q: '', state: '', list: [] }; renderHits(); }
 $('hits').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.s) choose(hitSongs[b.dataset.s]);
-  else { const a = hitArtists[b.dataset.a][0]; if (!scope.artists.includes(a)) scope.artists.push(a); $('find').value = ''; renderHits(); scopeChanged(); window.scrollTo(0, 0); }
+  if (b.dataset.w) { const s = web.list[b.dataset.w]; drawId++; clearFind(); setSong(s); window.scrollTo(0, 0); }
+  else if (b.dataset.s) choose(hitSongs[b.dataset.s]);
+  else { const a = hitArtists[b.dataset.a][0]; if (!scope.artists.includes(a)) scope.artists.push(a); clearFind(); scopeChanged(); window.scrollTo(0, 0); }
 };
 
 const chip = (on, v, t) => `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-v="${esc(v)}">${esc(t)}</button>`;
