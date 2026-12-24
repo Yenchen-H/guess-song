@@ -101,6 +101,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
+### 2026-12-24
+- **12/24a**: "By artist" tab now shows a tag for every artist with 10 or more songs in the bank (104 artists). Removed the "My playlist" tag from "By theme" (the songs stay in the bank).
+
 ### 2026-12-23
 - **12/23c**: Imported the owner's song-list Excel: added 34 songs (玖壹壹, 美秀集團, 滅火器, 小宇, 陳勢安 and others), removed 66 songs, moved 60 songs into the main pool, fixed 2 years and 2 language labels. Bank is now 5,178 songs.
 - **12/23b**: Removed the in-game artist song list again; the artist overview lives only in the maintainer's Excel.

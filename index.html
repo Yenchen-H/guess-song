@@ -648,11 +648,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/23c</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/24a</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612231100c"></script>
+<script src="songs.js?v=202612240900a"></script>
 <script type="module">
 /* =========================================================
    1. 設定區：把 Firebase 的設定值貼在這裡
@@ -674,7 +674,7 @@ const FIREBASE_CONFIG = {
 
 const LANGS = {zh:'華語',tw:'台語',yue:'粵語',en:'英語',jp:'日語',kr:'韓語',ot:'其他'};
 const THEMES = [
-  ['', '不限'], ['my','我的歌單'], ['tiktok','抖音熱門'], ['new','2024 年後新歌'], ['ktv','KTV 熱門'], ['ost','影視原聲帶'],
+  ['', '不限'], ['tiktok','抖音熱門'], ['new','2024 年後新歌'], ['ktv','KTV 熱門'], ['ost','影視原聲帶'],
   ['anime','動畫歌曲'], ['rock','搖滾樂團'], ['sad','抒情悲歌'], ['wed','婚禮歌曲'],
   ['grad','畢業歌'], ['cheer','熱血勵志'], ['rap','饒舌'], ['kids','兒歌']
 ];
@@ -895,6 +895,7 @@ const DAILY = { langs:['zh','tw'], themes:[], artists:[], answer:'choice', clip:
 
 const SECS_OK = [5, 10, 15, 20, 30];
 let cfg = (() => { try { return { ...DEF, ...JSON.parse(localStorage.getItem('gs_cfg')) }; } catch (e) { return { ...DEF }; } })();
+if (Array.isArray(cfg.themes)) cfg.themes = cfg.themes.filter(t => t !== 'my'); // 「我的歌單」主題已拿掉
 if (!SECS_OK.includes(cfg.secs)) cfg.secs = SECS_OK.reduce((a, b) => Math.abs(b - cfg.secs) < Math.abs(a - cfg.secs) ? b : a);
 // 12/19k：冷門歌移回延伸曲目，預設只從主要題庫出題（之前存成「全部」的改回來一次）
 if (!localStorage.getItem('gs_pool_v2')) { cfg.pool = 'main'; localStorage.setItem('gs_pool_v2', '1'); }
@@ -1072,7 +1073,10 @@ function renderArtists(){
   const q = norm($('artistQ').value);
   const pool = scopeOnly(cfg, { artists: [] });
   const cnt = {}; pool.forEach(s => splitArtists(s.artist).forEach(a => cnt[a] = (cnt[a] || 0) + 1));
-  let list = Object.entries(cnt).filter(([a]) => !q || norm(a).includes(q)).sort((a, b) => b[1] - a[1]).slice(0, q ? 40 : 24).map(([a]) => a);
+  // 沒搜尋時：題庫裡收錄 10 首以上的歌手全部列出來（依首數排）；搜尋時找全部歌手
+  let list = q
+    ? Object.keys(ARTIST_COUNT).filter(a => norm(a).includes(q)).sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || ARTIST_COUNT[b] - ARTIST_COUNT[a]).slice(0, 40)
+    : Object.keys(ARTIST_COUNT).filter(a => ARTIST_COUNT[a] >= 10).sort((a, b) => ARTIST_COUNT[b] - ARTIST_COUNT[a]);
   list = [...cfg.artists, ...list.filter(a => !cfg.artists.includes(a))];
   $('artistChips').innerHTML = list.map(a => chip(cfg.artists.includes(a), a, a, cnt[a] || 0)).join('') || '<span class="muted small">找不到這位歌手</span>';
 }
