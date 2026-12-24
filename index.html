@@ -129,7 +129,7 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 .modes h2{margin-bottom:4px}
 .mgroup{font-size:13px;font-weight:700;opacity:.6;margin:10px 0 2px}
 .mode{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:0 10px;min-height:56px;padding:10px 14px;border:0;border-radius:12px;background:var(--field);color:var(--paperInk);cursor:pointer}
-.mode b{font-size:17px}.mode span{grid-column:1;font-size:13px;opacity:.7}
+a.mode{text-decoration:none}.mode b{font-size:17px}.mode span{grid-column:1;font-size:13px;opacity:.7}
 .mode em{grid-row:1/3;grid-column:2;font-style:normal;font-size:12px;font-weight:700;color:var(--accent)}
 .mode.on{background:var(--paperInk);color:var(--paper)}.mode.on em{color:var(--accent2)}
 .mode:focus-visible,.tab:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -396,6 +396,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
           <button class="mode" data-m="daily"><b>每日挑戰</b><span>每天同一組 5 首，跟大家比分數</span><em id="dailyInfo"></em></button>
           <div class="mgroup">跟朋友玩</div>
           <button class="mode" data-m="battle"><b>好友對戰</b><span>開房間，各自用手機搶答，也能投到電視當主持螢幕</span></button>
+          <a class="mode" href="host/"><b>即時搶答</b><span>大家聚在一起，關主用手機放歌，聽到就舉手搶</span><em>開啟 →</em></a>
         </div>
       </div>
     </div>
@@ -648,7 +649,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/24a</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/24b</footer>
 </div>
 
 <script src="qrcode.js"></script>
@@ -1081,7 +1082,7 @@ function renderArtists(){
   $('artistChips').innerHTML = list.map(a => chip(cfg.artists.includes(a), a, a, cnt[a] || 0)).join('') || '<span class="muted small">找不到這位歌手</span>';
 }
 function toggle(arr, v){ return arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]; }
-document.querySelectorAll('.mode').forEach(b => b.onclick = () => { cfg.mode = b.dataset.m; renderHome(); });
+document.querySelectorAll('.mode[data-m]').forEach(b => b.onclick = () => { cfg.mode = b.dataset.m; renderHome(); });
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
   document.querySelectorAll('.tpane').forEach(p => p.classList.toggle('hidden', p.id !== b.dataset.t));
