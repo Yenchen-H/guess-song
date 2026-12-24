@@ -25,6 +25,7 @@ It is a personal, non-commercial project for playing with friends. If you enjoy 
 | Levels | 10 levels of 5 songs each. Level 1 needs 2,400 points, and each level after that needs 200 more |
 | Daily challenge | The same 5 songs for everyone each day. Your first score goes on the daily leaderboard |
 | Battle with friends | Create a room and share the link, then everyone answers on their own phone. One device can also be the "host screen" on a TV |
+| 即時搶答 (Live Buzz-in) | Opens the separate `host/` page for playing face to face |
 
 ## 即時搶答 (Live Buzz-in, in person)
 
@@ -108,6 +109,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-24
+- **12/24b**: The home page now links to 即時搶答 (`host/`) under "跟朋友玩".
 - **host 12/24c**: The host page lists every song in the current scope below the filters. Tap one to load it. Songs already played are marked.
 - **host 12/24b**: The host page is now called 即時搶答. Its search box also finds songs on Apple Music that are not in the song bank.
 - **host 12/24a**: New separate page `host/` for in-person games: the host plays, pauses, and resumes previews on their phone while players raise their hands. The main game is unchanged.
