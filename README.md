@@ -108,6 +108,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-24
+- **host 12/24c**: The host page lists every song in the current scope below the filters. Tap one to load it. Songs already played are marked.
 - **host 12/24b**: The host page is now called 即時搶答. Its search box also finds songs on Apple Music that are not in the song bank.
 - **host 12/24a**: New separate page `host/` for in-person games: the host plays, pauses, and resumes previews on their phone while players raise their hands. The main game is unchanged.
 - **12/24a**: "By artist" tab now shows a tag for every artist with 10 or more songs in the bank (104 artists). Removed the "My playlist" tag from "By theme" (the songs stay in the bank).
