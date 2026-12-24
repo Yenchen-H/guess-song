@@ -26,6 +26,12 @@ It is a personal, non-commercial project for playing with friends. If you enjoy 
 | Daily challenge | The same 5 songs for everyone each day. Your first score goes on the daily leaderboard |
 | Battle with friends | Create a room and share the link, then everyone answers on their own phone. One device can also be the "host screen" on a TV |
 
+## Host mode (in person)
+
+`host/` is a separate page for playing face to face: https://yenchen-h.github.io/guess-song/host/
+
+One person hosts from their phone, ideally connected to a speaker. They play the 30-second preview, pause it when someone raises a hand, then resume or move on to the next song. Songs can be drawn at random from a scope (language, artist, theme, decade) or picked by name. It needs no room and no Firebase, and it reads the same `songs.js`.
+
 ## Settings
 
 - **Song scope**, multi-select: by language or by artist. Each chip shows how many songs it covers.
@@ -102,6 +108,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-24
+- **host 12/24a**: New separate page `host/` for in-person games: the host plays, pauses, and resumes previews on their phone while players raise their hands. The main game is unchanged.
 - **12/24a**: "By artist" tab now shows a tag for every artist with 10 or more songs in the bank (104 artists). Removed the "My playlist" tag from "By theme" (the songs stay in the bank).
 
 ### 2026-12-23

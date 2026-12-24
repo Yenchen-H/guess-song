@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2E52">
+<title>猜歌關主</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EDE3;--ink:#1C2A48;--paper:#FFFDF8;--field:#EEE7DA;--line:#DDD3C2;--navy:#1F2E52;--deep:#141F3A;--amber:#FFB020;--amber2:#C97F00;
+--font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+h1,p{margin:0}
+.hidden{display:none!important}
+:is(button,input,a,summary):focus-visible{outline:3px solid var(--amber2);outline-offset:3px}
+/* 上半：唱盤，中間的琥珀色標籤就是播放／暫停鍵 */
+.deck{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;padding:max(14px,env(safe-area-inset-top)) 18px 20px}
+.in{max-width:520px;margin:0 auto}
+.song{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;min-height:92px}
+.song img,.noart{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--deep);display:block}
+.song b{display:block;font-size:24px;line-height:1.25;font-weight:900;overflow-wrap:anywhere}
+.disc{--s:min(74vw,42vh,360px);position:relative;width:var(--s);height:var(--s);margin:14px auto;border-radius:50%;display:grid;place-items:center;
+ background:repeating-radial-gradient(circle,#0F1830 0 4px,#182444 4px 6px)}
+.disc::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p,0)*1turn),#3A4A73 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+#bPlay{width:68%;height:68%;border:0;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:900;font-size:calc(var(--s)*.115);line-height:1.2;box-shadow:0 8px 0 var(--amber2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+#bPlay svg{width:38%;height:auto;fill:currentColor}
+#bPlay:active:not(:disabled){transform:translateY(6px);box-shadow:0 2px 0 var(--amber2)}
+#bPlay:disabled{background:#8C93A8;box-shadow:0 8px 0 #666D84;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.btn{min-height:56px;border:0;border-radius:14px;padding:10px 14px;font-weight:900;font-size:18px;background:#fff;color:var(--ink)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #6A7AA5}
+.btn:disabled{opacity:.45;cursor:default}
+/* 下半：選歌 */
+.pick{padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+input[type=text]{width:100%;min-height:52px;font-size:17px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:8px 14px}
+label.f,.f{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.note{font-size:14px;opacity:.8}
+details{border-top:2px solid var(--line);margin-top:18px}
+summary{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+summary span{font-weight:400;font-size:14px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{border:0;border-radius:99px;min-height:44px;padding:4px 15px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
+.chips button.on{background:var(--navy);color:#fff;box-shadow:none}
+.hits{display:flex;flex-direction:column;margin-top:6px}
+.hits button{background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:50px;padding:6px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hits small{flex:none;opacity:.8}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;z-index:90;width:max-content;max-width:90vw}
+footer{text-align:center;font-size:13px;margin-top:26px;opacity:.8}
+a{color:inherit}
+.song a{display:inline-flex;align-items:center;min-height:32px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <section class="deck"><div class="in">
+    <div id="card" aria-live="polite"></div>
+    <div class="disc" id="disc"><button id="bPlay" disabled></button></div>
+    <div class="two"><button class="btn line" id="bRestart" disabled>從頭放</button><button class="btn" id="bNext">下一首</button></div>
+  </div></section>
+  <section class="pick"><div class="in">
+    <label class="f" for="find">找歌手，或直接指定一首歌</label>
+    <input type="text" id="find" autocomplete="off" placeholder="例如：周杰倫、小幸運">
+    <div class="hits" id="hits"></div>
+    <details><summary>出題範圍<span id="scopeSum"></span></summary>
+      <div id="artBox" class="hidden"><p class="f">歌手</p><div class="chips" id="cArt"></div></div>
+      <div id="langBox"><p class="f">語言</p><div class="chips" id="cLang"></div></div>
+      <p class="f">主題</p><div class="chips" id="cTheme"></div>
+      <p class="f">年代</p><div class="chips" id="cYear"></div>
+      <p class="f">冷門歌</p><div class="chips" id="cPool"></div>
+    </details>
+    <footer>12/24a ・ 試聽片段由 Apple Music 提供 ・ <a href="../">回猜歌派對</a></footer>
+  </div></section>
+</main>
+
+<script src="../songs.js?v=202612240900a"></script>
+<script type="module">
+/* =========================================================
+   猜歌關主：關主用手機放歌，大家現場舉手搶答，有人舉手就按暫停。
+   只有這一支手機在用，沒有連線。
+   題庫 (../songs.js) 跟猜歌派對共用；題庫解析、出題範圍、試聽搜尋的規則
+   跟 ../index.html 相同，那邊改了這邊要一起改。
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toggle = (el, on) => el.classList.toggle('hidden', !on);
+function toast(msg){ document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
+const store = {
+  get(k, def){ try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch (e) { return def; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- 題庫 ---------- */
+const LANGS = {zh:'華語',tw:'台語',yue:'粵語',en:'英語',jp:'日語',kr:'韓語',ot:'其他'};
+const THEMES = {tiktok:'抖音熱門',new:'2024 年後新歌',ktv:'KTV 熱門',ost:'影視原聲帶',anime:'動畫歌曲',rock:'搖滾樂團',sad:'抒情悲歌',wed:'婚禮歌曲',grad:'畢業歌',cheer:'熱血勵志',rap:'饒舌',kids:'兒歌'};
+const YEARS = {'0-0':'不限','0-1989':'80 年代以前','1990-1999':'90 年代','2000-2009':'2000 年代','2010-2019':'2010 年代','2020-0':'2020 以後'};
+function parseBank(text, extraTag){
+  return (text || '').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const [t = '', a = '', y = '', lang = 'zh', tags = ''] = l.split('|');
+    const tagList = tags.split(',').map(s => s.trim()).filter(Boolean);
+    if (extraTag) tagList.push(extraTag);
+    const titles = t.split('/').map(s => s.trim()).filter(Boolean), arts = a.split('/').map(s => s.trim()).filter(Boolean);
+    return { titles, title: titles[0], artist: arts[0] || '', artistAlt: arts, year: parseInt(y) || 0, lang: lang.trim() || 'zh', tags: tagList };
+  }).filter(s => s.title && s.artist);
+}
+const songKey = s => s.title + '|' + s.artist;
+const BANK = [...parseBank(window.MAIN_SONGS), ...parseBank(window.MORE_SONGS, 'x'), ...parseBank(window.EXTRA_SONGS), ...parseBank(window.MY_SONGS)];
+const splitArtists = a => a.split(/[、,&]/).map(x => x.trim()).filter(Boolean);
+const ARTISTS = new Map();   // 歌手 → {n: 幾首, names: 可以搜尋的寫法}
+BANK.forEach(s => {
+  const list = splitArtists(s.artist);
+  list.forEach(a => {
+    const e = ARTISTS.get(a) || { n: 0, names: new Set([a.toLowerCase()]) };
+    e.n++; if (list.length === 1) s.artistAlt.forEach(x => e.names.add(x.toLowerCase()));
+    ARTISTS.set(a, e);
+  });
+});
+const scope = { langs: ['zh'], themes: [], artists: [], years: '0-0', pool: 'main', ...store.get('bz_scope', {}) };
+function pool(){
+  const [from, to] = scope.years.split('-').map(Number);
+  return BANK.filter(s => {
+    if (scope.artists.length) { if (!splitArtists(s.artist).some(a => scope.artists.includes(a))) return false; }
+    else if (scope.langs.length && !scope.langs.includes(s.lang)) return false;   // 指定歌手時不看語言，他的歌都會出
+    if (scope.themes.length && !scope.themes.some(t => t === 'new' ? s.year >= 2024 : s.tags.includes(t))) return false;
+    if (!scope.themes.includes('kids') && s.tags.includes('kids')) return false;
+    if (scope.pool === 'main' && s.tags.includes('x') && !scope.themes.includes('tiktok') && !scope.artists.length) return false;
+    if (from && !(s.year >= from)) return false;
+    if (to && !(s.year && s.year <= to)) return false;
+    return true;
+  });
+}
+
+/* ---------- iTunes 試聽 ---------- */
+const BAD_VERSION = /伴奏|伴唱|instrumental|karaoke|inst\.|off ?vocal|\bdj\b|remix|純音樂|鋼琴版|cover|翻唱|8d|加速|降調|升調|live|現場/i;
+const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[（(\[【].*?[)）\]】]/g, '').replace(/[\s\-_.,，。、!！?？'"‘’“”·・:：~～&＆]/g, '');
+function itunesSearch(term, country){
+  return new Promise((resolve, reject) => {
+    const cb = 'itcb_' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const done = () => { clearTimeout(timer); s.remove(); };
+    // 逾時後才回來的回應也要有函式可以接，不然會噴錯
+    const timer = setTimeout(() => { done(); window[cb] = () => {}; reject(new Error('timeout')); }, 8000);
+    window[cb] = data => { done(); delete window[cb]; resolve(data?.results || []); };
+    s.onerror = () => { done(); reject(new Error('network')); };
+    s.src = 'https://itunes.apple.com/search?' + new URLSearchParams({ term, entity: 'song', country, limit: '15', callback: cb });
+    document.head.appendChild(s);
+  });
+}
+/* 找到回傳 {preview, art, url}，真的沒有試聽回傳 null，網路全部失敗就丟出錯誤 */
+async function findPreview(song){
+  const ck = 'gs_pv_' + song.title + '|' + song.artist;   // 快取格式跟猜歌派對共用
+  const cached = store.get(ck); if (cached?.preview) return cached;
+  const wantT = song.titles.map(norm).filter(Boolean), wantA = song.artistAlt.map(a => norm(a.split(/[、,&（(]/)[0])).filter(Boolean);
+  const first = a => a.split(/[、,&]/)[0].trim();
+  const terms = [...new Set([song.title + ' ' + first(song.artist), song.titles.at(-1) + ' ' + first(song.artistAlt.at(-1))])];
+  let best = null, answered = false;
+  outer:
+  for (const term of terms) for (const c of ['tw', 'hk', 'us', 'jp']) {
+    let res; try { res = await itunesSearch(term, c); answered = true; } catch (e) { if (!answered) throw e; continue; }
+    for (const t of res) {
+      if (!t.previewUrl) continue;
+      const tn = norm(t.trackName), an = norm(t.artistName);
+      let score = 0;
+      if (wantT.includes(tn)) score += 4; else if (tn && wantT.some(w => tn.startsWith(w) || w.startsWith(tn))) score += 2;
+      if (an && wantA.some(w => an.includes(w) || w.includes(an))) score += 3;
+      if (BAD_VERSION.test(t.trackName) || BAD_VERSION.test(t.collectionName || '')) score -= 5;
+      if (!best || score > best.score) best = { score, preview: t.previewUrl, art: (t.artworkUrl100 || '').replace('100x100', '300x300'), url: t.trackViewUrl || '' };
+    }
+    if (best?.score >= 6) break outer;
+  }
+  if (!best || best.score < 5) return null;
+  const out = { preview: best.preview, art: best.art, url: best.url || 'https://music.apple.com/tw/search?term=' + encodeURIComponent(song.title + ' ' + song.artist) };
+  store.set(ck, out);
+  return out;
+}
+
+/* ---------- 播放、暫停 ---------- */
+const audio = new Audio(); audio.preload = 'auto';
+const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="1.5"/><rect x="14" y="3" width="6" height="18" rx="1.5"/></svg>' };
+let song = null;        // 現在這首 {title, artist, year, preview, art, url}
+let drawId = 0;         // 每次換歌 +1，晚回來的搜尋結果就不會蓋掉新的歌
+function renderPlay(){
+  const paused = audio.paused, mid = paused && !audio.ended && audio.currentTime > 0;
+  const t = !song ? '找歌中' : !paused ? '暫停' : mid ? '繼續' : '播放';
+  if ($('bPlay').dataset.t !== t) { $('bPlay').dataset.t = t; $('bPlay').innerHTML = (song ? ICON[paused ? 'play' : 'pause'] : '') + `<span>${t}</span>`; }
+  $('bPlay').disabled = $('bRestart').disabled = !song;
+}
+for (const ev of ['play', 'pause', 'ended', 'loadedmetadata', 'seeked']) audio.addEventListener(ev, renderPlay);
+setInterval(() => $('disc').style.setProperty('--p', song && audio.duration ? audio.currentTime / audio.duration : 0), 100);
+async function play(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iPhone 靜音鍵開著也要出聲
+  keepAwake();
+  try { await audio.play(); if (song) markUsed(); }
+  catch (e) {
+    if (e.name === 'AbortError') return;   // 還沒出聲就按了暫停或換歌，不是錯誤
+    toast(e.name === 'NotAllowedError' ? '瀏覽器擋住了聲音，請再按一次播放' : '這首的試聽播不出來，請按下一首');
+  }
+}
+$('bPlay').onclick = () => { if (audio.paused) play(); else audio.pause(); };
+$('bRestart').onclick = () => { audio.currentTime = 0; play(); };
+/* 玩的時候螢幕不要自己關掉 */
+async function keepAwake(){ try { if (document.visibilityState === 'visible') await navigator.wakeLock?.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', keepAwake);
+
+/* ---------- 選歌 ---------- */
+const used = new Set(store.get('bz_used', []));
+function markUsed(){ const k = songKey(song); used.delete(k); used.add(k); store.set('bz_used', [...used].slice(-600)); }
+const cardMsg = t => { $('card').innerHTML = `<div class="song"><div class="noart"></div><div>${t}</div></div>`; };
+function setSong(s){
+  audio.pause(); song = s;
+  if (s) {
+    store.set('bz_song', s);
+    audio.src = s.preview; audio.load();
+    const link = /^https:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">在 Apple Music 聽整首</a>` : '';
+    $('card').innerHTML = `<div class="song">${s.art ? `<img src="${esc(s.art)}" alt="">` : '<div class="noart"></div>'}<div><b>${esc(s.title)}</b><span>${esc(s.artist)}${s.year ? ' ・ ' + s.year : ''}</span><br>${link}</div></div>`;
+  }
+  renderPlay();
+}
+async function load(s, id){
+  const p = await findPreview(s);
+  if (id !== drawId) return true;
+  if (p) setSong({ title: s.title, artist: s.artist, year: s.year, ...p });
+  return !!p;
+}
+async function draw(){
+  const id = ++drawId; setSong(null); cardMsg('正在找歌…');
+  const list = pool();
+  if (!list.length) { fail('這個範圍沒有歌，請把出題範圍放寬一點。'); return; }
+  let fresh = list.filter(s => !used.has(songKey(s)));
+  if (!fresh.length) { list.forEach(s => used.delete(songKey(s))); fresh = list; }   // 這個範圍都放過了，重新輪
+  try {
+    for (let i = 0; i < 12 && fresh.length; i++) {
+      const s = fresh.splice(Math.floor(Math.random() * fresh.length), 1)[0];
+      if (await load(s, id)) return;
+    }
+    fail('連續幾首都沒有試聽，請按「下一首」再找。');
+  } catch (e) { if (id === drawId) fail('連不上 Apple Music，請檢查網路後按「下一首」。'); }
+}
+function fail(t){ cardMsg(t); $('bPlay').dataset.t = ''; $('bPlay').innerHTML = '<span>沒有歌</span>'; }
+async function choose(s){
+  const id = ++drawId; setSong(null); cardMsg('正在找試聽…'); $('find').value = ''; renderHits(); window.scrollTo(0, 0);
+  try { if (!await load(s, id)) fail(`《${esc(s.title)}》在 Apple Music 沒有試聽，請換一首。`); }
+  catch (e) { if (id === drawId) fail('連不上 Apple Music，請檢查網路後再試一次。'); }
+}
+$('bNext').onclick = draw;
+
+let hitSongs = [], hitArtists = [];
+function renderHits(){
+  const q = $('find').value.trim().toLowerCase();
+  hitSongs = []; hitArtists = [];
+  if (q) {
+    hitArtists = [...ARTISTS].filter(([, e]) => [...e.names].some(n => n.includes(q))).sort((a, b) => b[1].n - a[1].n).slice(0, 4);
+    const starts = s => s.titles.some(t => t.toLowerCase().startsWith(q)) ? 0 : 1;
+    const seen = new Set();
+    hitSongs = BANK.filter(s => s.titles.some(t => t.toLowerCase().includes(q)) && !seen.has(songKey(s)) && seen.add(songKey(s))).sort((a, b) => starts(a) - starts(b)).slice(0, 8);
+  }
+  $('hits').innerHTML = hitArtists.map(([a, e], i) => `<button data-a="${i}"><span>只出 <b>${esc(a)}</b> 的歌</span><small>${e.n} 首</small></button>`).join('')
+    + hitSongs.map((s, i) => `<button data-s="${i}"><span><b>${esc(s.title)}</b> ${esc(s.artist)}</span><small>就放這首</small></button>`).join('')
+    + (q && !hitArtists.length && !hitSongs.length ? '<p class="note">題庫裡找不到。</p>' : '');
+}
+$('find').oninput = renderHits;
+$('hits').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) choose(hitSongs[b.dataset.s]);
+  else { const a = hitArtists[b.dataset.a][0]; if (!scope.artists.includes(a)) scope.artists.push(a); $('find').value = ''; renderHits(); scopeChanged(); window.scrollTo(0, 0); }
+};
+
+const chip = (on, v, t) => `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-v="${esc(v)}">${esc(t)}</button>`;
+function renderScope(){
+  $('cLang').innerHTML = Object.entries(LANGS).map(([k, t]) => chip(scope.langs.includes(k), k, t)).join('');
+  $('cTheme').innerHTML = Object.entries(THEMES).map(([k, t]) => chip(scope.themes.includes(k), k, t)).join('');
+  $('cYear').innerHTML = Object.entries(YEARS).map(([k, t]) => chip(scope.years === k, k, t)).join('');
+  $('cPool').innerHTML = chip(scope.pool === 'main', 'main', '不要') + chip(scope.pool === 'all', 'all', '也要出');
+  $('cArt').innerHTML = scope.artists.map(a => `<button class="on" data-v="${esc(a)}" aria-label="移除 ${esc(a)}">${esc(a)} ✕</button>`).join('');
+  toggle($('artBox'), scope.artists.length); toggle($('langBox'), !scope.artists.length);
+  const what = scope.artists.length ? scope.artists : scope.langs.map(k => LANGS[k]);
+  $('scopeSum').textContent = [what.join('、'), scope.themes.map(k => THEMES[k]).join('、'), scope.years !== '0-0' && YEARS[scope.years], pool().length.toLocaleString() + ' 首'].filter(Boolean).join(' ・ ');
+}
+function scopeChanged(){ store.set('bz_scope', scope); renderScope(); draw(); }
+const flip = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+for (const [id, fn] of [['cLang', v => scope.langs = flip(scope.langs, v)], ['cTheme', v => scope.themes = flip(scope.themes, v)], ['cArt', v => scope.artists = flip(scope.artists, v)], ['cYear', v => scope.years = v], ['cPool', v => scope.pool = v]])
+  $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); scopeChanged(); } };
+
+/* ---------- 開頁：重新整理會接回剛才那首 ---------- */
+renderScope();
+const last = store.get('bz_song');
+if (!BANK.length) fail('讀不到歌單，請重新整理。');
+else if (last?.preview) setSong(last); else draw();
+</script>
+</body>
+</html>
