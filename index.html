@@ -649,11 +649,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/25a</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/25b</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612251600a"></script>
+<script src="songs.js?v=202612260100b"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -1585,14 +1585,16 @@ function makeOptions(song, pool, st){
     return shuffle([{ id: song.id, title: mine }, ...picks]);
   }
   const others = BANK.filter(s => s.id !== song.id && !s.tags.includes('kids') && norm(s.title) !== norm(song.title));
-  let cands;
-  if (st.diff === 'easy') cands = shuffle(others.filter(s => s.artist !== song.artist));
-  else {
-    const span = st.diff === 'hard' ? 4 : 10;
-    const near = shuffle(others.filter(s => s.lang === song.lang && Math.abs((s.year || 2000) - (song.year || 2000)) <= span));
-    const same = st.diff === 'hard' ? shuffle(others.filter(s => s.artist === song.artist)).slice(0, 3) : [];
-    cands = [...same, ...near, ...shuffle(others)];
-  }
+  // 選項先從這局的出題範圍挑（選周杰倫就都是周杰倫的歌、選台語就都是台語歌），
+  // 範圍內不夠 8 首時，再補同語言、年份相近的歌，最後才用其他歌。
+  const inScope = new Set(pool.map(s => s.id));
+  const scoped = others.filter(s => inScope.has(s.id));
+  const sameLang = others.filter(s => s.lang === song.lang && !inScope.has(s.id));
+  const span = st.diff === 'hard' ? 4 : st.diff === 'easy' ? 99 : 10;
+  const isNear = s => Math.abs((s.year || 2000) - (song.year || 2000)) <= span;
+  const same = st.diff === 'hard' ? shuffle(scoped.filter(s => s.artist === song.artist)).slice(0, 3) : [];
+  const cands = [...same, ...shuffle(scoped.filter(isNear)), ...shuffle(scoped),
+    ...shuffle(sameLang.filter(isNear)), ...shuffle(sameLang), ...shuffle(others)];
   const seen = new Set([norm(song.title)]), picks = [];
   for (const s of cands) { if (seen.has(norm(s.title))) continue; seen.add(norm(s.title)); picks.push(s); if (picks.length >= n) break; }
   return shuffle([song, ...picks]).map(s => ({ id: s.id, title: s.title }));
