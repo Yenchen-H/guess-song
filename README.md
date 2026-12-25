@@ -109,6 +109,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-26
+- **12/26d**: Added 67 songs released in 2026 from the KKBOX Mandarin yearly new-release chart (as of 2026-12-25); mainland drama themes and live versions were skipped.
 - **12/26c**: Re-read the latest version of the same Spotify KTV playlist: added 4 more songs and tagged 2 existing songs as KTV.
 - **12/26b**: Compared the owner's Spotify playlist "2026 KTV點播排行" (the first 100 of its 135 tracks were readable): added 17 missing songs, tagged 56 existing songs as KTV, and moved 4 of them from the extended pool to the main pool.
 - **12/26a**: Added 22 KTV favourites (Mandarin and Taiwanese) that were missing; most KTV staples of the last 20 years were already in the bank.
