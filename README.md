@@ -108,6 +108,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
+### 2026-12-26
+- **12/26a**: Added 22 KTV favourites (Mandarin and Taiwanese) that were missing; most KTV staples of the last 20 years were already in the bank.
+
 ### 2026-12-25
 - **12/25b**: Answer options now come from the chosen scope first (pick 周杰倫 and all options are his songs; pick Taiwanese and all options are Taiwanese titles). If the scope has fewer than 9 songs, the rest are filled with same-language songs from similar years.
 - **12/25a**: Fixed repeats in solo play: when the phone's storage filled up with cached preview links, the play history could not be saved, so songs were drawn as if never played. The cache is now cleared when that happens, and the history remembers the last 1,500 songs instead of 600. Added 31 well-known songs that were missing from the bank.
