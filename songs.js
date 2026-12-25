@@ -3152,7 +3152,7 @@ Fresh 頑童|頑童MJ116|2015|zh
 嘉賓|張遠|2020|zh|sad,tiktok,ktv|
 愛 請問怎麼走/愛請問怎麼走|A-Lin|2007|zh|ktv|
 一念之間|告五人|2023|zh|indie,rock,ktv|
-她已不再是那個女孩|DIOR大穎|||ktv
+她已不再是那個女孩|DIOR 大穎|||ktv
 最後一個謊|理想混蛋|||ktv
 在這裡等你|告五人|||ktv
 像煙火愛過|單依純|||ktv
