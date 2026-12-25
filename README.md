@@ -108,6 +108,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
+### 2026-12-25
+- **12/25a**: Fixed repeats in solo play: when the phone's storage filled up with cached preview links, the play history could not be saved, so songs were drawn as if never played. The cache is now cleared when that happens, and the history remembers the last 1,500 songs instead of 600. Added 31 well-known songs that were missing from the bank.
+
 ### 2026-12-24
 - **host 12/24e**: The host page keeps a numbered list of the songs played, including songs from outside the bank. Tap one to load it again. The list clears when the page is closed.
 - **host 12/24d**: Searching an artist now lists all of their songs: everything in the song bank, plus what Apple Music has across their albums, with duplicates merged. Previously only 10 Apple Music results were shown.
