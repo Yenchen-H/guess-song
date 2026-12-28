@@ -214,6 +214,7 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .item i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:var(--accent2Ink);font-size:12px;margin-left:2px}
 .item:disabled{opacity:.35;cursor:default}
 .opt.gone{opacity:.15;pointer-events:none}
+.opt{position:relative;padding:14px 16px 18px!important}.opt .onum{position:absolute;right:7px;bottom:4px;font-size:11px;font-style:normal;line-height:1;opacity:.45}
 .platter::after{content:'';position:absolute;inset:-7%;border-radius:50%;pointer-events:none;
   background:conic-gradient(var(--accent2) calc(var(--p,0) * 1turn), transparent 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
@@ -649,11 +650,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/28a</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/28b</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612281700a"></script>
+<script src="songs.js?v=202612281715b"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -1294,7 +1295,7 @@ function renderGame(){
     if (st.answer !== 'type') {
       $('gTypeForm').classList.add('hidden');
       $('gOpts').className = 'opts' + (r.options.length <= 4 ? ' c4' : '');
-      $('gOpts').innerHTML = r.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${esc(o.title)}</b></button>`).join('');
+      $('gOpts').innerHTML = r.options.map((o, i) => `<button class="opt" data-i="${i}"><b>${esc(o.title)}</b><i class="onum">${i + 1}</i></button>`).join('');
     } else {
       $('gOpts').innerHTML = '';
       $('gTypeForm').classList.toggle('hidden', screen);

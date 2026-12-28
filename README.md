@@ -109,6 +109,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-28
+- **12/28b**: Each answer option shows its small number (1–9) in the bottom-right corner, matching the keyboard shortcuts.
 - **12/28a**: Speed rounds now play at least 2 seconds of the clip (was 1), and the banner shows the real clip length.
 
 ### 2026-12-26
