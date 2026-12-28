@@ -554,7 +554,7 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
         <div class="ghead"><button class="xbtn" id="bQuit" aria-label="離開這局" title="離開">✕</button><div style="flex:1;min-width:0"><div class="qno" id="gNo"></div><div class="ginfo" id="gInfo"></div></div>
           <div class="gright"><button class="volbtn hidden" id="bVol" aria-label="音量">🔊 <span>100%</span></button><b class="gscore" id="gScore"></b></div></div>
         <div class="timer"><i id="gBar"></i></div>
-        <div class="speed hidden" id="gSpeed">⚡ <b>極速題</b> 片段只播 5 秒，分數 ×1.5</div>
+        <div class="speed hidden" id="gSpeed">⚡ <b>極速題</b> 片段只播 <span id="gSpeedSec">2</span> 秒，分數 ×1.5</div>
         <div class="deck"><div class="platter"><div class="disc" id="gDisc"></div></div><div class="arm"></div><div class="knob"></div></div>
         <div id="gStatus" class="muted"></div>
         <div id="gReveal" class="reveal hidden"></div>
@@ -649,11 +649,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/26e</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/28a</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612260500e"></script>
+<script src="songs.js?v=202612281700a"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -1319,6 +1319,7 @@ function renderGame(){
   renderWho(r);
   // 極速題標示、片段按鈕、道具
   $('gSpeed').classList.toggle('hidden', !r.speed);
+  if (r.speed) $('gSpeedSec').textContent = r.clip;
   $('bReplay').classList.toggle('hidden', room.status !== 'playing' || !!myAns);
   const canAct = room.status === 'playing' && !myAns && !screen;
   const len = clipLen(r);
@@ -1645,7 +1646,7 @@ async function nextRound(){
     round: { n, id: found.id, preview: found.preview, art: found.art || '', url: found.url || '', options,
       answer: options.findIndex(o => o.id === found.id),
       offset: st.clip === 'random' ? 3 + Math.floor(Math.random() * 15) : 0,
-      speed, clip: st.mode === 'survival' ? survivalClip(n) : speed ? Math.max(1, (DIFF_CLIP[st.diff] || 3) / 2) : (DIFF_CLIP[st.diff] || 3),
+      speed, clip: st.mode === 'survival' ? survivalClip(n) : speed ? Math.max(2, (DIFF_CLIP[st.diff] || 3) / 2) : (DIFF_CLIP[st.diff] || 3),
       startAt: start, endAt: start + st.secs * 1000 }
   });
 }

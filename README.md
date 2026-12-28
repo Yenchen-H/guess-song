@@ -108,6 +108,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
+### 2026-12-28
+- **12/28a**: Speed rounds now play at least 2 seconds of the clip (was 1), and the banner shows the real clip length.
+
 ### 2026-12-26
 - **12/26e**: Filled in 2018–2026 year by year from the KKBOX yearly new-release charts (Mandarin and Taiwanese, top 100 each year): added 1,079 songs. Mandarin top 60 and Taiwanese top 30 of each year go to the main pool; the rest go to the extended pool. Songs the owner deleted, mainland releases and live/remix versions were skipped.
 - **12/26d**: Added 67 songs released in 2026 from the KKBOX Mandarin yearly new-release chart (as of 2026-12-25); mainland drama themes and live versions were skipped.
