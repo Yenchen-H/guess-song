@@ -110,6 +110,7 @@ The footer of the site shows the version label, for example `12/18u`. If you see
 
 ### 2026-12-31
 - **12/31b**: Simple accounts (nickname + 4-digit PIN) on the "我的成績" page: scores, play history and which songs you've heard sync to Firebase, so they follow you across phones and browsers (including LINE's in-app browser). New leaderboard of logged-in players (classic best, survival, total correct). Needs new Firebase rules for `names`, `acct` and `board`.
+- **12/31c**: Home page now shows a top-5 leaderboard card (classic / survival / total correct, with a link to the full board) and a green "N 人在線上" badge counting everyone who has the site open (Firebase `online/<uid>`, removed on disconnect; needs an `online` rule).
 - **12/31a**: Games no longer drop back to the start screen mid-game: when Apple's music search fails or rate-limits, the game waits and retries instead of returning everyone to the lobby, and if it still can't continue it ends the round with scores kept. Songs with no preview are remembered and skipped, and each lookup queries fewer regions. A solo game reloaded by the phone (common on iPhone) resumes where it was, and a battle player whose page reopens goes straight back into the room. Opening the site inside LINE/Facebook/Instagram shows a link to open it in Safari or Chrome, since in-app browsers often forget play history.
 
 ### 2026-12-30

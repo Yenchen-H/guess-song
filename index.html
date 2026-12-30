@@ -286,6 +286,11 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .mebtn .av,.me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;flex:none}
 .me .av.big{width:56px;height:56px;font-size:24px}
 .me-head{display:flex;align-items:center;gap:14px}
+.online{display:flex;width:max-content;align-items:center;gap:6px;margin:14px 0 0;white-space:nowrap;padding:4px 12px;border-radius:99px;background:var(--field);font-size:14px}
+.online i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px color-mix(in srgb,#22c55e 25%,transparent)}
+.hboard{margin-top:14px}.hb-head{display:flex;align-items:baseline;justify-content:space-between}.hb-head h2{margin:0 0 10px}
+.linkbtn{border:0;background:none;color:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0}
+.hboard .seg button,#boardSeg button{min-height:40px;padding:8px 10px;align-items:center;text-align:center}
 .acct{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--field);box-shadow:inset 0 0 0 2px var(--fieldLine)}
 .acct p{margin:0 0 8px}.acct .row{gap:8px;flex-wrap:wrap}.acct input{flex:1;min-width:110px}
 .board{margin-top:10px}.board .r{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--fieldLine)}
@@ -369,6 +374,7 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
 
   <!-- ===== 首頁：選玩法與設定 ===== -->
   <section id="vHome">
+    <p class="online hidden" id="onlineBox"><i></i><b id="onlineN">0</b> 人在線上</p>
     <div id="shareBanner" class="card share hidden">
       <div><div class="small muted">朋友分享的題目</div><b id="shareSum"></b></div>
       <div class="row"><button class="btn" id="bShareGo">開始挑戰</button><button class="btn ghost" id="bShareMine">改用我自己的設定</button></div>
@@ -403,6 +409,12 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
           <div class="mgroup">跟朋友玩</div>
           <button class="mode" data-m="battle"><b>好友對戰</b><span>開房間，各自用手機搶答，也能投到電視當主持螢幕</span></button>
           <a class="mode" href="host/"><b>即時搶答</b><span>大家聚在一起，關主用手機放歌，聽到就舉手搶</span><em>開啟 →</em></a>
+        </div>
+        <div class="card hboard">
+          <div class="hb-head"><h2>排行榜</h2><button class="linkbtn" id="bBoardAll">完整排行 ›</button></div>
+          <div class="seg seg3" id="hBoardSeg"><button data-v="classic" class="on">經典最高分</button><button data-v="survival">生存</button><button data-v="ok">總答對</button></div>
+          <div class="board" id="hBoard"></div>
+          <p class="small muted" id="hBoardTip" style="margin:8px 0 0"></p>
         </div>
       </div>
     </div>
@@ -611,7 +623,7 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
       <h2>最近玩過</h2>
       <div class="me-hist" id="meHist"></div>
       <h2>排行榜 <span class="small muted">有登入的人</span></h2>
-      <div class="seg" id="boardSeg"><button data-v="classic" class="on">經典最高分</button><button data-v="survival">生存撐最多題</button><button data-v="ok">總共答對</button></div>
+      <div class="seg seg3" id="boardSeg"><button data-v="classic" class="on">經典最高分</button><button data-v="survival">生存撐最多題</button><button data-v="ok">總共答對</button></div>
       <div class="board" id="board"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn" id="bMeBack" style="flex:1">回首頁</button>
@@ -658,11 +670,11 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31b</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31c</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612311100b"></script>
+<script src="songs.js?v=202612311200c"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -794,6 +806,12 @@ async function FirebaseNet(cfg){
     set(path, val){ return d.set(d.ref(db, path), val ?? null); },
     update(path, obj){ return d.update(d.ref(db, path), obj); },
     removeOnLeave(path){ d.onDisconnect(d.ref(db, path)).remove(); },
+    /* 在線人數：連上時寫 online/<uid>，斷線時 Firebase 自動刪掉 */
+    online(id, cb){
+      const me = d.ref(db, 'online/' + id);
+      d.onValue(d.ref(db, '.info/connected'), s => { if (!s.val()) return; d.onDisconnect(me).remove().then(() => d.set(me, true)); });
+      d.onValue(d.ref(db, 'online'), s => cb(s.size || 0), () => cb(-1));
+    },
     /* 切到 LINE 分享、手機鎖屏時連線會暫時斷掉：只標記「離線」，不把人踢出房間；連回來自動恢復 */
     presence(path){
       const off = d.ref(db, path + '/off');
@@ -976,7 +994,7 @@ function renderHostMsg(){ if (room && !room.round && room.status === 'starting')
 audio.addEventListener('error', () => { if (unlocked && audio.src.startsWith('http')) toast('這首歌的試聽檔載入失敗'); });
 
 let curView = 'vHome';
-function show(v){ if (v === curView) return; curView = v; document.body.classList.toggle('ingame', v === 'vGame'); ['vHome','vJoin','vLobby','vGame','vEnd','vMe'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
+function show(v){ if (v === curView) return; curView = v; document.body.classList.toggle('ingame', v === 'vGame'); ['vHome','vJoin','vLobby','vGame','vEnd','vMe'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); if (v === 'vHome' && typeof renderHomeBoard === 'function') renderHomeBoard(); }
 function nick(){ return ($('nick').value.trim() || '玩家' + uid.slice(-3)).slice(0, 12); }
 function newCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; return Array.from({length:4}, () => A[Math.floor(Math.random() * A.length)]).join(''); }
 const isHost = () => room && room.host === pid;
@@ -1555,17 +1573,29 @@ function renderAcct(){
     if (err) $('lgMsg').textContent = err; else { toast('登入成功'); renderMe(); }
   };
 }
-let boardBy = 'classic';
-async function renderBoard(){
-  const el = $('board'); el.innerHTML = '<p class="small muted">載入中…</p>';
+let boardBy = 'classic', hBoardBy = 'classic';
+async function renderBoard(elId = 'board', by = boardBy, limit = 50){
+  const el = $(elId); el.innerHTML = '<p class="small muted">載入中…</p>'; boardBy = elId === 'board' ? by : boardBy;
   const c = await cloud(); if (!c) { el.innerHTML = '<p class="small muted">連上伺服器才看得到排行榜。</p>'; return; }
   let d = null; try { d = await c.get('board'); } catch (e) { el.innerHTML = '<p class="small muted">排行榜讀不到，可能是 Firebase 規則還沒更新。</p>'; return; }
-  const me = acct(), unit = boardBy === 'survival' ? ' 題' : boardBy === 'ok' ? ' 題' : ' 分';
-  const rows = Object.entries(d || {}).map(([k, v]) => ({ k, ...v })).filter(r => r[boardBy] > 0).sort((a, b) => b[boardBy] - a[boardBy]).slice(0, 50);
-  el.innerHTML = rows.map((r, i) => `<div class="r${me && me.k === r.k ? ' me' : ''}"><b>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b><span>${esc(r.name || '')}</span><em>${(+r[boardBy]).toLocaleString()}${unit}</em></div>`).join('')
+  const me = acct(), unit = by === 'classic' ? ' 分' : ' 題';
+  const rows = Object.entries(d || {}).map(([k, v]) => ({ k, ...v })).filter(r => r[by] > 0).sort((a, b) => b[by] - a[by]).slice(0, limit);
+  el.innerHTML = rows.map((r, i) => `<div class="r${me && me.k === r.k ? ' me' : ''}"><b>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b><span>${esc(r.name || '')}</span><em>${(+r[by]).toLocaleString()}${unit}</em></div>`).join('')
     || '<p class="small muted">還沒有人上榜。登入後玩一局就會出現。</p>';
 }
 $('boardSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; boardBy = b.dataset.v; $('boardSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderBoard(); };
+function renderHomeBoard(){
+  renderBoard('hBoard', hBoardBy, 5);
+  $('hBoardTip').innerHTML = acct() ? '' : '到「我的成績」用暱稱＋4 位數密碼登入，就能上榜。';
+}
+$('hBoardSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; hBoardBy = b.dataset.v; $('hBoardSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderHomeBoard(); };
+$('bBoardAll').onclick = () => { renderMe(); show('vMe'); setTimeout(() => $('board').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100); };
+renderHomeBoard();
+// 首頁的綠點：現在有幾個人開著這個網站
+cloud().then(c => c && c.online && c.online(uid, n => {
+  if (n < 0) return;   // 規則還沒開放 online 就不顯示
+  $('onlineN').textContent = n; $('onlineBox').classList.toggle('hidden', n < 1);
+})).catch(() => {});
 // 已登入：打開網頁時先把雲端的紀錄抓回來合併（例如在別的手機玩過）
 setTimeout(async () => { const a = acct(); if (!a) return; const c = await cloud(); if (!c) return; try { const d = await c.get('acct/' + a.h); if (d) mergeBlob(d); acctPush(); } catch (e) {} }, 800);
 
