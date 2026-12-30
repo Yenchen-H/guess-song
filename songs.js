@@ -17,399 +17,10 @@
 
 /* ===== 1. 我的歌單（會出現在「我的歌單」主題，也會混進一般出題） ===== */
 window.MY_SONGS = `
-# ---- 12/18 Spotify 歌單匯入 ----
-說實話|李千娜/Nana Lee|2016|zh||
-矜持|王菲/Faye Wong|1994|zh||
-눈,코,입/눈,코,입(Eyes, Noes, Lips)|太陽/TAEYANG|2014|kr||
-道聽途說|林芯儀/Lin Hsin Yi|2016|zh||
-被你遺忘的森林|原子邦妮/Astro Bunny|2015|zh||
-Bang Bang|Jessie J|2014|en||
-屬於你和我之間的事|吳建豪/Van Ness Wu|2016|zh||
-翅膀|王心凌/Cyndi Wang|2005|zh||
-紅豆|方大同/Khalil Fong|2009|zh||
-輕輕|嚴爵/Yen-J|2015|zh||
-Always Be Yours|Nathaniel|2015|en||
-愛都是對的|胡夏/Hu Xia|2010|zh||
-替我照顧她|胡夏/Hu Xia|2014|zh||
-都是你害的/都是你害的 - 華劇「我的極品男友」片尾曲|畢書盡/Bii|2016|zh||
-以後以後|林芯儀/Lin Hsin Yi|2016|zh||
-Something|嚴爵/Yen-J|2015|zh||
-暫時的男朋友|嚴爵/Yen-J|2012|zh||
-看清|輕鬆玩樂團|2005|zh||
-蝕月|櫻桃幫|2006|zh||
-有何不可|許嵩|2009|zh||
-我想牽著你的手/我想牵着你的手|許嵩|2009|zh||
-愛不在焉|星弟|2015|zh||
-愛到底|庾澄慶/Harlem Yu|2001|zh||
-值得|鄭秀文/Sammi Cheng|1996|zh||
-你的承諾|泳兒/Vincy Chan|2009|yue||
-愛多深痛多久|東來東往/Dong Lai Dong Wang|2014|zh||
-你快不快樂|蘇有朋|2000|zh||
-粉色信箋/粉色信箋 (Pink Letter)|許嵩|2011|zh||
-做個好情人|言承旭/Jerry Yan|2004|zh||
-三心兩意/三心兩意 (feat. 曾昱嘉)|黃文星|2009|zh||
-秋鄉|魏如昀/Queen Wei|2016|zh||
-不忘/不忘 三立偶像劇[料理高校生]插曲|Rosie Yang|2015|zh||
-Finally Found You|Enrique Iglesias|2012|en||
-Everything|小男孩樂團|2015|zh||
-心中的圖畫|小男孩樂團|2015|zh||
-我的親愛小孩|小男孩樂團|2015|zh||
-別再撐了|安心亞/Xinya An|2016|zh||
-Drenched|曲婉婷/Wanting|2011|en||
-何必打擾|古巨基/Leo Ku|2014|zh||
-大志若魚|宇宙人/Cosmos People|2012|zh||
-不枉|Tracy Wang|2014|zh||
-蝴蝶|陶喆/David Tao|2002|zh||
-你的歌|陶喆/David Tao|2009|zh||
-假男友|蔡旻佑/Evan Yo|2015|zh||
-誰知道|蔡旻佑/Evan Yo|2012|zh||
-情瓜|蔡旻佑/Evan Yo|2012|zh||
-華麗進行曲|潘瑋柏/Will Pan|2012|zh||
-不想醒來|潘瑋柏/Will Pan|2012|zh||
-無重力|潘瑋柏/Will Pan|2009|zh||
-謝謝|潘瑋柏/Will Pan|2006|zh||
-我讓你走了|潘瑋柏/Will Pan|2004|zh||
-站在你這邊|潘瑋柏/Will Pan|2002|zh||
-說你愛我|潘瑋柏/Will Pan|2007|zh||
-圓心|潘瑋柏/Will Pan|2004|zh||
-Nothing's gonna change my love for you|方大同/Khalil Fong|2009|en||
-自以為/自以為 (feat. 徐佳瑩)|方大同/Khalil Fong|2011|zh||
-關於愛的定義|方大同/Khalil Fong|2012|zh||
-吾在場證明|嚴爵/Yen-J|2012|zh||
-好的情人|嚴爵/Yen-J|2013|zh||
-垃圾桶|嚴爵/Yen-J|2015|zh||
-至少我有我|嚴爵/Yen-J|2013|zh||
-謝謝你的靈感|嚴爵/Yen-J|2011|zh||
-又不是這樣就不孤獨|嚴爵/Yen-J|2011|zh||
-沒有你怎麼辦|嚴爵/Yen-J|2011|zh||
-謝謝你的美好|嚴爵/Yen-J|2010|zh||
-追尋|嚴爵/Yen-J|2010|zh||
-那你呢|宇宙人/Cosmos People|2015|zh||
-往前|宇宙人/Cosmos People|2015|zh||
-兩人雨天|宇宙人/Cosmos People|2015|zh||
-接下來如何|Hello Nico|2015|zh||
-在我愛你之前|艾怡良/Eve Ai|2012|zh||
-大齡女子|彭佳慧/Julia Peng|2015|zh||
-曾經瘋狂|滅火器/Fire EX.|2016|zh||
-夜空中最亮的星|鄧紫棋/G.E.M.|2016|zh||
-拋物線|蔡健雅/Tanya Chua|2009|zh||
-親愛的|潘瑋柏/Will Pan|2009|zh||
-疼愛|蕭敬騰/Jam Hsiao|2008|zh||
-不搭|李榮浩/Ronghao Li|2014|zh||
-哎呀|李榮浩/Ronghao Li|2014|zh||
-失憶|梁靜茹/Fish Leong|2006|zh||
-別再驚動愛情|張棟樑/Nicholas Teo張棟樑|2011|zh||
-低調/低调|張棟樑/Nicholas Teo張棟樑|2009|zh||
-空鞦韆/空秋千|林宇中|2007|zh||
-案發現場|林宇中|2009|zh||
-蒼蠅的淚滴|林宇中|2007|zh||
-餘興節目|林宇中|2007|zh||
-春雨裡洗過的太陽|王力宏/Leehom Wang|2008|zh||
-永遠的第一天|王力宏/Leehom Wang|2006|zh||
-當我想你的時候|汪峰/Wang Feng|2009|zh||
-你的愛是什麼形狀/你的愛是什麼形狀 - 電視劇《飛魚高校生》插曲|蔣卓嘉/GJ|2016|zh||
-填空|家家/Jia Jia|2012|zh||
-幸福就好/幸福就好 - <我租了一個情人>片尾曲|蘇盈之/Soo Wincci|2012|zh||
-過得去/過得去 - <我租了一個情人>插曲|蘇盈之/Soo Wincci|2012|zh||
-不能不想她|唐禹哲|2008|zh||
-愚人節|陳乃榮|2009|zh||
-內傷/内伤|Eric Lin|2012|zh||
-我瘋你|Wu Jia Hui|2021|zh||
-爆炸的沉默|郭采潔/Amber Kuo|2012|zh||
-花一開就相愛吧|林依晨|2009|zh||
-美好的旅行|林依晨|2009|zh||
-原來你就在我身邊|蕭閎仁/Hsiao Hung-Jen|2008|zh||
-王寶釧苦守寒窯十八年|蕭閎仁/Hsiao Hung-Jen|2008|zh||
-血腥愛情故事|張惠妹/A-Mei Chang|2015|zh||
-穿越時空愛上你|自由發揮|2013|zh||
-寶萊情緣|自由發揮|2011|zh||
-低迴|楊宗緯/Aska Yang|2013|zh||
-分手說愛你|陳芳語/Kimberley Chen|2013|zh||
-戀愛演習|柯有綸/Alan Kuo|2005|zh||
-不知道|強辯|2007|zh||
-我還是愛著你|MP魔幻力量/Magic Power|2014|zh||
-我無法不愛你/我無法不愛你 電視劇「重返20歲」插曲 - 電視劇「重返20歲」插曲|MP魔幻力量/Magic Power|2016|zh||
-你是我最親愛的|MP魔幻力量/Magic Power|2011|zh||
-苦茶/苦茶 (feat. 黑澀會美眉)|Lollipop F|2007|zh||
-怎麼還不愛/怎麼還不愛(雀躍狂愛版) 三立偶像劇[料理高校生]片尾曲 (with 余楓)|Rosie Yang|2015|zh||
-Cake By The Ocean|DNCE|2015|en||
-心型圈|蔡依林/JOLIN|2006|zh||
-情歌沒有告訴你|梁靜茹/Fish Leong|2010|zh||
-愛情之所以為愛情|梁靜茹/Fish Leong|2009|zh||
-還是好朋友|古巨基/Leo Ku|2008|zh||
-愛太遙遠/愛太遙遠(OT:Nuh Ae Gae Nan Na Ae Gae Nun)|范逸臣/Fan Yi Chen|2004|zh||
-Love Story|范逸臣/Fan Yi Chen|2006|zh||
-你一直在心中|吳莫愁|2015|zh||
-請比我愛她|柯震東/Kai Ko|2011|zh||
-請讓我繼續喜歡你|柯震東/Kai Ko|2011|zh||
-愛你戒不掉|柯震東/Kai Ko|2011|zh||
-一千零一夜|蜜雪薇琪|2006|zh||
-靠近|元衛覺醒|2004|zh||
-鬥魚|元衛覺醒|2004|zh||
-分手禮|元衛覺醒|2006|zh||
-像個小孩|元衛覺醒|2006|zh||
-記得愛|阿沁|2007|zh||
-我不懂|阿沁|2007|zh||
-吻雨|Stella Huang|2004|zh||
-曖昧|侯湘婷|2001|zh||
-就這樣嗎|BY2|2013|zh||
-一萬小時|宇宙人/Cosmos People|2015|zh||
-不哭|王心凌/Cyndi Wang|2011|zh||
-PILLOWTALK|ZAYN|2016|en||
-復刻回憶|薛凱琪/Fiona Sit|2008|yue||
-那年下雪的時候|BY2|2015|zh||
-斷/斷(Duan)|太妃堂toffee|2012|zh||
-Special Person|方大同/Khalil Fong|2014|zh||
-Fool|林宥嘉/Yoga Lin|2012|zh||
-心雨|周杰倫/Jay Chou|2006|zh||
-You Better Not Think About Me|田馥甄/Hebe Tien|2013|zh||
-Unrequited|林宥嘉/Yoga Lin|2012|zh||
-自然醒|林宥嘉/Yoga Lin||zh||
-愛就是咖哩|嚴爵/Yen-J|2010|zh||
-相愛後動物感傷|徐佳瑩/LaLa Hsu|2016|zh||
-The Middle|Jimmy Eat World|2001|en||
-簡簡單單|林俊傑/JJ Lin|2005|zh||
-不簡單|宇宙人/Cosmos People|2016|zh||
-拔河|梁漢文/Edmond Leung|2015|yue||
-How Deep Is Your Love|the bird and the bee|2007|en||
-聽說聽說|藍又時/Shadya Lan|2016|zh||
-太傻了|藍又時/Shadya Lan|2016|zh||
-芥末可樂|蕭閎仁/Hsiao Hung-Jen|2010|zh||
-Take Your Time|Sam Hunt|2014|en||
-直接|劉若英/Rene Liu|2010|zh||
-小女孩|張芸京|2012|zh||
-於是呢|邱振哲/Pika Chiu|2016|zh||
-太陽|邱振哲/Pika Chiu|2016|zh|tiktok|
-陪妳過假日|Leo王|2016|zh||
-感謝你曾來過/感谢你曾来过|阿涵|2019|zh||
-再見只是陌生人|莊心妍/Ada Zhuang|2019|zh||
-一直想著他/一直想着他|莊心妍/Ada Zhuang|2019|zh||
-等一個人到老|陳彥允|2015|zh||
-嗜愛動物|Mixer|2020|zh||
-麋途|Mixer|2015|zh||
-你的情歌/你的情歌 (電影《你的情歌》主題曲)|TANK/TANK 呂建忠|2019|zh||
-Who|Seth Power|2017|en||
-廢廢|Mixer|2020|zh||
-夏日漱石/夏日漱石（Summer Cozy Rock）|橘子海/Orange Ocean|2019|zh||
-Wrong Love|madyson boehm|2023|en||
-You were.|胡恂舞/Sabrina 胡恂舞|2022|zh||
-祝你餘生皆荒涼/祝你余生皆荒凉/祝你余生皆荒凉（无人爱你一场）|司雨非|2016|zh||
-would you be mine?|Tyson Yoshi|2024|en||
-Child's Heart|ame_no_parade|2020|jp||
-圍牆花園/围墙花园|陳默之/陈默之|2022|zh||
-幻想|黃霄雲|2023|zh||
-你比日落更浪漫|陸傑awr/陆杰awr|2023|zh||
-Turn The Page|Sam Lin|2023|en||
-用情|GAI周延|2023|zh||
-小孩|羅森濤/罗森涛|2024|zh||
-三個字/三个字|阿冗|2021|zh||
-未發送/未发送|阿冗|2021|zh||
-與我無關|阿冗|2020|zh|ktv|
-也曾想走進你的心底|陳零九/Nine Chen|2024|zh||
-摺疊過的思念/折叠过的思念|杜宣達/杜宣达|2023|zh||
-無法想像|嚴爵/Yen-J|2011|zh||
-Tenderly|Brigt|2019|en||
-就是我愛你|彭于晏|2010|zh||
-drunk text|Henry Moodie|2022|en||
-浪人的…|張震嶽/Zhang Zhen Yue|2025|zh||
 `;
 
 /* ===== 2. 近期新增（抖音熱門等） ===== */
 window.EXTRA_SONGS = `
-綠色/绿色|陳雪凝/陈雪凝|2019|zh|tiktok,sad|
-你的答案|阿冗|2019|zh|tiktok,cheer|
-星辰大海|黃霄雲/黄霄雲|2021|zh|tiktok|
-四季予你|程響/程响|2021|zh|tiktok|
-他只是經過/他只是经过|h3R3|2020|zh|tiktok|
-熱愛105°C的你/热爱105°C的你|阿肆|2019|zh|tiktok,crush|
-飛鳥和蟬/飞鸟和蝉|任然|2020|zh|tiktok,ktv|
-我們不一樣/我们不一样|大壯/大壮|2017|zh|tiktok|
-刪了吧/删了吧|煙(許佳豪)/烟(许佳豪)|2020|zh|tiktok,sad|
-# ---- 12/18 從 Excel 匯入 ----
-午夜夢迴|TRASH|2016|zh||
-兩顆星星|李權哲|2017|zh||
-神探|丁世光|2017|zh||
-不用大腦|宇宙人|2017|zh||
-如果我們還在一起|宇宙人|2017|zh||
-你的行李|謝震廷|2015|zh||
-很想很想你|謝震廷|2015|zh||
-酒店關門之後|鄭宜農|2017|zh||
-Hide & Seek/Hide & Seek (feat. 熊仔Poetek)|李權哲|2017|zh||
-你不會說|李權哲|2017|zh||
-夜貓組|夜貓組|2016|zh||
-I Gave Up|Barefoot McCoy|2016|en||
-別問很可怕|J.Sheon|2017|zh||
-Hotel Ceiling|Rixton|2014|en||
-掰掰女孩|李洛洋|2017|zh||
-菸癮|胡凱兒|2018|zh||
-愚人|Theseus 忒修斯|2018|zh||
-夜行性動物/夜行性動物 (徐珮芬詩集同名主題曲)|法蘭|2019|zh||
-醉難寫的歌|Mary See the Future 先知瑪莉|2013|zh||
-Thank Me Later|Anna of the North|2019|en||
-Never Not|LAUV|2018|en||
-Normal|Sasha Alex Sloan|2018|en||
-Falling|Harry Styles|2019|en||
-還想要|我走指南路|2020|zh||
-Fallin' All in You|Shawn Mendes|2018|en||
-3: 00 Am|Finding Hope|2017|en||
-別再想見我|許光漢|2020|zh||
-對不起我做不到答應了你的事|康士坦的變化球|2020|zh||
-更迭|康士坦的變化球|2020|zh||
-骨力走傱|拍謝少年|2017|tw||
-Room 335|LINION|2018|en||
-無題|拍謝少年|2012|tw||
-台十七|拍謝少年|2012|tw||
-深海的你|拍謝少年|2012|tw||
-你愛咱的無仝款|拍謝少年|2021|tw||
-歹勢中年|拍謝少年|2021|tw||
-百百人生/百百人生 (feat. the Huiting 陳惠婷)|拍謝少年|2021|tw||
-山盟|拍謝少年|2021|tw||
-走建國路回家但後座少ㄌ泥|多多 x 以捷|2021|zh||
-生活袂曉過|美秀集團|2018|tw||
-Aim High|9m88|2019|en||
-FaceTime|Karencici|2018|en||
-我毋是刁故意|青虫 aoi|2020|tw||
-皆可|田馥甄|2020|zh||
-成為一個厲害的普通人/成為一個厲害的普通人 (feat. 呂士軒)|陳珊妮|2019|zh||
-諷刺的情書|田馥甄|2020|zh||
-太空人|吳青峰|2019|zh||
-破吉他|張震嶽|2013|zh||
-藍色的你/藍色的你 (《比悲傷更悲傷的故事》影集版 插曲)|宇宙人|2021|zh||
-我還繞著你在旋轉|宇宙人|2022|zh||
-摔碎/摔碎 (《華燈初上》插曲) [feat. 鳳小岳]|法蘭|2022|zh||
-做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|zh||
-想不起你的名字|LINION|2020|zh||
-花園裡的流星雨|Karencici|2021|zh||
-一天/一天 (電視劇《想見你》插曲)|YELLOW黃宣|2019|zh||
-白鯨|美秀集團|2021|zh||
-SUNSHINE|雲端司機 CLOUDRIVER|2021|zh||
-繼續向前行|滅火器|2016|tw||
-Really Slo|Kyl Aries|2019|en||
-nervous|lullaboy|2018|en||
-過分浪漫|ERIKA & WANMEI|2022|zh||
-同個世界/同個世界 (bilibili & Disney《正義的算法》片尾曲)|J.Sheon|2022|zh||
-隔壁/隔壁 (feat. 狗柏)|張伍|2021|zh||
-我要你愛|美秀集團|2021|zh||
-Dancing with my phone|HYBS|2021|en||
-後照鏡|怕胖團|2019|zh||
-角色留給你|法蘭|2022|zh||
-PRINCESS|The Crane|2022|en||
-憂愁|小安|2003|zh||
-拉麵公子|The Crane|2022|zh||
-敦化南路|Gummy B|2023|zh||
-信號無法傳送|Theseus 忒修斯|2023|zh||
-房間|鐵擊|2022|zh||
-知道你過得不太好我就放心了/知道你過得不太好我就放心了 (feat. Teezy)|Marz23|2021|zh||
-乘著無人光影的遠行|田馥甄|2023|zh||
-說不出口/說不出口 (feat. 伍佰)|楊乃文|2023|zh||
-風光少年兄|阿跨面|2023|tw||
-流出海口的河|康士坦的變化球|2023|zh||
-UMAMI|SIRUP, The Crane & whoosh|2023|en||
-你不會一輩子的愛上我|Tyson Yoshi|2023|zh||
-Nothing to You|ZUHAIR & Josiah Saav|2020|en||
-決定不想你|9m88|2023|zh||
-深深地|鄭宜農|2019|zh||
-Forever Young|艾怡良|2018|zh||
-Ladies and gentlemen we are floating in space|Spiritualized|1997|en||
-愛情懸崖|周杰倫|2003|zh||
-天涯過客|周杰倫|2014|zh||
-我們到底算什麼|徐暐翔|2023|zh||
-走走|李榮浩|2024|zh||
-偷偷想念你/偷偷想念你 (feat. 方晨)|斑恩|2024|zh||
-你聽得到|周杰倫|2003|zh||
-好久不見|周杰倫|2010|zh||
-伊斯坦堡|周杰倫|2000|zh||
-聽見下雨的聲音|周杰倫|2014|zh||
-最後的戰役|周杰倫|2002|zh||
-預感|陳奕迅|1997|zh||
-Goodbyes/Goodbyes (feat. Young Thug)|Post Malone|2019|en||
-分裂|周杰倫|2002|zh||
-我落涙 . 情緒零碎|周杰倫|2010|zh||
-倒影|周杰倫|2022|zh||
-我想要擁有你/我想要擁有你 (Netflix影集《影后》插曲)|小男孩樂團|2024|zh||
-蘇麗珍|方大同|2006|zh||
-入夢|wannasleep|2021|zh||
-才子|熊仔|2022|zh||
-床母記號|美秀集團|2024|tw||
-關於小熊|蛋堡|2009|zh||
-I Want You|蛋堡|2010|zh||
-一二三|田馥甄|2025|zh||
-blue|Keshi|2019|en||
-名字|李榮浩|2024|zh||
-雙重人格|王ADEN|2024|zh||
-搬家|張震嶽|2025|zh||
-感情勒索|張震嶽|2025|zh||
-不曾寧靜的夜|宇宙人|2025|zh||
-死結|李玖哲|2008|zh||
-春風吹|方大同|2005|zh||
-節約用愛|DIOR 大穎|2025|zh||
-想和你看五月的晚霞:夏日續章|陳華|2025|zh||
-大霧|詹宇琦|2013|zh||
-可有可無|佛跳牆|2019|zh||
-跟悲傷結了帳|Gareth.T & 攬佬SKAI ISYOURGOD|2025|zh||
-紙花/紙花 (音樂劇《釧兒》宣傳曲) [feat. 張芳瑜]|美秀集團|2025|tw||
-別說再見|Juice Boy & Tyson Yoshi|2025|zh||
-不在乎|icyball 冰球樂團|2025|zh||
-無慣例的早晨|洪佩瑜|2022|zh||
-只能到這裡|魚翔Yu Xiang|2025|zh||
-無窮|吳汶芳|2017|zh||
-Have You Ever|mindfreakk!|2021|en||
-一萬公里外的你|Juice Boy|2025|zh||
-可是你知道嗎|Jocelyn 9.4.0|2025|zh||
-一半一半|Top Barry & INDEcompany|2026|zh||
-BLAME ON ME|Gummy B|2025|zh||
-誰稀罕|周杰倫|2026|zh||
-鄉間的路|周杰倫|2026|zh||
-第七封信|陳默之|2023|zh||
-黑白畫映|張學友|2004|zh||
-比昨天更想念你|李宜柏PAULYBLEE|2025|zh||
-安全感|王力宏|2001|zh||
-冷水澡|黃立行|2000|zh||
-無神論/無神論 (中文版)|黃立行|2006|zh||
-續集|劉德華|2002|zh||
-你身邊|黃立行|2000|zh||
-比我對你更好的人|汪佩蓉|2005|zh||
-夏天|李玖哲|2010|zh||
-五月十一彼下埔|沈文程|2024|tw||
-放手|汪佩蓉|2001|zh||
-紫外線 2.0|Dizzy Dizzo 蔡詩芸|2026|zh||
-意外|小宇 宋念宇|2026|zh||
-老朋友|黃奇斌|2026|tw||
-欲落未落|DIOR 大穎|2026|zh||
-那片海灘|郭家瑋|2026|zh||
-The Man Who Can't Be Moved|The Script|2008|en||
-魚|李宜柏PAULYBLEE|2026|zh||
-無路用的人/無路用的人 (feat. 滅火器 & 阿跨面)|馬克SAVAGE.M|2024|tw||
-等無|美秀集團|2026|tw||
-書籤|美秀集團|2026|zh||
-大火車|美秀集團|2026|tw||
-大樹公|青虫 aoi|2020|tw||
-一遍兩遍|8lak 張鈞 & INHON|2026|zh||
-大展鴻圖|攬佬SKAI ISYOURGOD|2025|zh|tiktok,rap|
-求佛|誓言|2006|zh|tiktok,sad|
-你的酒館對我打了烊|陳雪凝|2019|zh|tiktok,sad|
-小星星|汪蘇瀧|2010|zh|ktv,crush|
-凍結|林俊傑|2003|zh|ktv,sad|
-西界|林俊傑|2007|zh|ktv,sad|
-我的秘密|鄧紫棋|2010|zh|ktv,crush|
-牽心萬苦|謝和弦|2011|zh|ktv,sad|
-LOCAL|玖壹壹|2020|tw|party,ktv|
-# ---- 12/23 Excel 新增
-終於說出口|小宇|2008|zh
-還簡單的多|小宇|2008|zh
-練愛|小宇|2009|zh
-慣性取暖|小宇|2017|zh
-座位|承桓|2025|zh
-我真的會哭|承桓|2023|zh
-平衡木|理想混蛋|2019|zh
-路過晴朗|汪蘇瀧|2026|zh
-愛的可能|葉蒨文|2003|zh
-心．洞|陳勢安|2011|zh
-不習慣喊痛|陳勢安|2011|zh
-再痛也沒關係|陳勢安|2013|zh
-連輸入法都記得你|陳勢安|2024|zh
-失重前幸福|艾薇|2020|zh
-癡心無名氏|艾薇|2023|zh
 `;
 
 /* ===== 3. 主要題庫（較耳熟的歌，「主要題庫」只從這裡和上面兩區出題） ===== */
@@ -3613,6 +3224,393 @@ DIY|蔡依林|2025|zh|
 想和你看五月的晚霞：夏日續章|陳華|2025|zh|
 我要把眼淚當汽水|魏嘉瑩|2025|zh|
 再見的時候-電影〈陽光女子合唱團〉主題曲-再見版|洪佩瑜|2025|zh|
+# ---- 原「我的歌單」「近期新增」併入主要題庫（12/30）
+說實話|李千娜/Nana Lee|2016|zh||
+矜持|王菲/Faye Wong|1994|zh||
+눈,코,입/눈,코,입(Eyes, Noes, Lips)|太陽/TAEYANG|2014|kr||
+道聽途說|林芯儀/Lin Hsin Yi|2016|zh||
+被你遺忘的森林|原子邦妮/Astro Bunny|2015|zh||
+Bang Bang|Jessie J|2014|en||
+屬於你和我之間的事|吳建豪/Van Ness Wu|2016|zh||
+翅膀|王心凌/Cyndi Wang|2005|zh||
+紅豆|方大同/Khalil Fong|2009|zh||
+輕輕|嚴爵/Yen-J|2015|zh||
+Always Be Yours|Nathaniel|2015|en||
+愛都是對的|胡夏/Hu Xia|2010|zh||
+替我照顧她|胡夏/Hu Xia|2014|zh||
+都是你害的/都是你害的 - 華劇「我的極品男友」片尾曲|畢書盡/Bii|2016|zh||
+以後以後|林芯儀/Lin Hsin Yi|2016|zh||
+Something|嚴爵/Yen-J|2015|zh||
+暫時的男朋友|嚴爵/Yen-J|2012|zh||
+看清|輕鬆玩樂團|2005|zh||
+蝕月|櫻桃幫|2006|zh||
+有何不可|許嵩|2009|zh||
+我想牽著你的手/我想牵着你的手|許嵩|2009|zh||
+愛不在焉|星弟|2015|zh||
+愛到底|庾澄慶/Harlem Yu|2001|zh||
+值得|鄭秀文/Sammi Cheng|1996|zh||
+你的承諾|泳兒/Vincy Chan|2009|yue||
+愛多深痛多久|東來東往/Dong Lai Dong Wang|2014|zh||
+你快不快樂|蘇有朋|2000|zh||
+粉色信箋/粉色信箋 (Pink Letter)|許嵩|2011|zh||
+做個好情人|言承旭/Jerry Yan|2004|zh||
+三心兩意/三心兩意 (feat. 曾昱嘉)|黃文星|2009|zh||
+秋鄉|魏如昀/Queen Wei|2016|zh||
+不忘/不忘 三立偶像劇[料理高校生]插曲|Rosie Yang|2015|zh||
+Finally Found You|Enrique Iglesias|2012|en||
+Everything|小男孩樂團|2015|zh||
+心中的圖畫|小男孩樂團|2015|zh||
+我的親愛小孩|小男孩樂團|2015|zh||
+別再撐了|安心亞/Xinya An|2016|zh||
+Drenched|曲婉婷/Wanting|2011|en||
+何必打擾|古巨基/Leo Ku|2014|zh||
+大志若魚|宇宙人/Cosmos People|2012|zh||
+不枉|Tracy Wang|2014|zh||
+蝴蝶|陶喆/David Tao|2002|zh||
+你的歌|陶喆/David Tao|2009|zh||
+假男友|蔡旻佑/Evan Yo|2015|zh||
+誰知道|蔡旻佑/Evan Yo|2012|zh||
+情瓜|蔡旻佑/Evan Yo|2012|zh||
+華麗進行曲|潘瑋柏/Will Pan|2012|zh||
+不想醒來|潘瑋柏/Will Pan|2012|zh||
+無重力|潘瑋柏/Will Pan|2009|zh||
+謝謝|潘瑋柏/Will Pan|2006|zh||
+我讓你走了|潘瑋柏/Will Pan|2004|zh||
+站在你這邊|潘瑋柏/Will Pan|2002|zh||
+說你愛我|潘瑋柏/Will Pan|2007|zh||
+圓心|潘瑋柏/Will Pan|2004|zh||
+Nothing's gonna change my love for you|方大同/Khalil Fong|2009|en||
+自以為/自以為 (feat. 徐佳瑩)|方大同/Khalil Fong|2011|zh||
+關於愛的定義|方大同/Khalil Fong|2012|zh||
+吾在場證明|嚴爵/Yen-J|2012|zh||
+好的情人|嚴爵/Yen-J|2013|zh||
+垃圾桶|嚴爵/Yen-J|2015|zh||
+至少我有我|嚴爵/Yen-J|2013|zh||
+謝謝你的靈感|嚴爵/Yen-J|2011|zh||
+又不是這樣就不孤獨|嚴爵/Yen-J|2011|zh||
+沒有你怎麼辦|嚴爵/Yen-J|2011|zh||
+謝謝你的美好|嚴爵/Yen-J|2010|zh||
+追尋|嚴爵/Yen-J|2010|zh||
+那你呢|宇宙人/Cosmos People|2015|zh||
+往前|宇宙人/Cosmos People|2015|zh||
+兩人雨天|宇宙人/Cosmos People|2015|zh||
+接下來如何|Hello Nico|2015|zh||
+在我愛你之前|艾怡良/Eve Ai|2012|zh||
+大齡女子|彭佳慧/Julia Peng|2015|zh||
+曾經瘋狂|滅火器/Fire EX.|2016|zh||
+夜空中最亮的星|鄧紫棋/G.E.M.|2016|zh||
+拋物線|蔡健雅/Tanya Chua|2009|zh||
+親愛的|潘瑋柏/Will Pan|2009|zh||
+疼愛|蕭敬騰/Jam Hsiao|2008|zh||
+不搭|李榮浩/Ronghao Li|2014|zh||
+哎呀|李榮浩/Ronghao Li|2014|zh||
+失憶|梁靜茹/Fish Leong|2006|zh||
+別再驚動愛情|張棟樑/Nicholas Teo張棟樑|2011|zh||
+低調/低调|張棟樑/Nicholas Teo張棟樑|2009|zh||
+空鞦韆/空秋千|林宇中|2007|zh||
+案發現場|林宇中|2009|zh||
+蒼蠅的淚滴|林宇中|2007|zh||
+餘興節目|林宇中|2007|zh||
+春雨裡洗過的太陽|王力宏/Leehom Wang|2008|zh||
+永遠的第一天|王力宏/Leehom Wang|2006|zh||
+當我想你的時候|汪峰/Wang Feng|2009|zh||
+你的愛是什麼形狀/你的愛是什麼形狀 - 電視劇《飛魚高校生》插曲|蔣卓嘉/GJ|2016|zh||
+填空|家家/Jia Jia|2012|zh||
+幸福就好/幸福就好 - <我租了一個情人>片尾曲|蘇盈之/Soo Wincci|2012|zh||
+過得去/過得去 - <我租了一個情人>插曲|蘇盈之/Soo Wincci|2012|zh||
+不能不想她|唐禹哲|2008|zh||
+愚人節|陳乃榮|2009|zh||
+內傷/内伤|Eric Lin|2012|zh||
+我瘋你|Wu Jia Hui|2021|zh||
+爆炸的沉默|郭采潔/Amber Kuo|2012|zh||
+花一開就相愛吧|林依晨|2009|zh||
+美好的旅行|林依晨|2009|zh||
+原來你就在我身邊|蕭閎仁/Hsiao Hung-Jen|2008|zh||
+王寶釧苦守寒窯十八年|蕭閎仁/Hsiao Hung-Jen|2008|zh||
+血腥愛情故事|張惠妹/A-Mei Chang|2015|zh||
+穿越時空愛上你|自由發揮|2013|zh||
+寶萊情緣|自由發揮|2011|zh||
+低迴|楊宗緯/Aska Yang|2013|zh||
+分手說愛你|陳芳語/Kimberley Chen|2013|zh||
+戀愛演習|柯有綸/Alan Kuo|2005|zh||
+不知道|強辯|2007|zh||
+我還是愛著你|MP魔幻力量/Magic Power|2014|zh||
+我無法不愛你/我無法不愛你 電視劇「重返20歲」插曲 - 電視劇「重返20歲」插曲|MP魔幻力量/Magic Power|2016|zh||
+你是我最親愛的|MP魔幻力量/Magic Power|2011|zh||
+苦茶/苦茶 (feat. 黑澀會美眉)|Lollipop F|2007|zh||
+怎麼還不愛/怎麼還不愛(雀躍狂愛版) 三立偶像劇[料理高校生]片尾曲 (with 余楓)|Rosie Yang|2015|zh||
+Cake By The Ocean|DNCE|2015|en||
+心型圈|蔡依林/JOLIN|2006|zh||
+情歌沒有告訴你|梁靜茹/Fish Leong|2010|zh||
+愛情之所以為愛情|梁靜茹/Fish Leong|2009|zh||
+還是好朋友|古巨基/Leo Ku|2008|zh||
+愛太遙遠/愛太遙遠(OT:Nuh Ae Gae Nan Na Ae Gae Nun)|范逸臣/Fan Yi Chen|2004|zh||
+Love Story|范逸臣/Fan Yi Chen|2006|zh||
+你一直在心中|吳莫愁|2015|zh||
+請比我愛她|柯震東/Kai Ko|2011|zh||
+請讓我繼續喜歡你|柯震東/Kai Ko|2011|zh||
+愛你戒不掉|柯震東/Kai Ko|2011|zh||
+一千零一夜|蜜雪薇琪|2006|zh||
+靠近|元衛覺醒|2004|zh||
+鬥魚|元衛覺醒|2004|zh||
+分手禮|元衛覺醒|2006|zh||
+像個小孩|元衛覺醒|2006|zh||
+記得愛|阿沁|2007|zh||
+我不懂|阿沁|2007|zh||
+吻雨|Stella Huang|2004|zh||
+曖昧|侯湘婷|2001|zh||
+就這樣嗎|BY2|2013|zh||
+一萬小時|宇宙人/Cosmos People|2015|zh||
+不哭|王心凌/Cyndi Wang|2011|zh||
+PILLOWTALK|ZAYN|2016|en||
+復刻回憶|薛凱琪/Fiona Sit|2008|yue||
+那年下雪的時候|BY2|2015|zh||
+斷/斷(Duan)|太妃堂toffee|2012|zh||
+Special Person|方大同/Khalil Fong|2014|zh||
+Fool|林宥嘉/Yoga Lin|2012|zh||
+心雨|周杰倫/Jay Chou|2006|zh||
+You Better Not Think About Me|田馥甄/Hebe Tien|2013|zh||
+Unrequited|林宥嘉/Yoga Lin|2012|zh||
+自然醒|林宥嘉/Yoga Lin||zh||
+愛就是咖哩|嚴爵/Yen-J|2010|zh||
+相愛後動物感傷|徐佳瑩/LaLa Hsu|2016|zh||
+The Middle|Jimmy Eat World|2001|en||
+簡簡單單|林俊傑/JJ Lin|2005|zh||
+不簡單|宇宙人/Cosmos People|2016|zh||
+拔河|梁漢文/Edmond Leung|2015|yue||
+How Deep Is Your Love|the bird and the bee|2007|en||
+聽說聽說|藍又時/Shadya Lan|2016|zh||
+太傻了|藍又時/Shadya Lan|2016|zh||
+芥末可樂|蕭閎仁/Hsiao Hung-Jen|2010|zh||
+Take Your Time|Sam Hunt|2014|en||
+直接|劉若英/Rene Liu|2010|zh||
+小女孩|張芸京|2012|zh||
+於是呢|邱振哲/Pika Chiu|2016|zh||
+太陽|邱振哲/Pika Chiu|2016|zh|tiktok|
+陪妳過假日|Leo王|2016|zh||
+感謝你曾來過/感谢你曾来过|阿涵|2019|zh||
+再見只是陌生人|莊心妍/Ada Zhuang|2019|zh||
+一直想著他/一直想着他|莊心妍/Ada Zhuang|2019|zh||
+等一個人到老|陳彥允|2015|zh||
+嗜愛動物|Mixer|2020|zh||
+麋途|Mixer|2015|zh||
+你的情歌/你的情歌 (電影《你的情歌》主題曲)|TANK/TANK 呂建忠|2019|zh||
+Who|Seth Power|2017|en||
+廢廢|Mixer|2020|zh||
+夏日漱石/夏日漱石（Summer Cozy Rock）|橘子海/Orange Ocean|2019|zh||
+Wrong Love|madyson boehm|2023|en||
+You were.|胡恂舞/Sabrina 胡恂舞|2022|zh||
+祝你餘生皆荒涼/祝你余生皆荒凉/祝你余生皆荒凉（无人爱你一场）|司雨非|2016|zh||
+would you be mine?|Tyson Yoshi|2024|en||
+Child's Heart|ame_no_parade|2020|jp||
+圍牆花園/围墙花园|陳默之/陈默之|2022|zh||
+幻想|黃霄雲|2023|zh||
+你比日落更浪漫|陸傑awr/陆杰awr|2023|zh||
+Turn The Page|Sam Lin|2023|en||
+用情|GAI周延|2023|zh||
+小孩|羅森濤/罗森涛|2024|zh||
+三個字/三个字|阿冗|2021|zh||
+未發送/未发送|阿冗|2021|zh||
+與我無關|阿冗|2020|zh|ktv|
+也曾想走進你的心底|陳零九/Nine Chen|2024|zh||
+摺疊過的思念/折叠过的思念|杜宣達/杜宣达|2023|zh||
+無法想像|嚴爵/Yen-J|2011|zh||
+Tenderly|Brigt|2019|en||
+就是我愛你|彭于晏|2010|zh||
+drunk text|Henry Moodie|2022|en||
+浪人的…|張震嶽/Zhang Zhen Yue|2025|zh||
+綠色/绿色|陳雪凝/陈雪凝|2019|zh|tiktok,sad|
+你的答案|阿冗|2019|zh|tiktok,cheer|
+星辰大海|黃霄雲/黄霄雲|2021|zh|tiktok|
+四季予你|程響/程响|2021|zh|tiktok|
+他只是經過/他只是经过|h3R3|2020|zh|tiktok|
+熱愛105°C的你/热爱105°C的你|阿肆|2019|zh|tiktok,crush|
+飛鳥和蟬/飞鸟和蝉|任然|2020|zh|tiktok,ktv|
+我們不一樣/我们不一样|大壯/大壮|2017|zh|tiktok|
+刪了吧/删了吧|煙(許佳豪)/烟(许佳豪)|2020|zh|tiktok,sad|
+午夜夢迴|TRASH|2016|zh||
+兩顆星星|李權哲|2017|zh||
+神探|丁世光|2017|zh||
+不用大腦|宇宙人|2017|zh||
+如果我們還在一起|宇宙人|2017|zh||
+你的行李|謝震廷|2015|zh||
+很想很想你|謝震廷|2015|zh||
+酒店關門之後|鄭宜農|2017|zh||
+Hide & Seek/Hide & Seek (feat. 熊仔Poetek)|李權哲|2017|zh||
+你不會說|李權哲|2017|zh||
+夜貓組|夜貓組|2016|zh||
+I Gave Up|Barefoot McCoy|2016|en||
+別問很可怕|J.Sheon|2017|zh||
+Hotel Ceiling|Rixton|2014|en||
+掰掰女孩|李洛洋|2017|zh||
+菸癮|胡凱兒|2018|zh||
+愚人|Theseus 忒修斯|2018|zh||
+夜行性動物/夜行性動物 (徐珮芬詩集同名主題曲)|法蘭|2019|zh||
+醉難寫的歌|Mary See the Future 先知瑪莉|2013|zh||
+Thank Me Later|Anna of the North|2019|en||
+Never Not|LAUV|2018|en||
+Normal|Sasha Alex Sloan|2018|en||
+Falling|Harry Styles|2019|en||
+還想要|我走指南路|2020|zh||
+Fallin' All in You|Shawn Mendes|2018|en||
+3: 00 Am|Finding Hope|2017|en||
+別再想見我|許光漢|2020|zh||
+對不起我做不到答應了你的事|康士坦的變化球|2020|zh||
+更迭|康士坦的變化球|2020|zh||
+骨力走傱|拍謝少年|2017|tw||
+Room 335|LINION|2018|en||
+無題|拍謝少年|2012|tw||
+台十七|拍謝少年|2012|tw||
+深海的你|拍謝少年|2012|tw||
+你愛咱的無仝款|拍謝少年|2021|tw||
+歹勢中年|拍謝少年|2021|tw||
+百百人生/百百人生 (feat. the Huiting 陳惠婷)|拍謝少年|2021|tw||
+山盟|拍謝少年|2021|tw||
+走建國路回家但後座少ㄌ泥|多多 x 以捷|2021|zh||
+生活袂曉過|美秀集團|2018|tw||
+Aim High|9m88|2019|en||
+FaceTime|Karencici|2018|en||
+我毋是刁故意|青虫 aoi|2020|tw||
+皆可|田馥甄|2020|zh||
+成為一個厲害的普通人/成為一個厲害的普通人 (feat. 呂士軒)|陳珊妮|2019|zh||
+諷刺的情書|田馥甄|2020|zh||
+太空人|吳青峰|2019|zh||
+破吉他|張震嶽|2013|zh||
+藍色的你/藍色的你 (《比悲傷更悲傷的故事》影集版 插曲)|宇宙人|2021|zh||
+我還繞著你在旋轉|宇宙人|2022|zh||
+摔碎/摔碎 (《華燈初上》插曲) [feat. 鳳小岳]|法蘭|2022|zh||
+做夢的人/做夢的人 (Bonus Track)|美秀集團|2021|zh||
+想不起你的名字|LINION|2020|zh||
+花園裡的流星雨|Karencici|2021|zh||
+一天/一天 (電視劇《想見你》插曲)|YELLOW黃宣|2019|zh||
+白鯨|美秀集團|2021|zh||
+SUNSHINE|雲端司機 CLOUDRIVER|2021|zh||
+繼續向前行|滅火器|2016|tw||
+Really Slo|Kyl Aries|2019|en||
+nervous|lullaboy|2018|en||
+過分浪漫|ERIKA & WANMEI|2022|zh||
+同個世界/同個世界 (bilibili & Disney《正義的算法》片尾曲)|J.Sheon|2022|zh||
+隔壁/隔壁 (feat. 狗柏)|張伍|2021|zh||
+我要你愛|美秀集團|2021|zh||
+Dancing with my phone|HYBS|2021|en||
+後照鏡|怕胖團|2019|zh||
+角色留給你|法蘭|2022|zh||
+PRINCESS|The Crane|2022|en||
+憂愁|小安|2003|zh||
+拉麵公子|The Crane|2022|zh||
+敦化南路|Gummy B|2023|zh||
+信號無法傳送|Theseus 忒修斯|2023|zh||
+房間|鐵擊|2022|zh||
+知道你過得不太好我就放心了/知道你過得不太好我就放心了 (feat. Teezy)|Marz23|2021|zh||
+乘著無人光影的遠行|田馥甄|2023|zh||
+說不出口/說不出口 (feat. 伍佰)|楊乃文|2023|zh||
+風光少年兄|阿跨面|2023|tw||
+流出海口的河|康士坦的變化球|2023|zh||
+UMAMI|SIRUP, The Crane & whoosh|2023|en||
+你不會一輩子的愛上我|Tyson Yoshi|2023|zh||
+Nothing to You|ZUHAIR & Josiah Saav|2020|en||
+決定不想你|9m88|2023|zh||
+深深地|鄭宜農|2019|zh||
+Forever Young|艾怡良|2018|zh||
+Ladies and gentlemen we are floating in space|Spiritualized|1997|en||
+愛情懸崖|周杰倫|2003|zh||
+天涯過客|周杰倫|2014|zh||
+我們到底算什麼|徐暐翔|2023|zh||
+走走|李榮浩|2024|zh||
+偷偷想念你/偷偷想念你 (feat. 方晨)|斑恩|2024|zh||
+你聽得到|周杰倫|2003|zh||
+好久不見|周杰倫|2010|zh||
+伊斯坦堡|周杰倫|2000|zh||
+聽見下雨的聲音|周杰倫|2014|zh||
+最後的戰役|周杰倫|2002|zh||
+預感|陳奕迅|1997|zh||
+Goodbyes/Goodbyes (feat. Young Thug)|Post Malone|2019|en||
+分裂|周杰倫|2002|zh||
+我落涙 . 情緒零碎|周杰倫|2010|zh||
+倒影|周杰倫|2022|zh||
+我想要擁有你/我想要擁有你 (Netflix影集《影后》插曲)|小男孩樂團|2024|zh||
+蘇麗珍|方大同|2006|zh||
+入夢|wannasleep|2021|zh||
+才子|熊仔|2022|zh||
+床母記號|美秀集團|2024|tw||
+關於小熊|蛋堡|2009|zh||
+I Want You|蛋堡|2010|zh||
+一二三|田馥甄|2025|zh||
+blue|Keshi|2019|en||
+名字|李榮浩|2024|zh||
+雙重人格|王ADEN|2024|zh||
+搬家|張震嶽|2025|zh||
+感情勒索|張震嶽|2025|zh||
+不曾寧靜的夜|宇宙人|2025|zh||
+死結|李玖哲|2008|zh||
+春風吹|方大同|2005|zh||
+節約用愛|DIOR 大穎|2025|zh||
+想和你看五月的晚霞:夏日續章|陳華|2025|zh||
+大霧|詹宇琦|2013|zh||
+可有可無|佛跳牆|2019|zh||
+跟悲傷結了帳|Gareth.T & 攬佬SKAI ISYOURGOD|2025|zh||
+紙花/紙花 (音樂劇《釧兒》宣傳曲) [feat. 張芳瑜]|美秀集團|2025|tw||
+別說再見|Juice Boy & Tyson Yoshi|2025|zh||
+不在乎|icyball 冰球樂團|2025|zh||
+無慣例的早晨|洪佩瑜|2022|zh||
+只能到這裡|魚翔Yu Xiang|2025|zh||
+無窮|吳汶芳|2017|zh||
+Have You Ever|mindfreakk!|2021|en||
+一萬公里外的你|Juice Boy|2025|zh||
+可是你知道嗎|Jocelyn 9.4.0|2025|zh||
+一半一半|Top Barry & INDEcompany|2026|zh||
+BLAME ON ME|Gummy B|2025|zh||
+誰稀罕|周杰倫|2026|zh||
+鄉間的路|周杰倫|2026|zh||
+第七封信|陳默之|2023|zh||
+黑白畫映|張學友|2004|zh||
+比昨天更想念你|李宜柏PAULYBLEE|2025|zh||
+安全感|王力宏|2001|zh||
+冷水澡|黃立行|2000|zh||
+無神論/無神論 (中文版)|黃立行|2006|zh||
+續集|劉德華|2002|zh||
+你身邊|黃立行|2000|zh||
+比我對你更好的人|汪佩蓉|2005|zh||
+夏天|李玖哲|2010|zh||
+五月十一彼下埔|沈文程|2024|tw||
+放手|汪佩蓉|2001|zh||
+紫外線 2.0|Dizzy Dizzo 蔡詩芸|2026|zh||
+意外|小宇 宋念宇|2026|zh||
+老朋友|黃奇斌|2026|tw||
+欲落未落|DIOR 大穎|2026|zh||
+那片海灘|郭家瑋|2026|zh||
+The Man Who Can't Be Moved|The Script|2008|en||
+魚|李宜柏PAULYBLEE|2026|zh||
+無路用的人/無路用的人 (feat. 滅火器 & 阿跨面)|馬克SAVAGE.M|2024|tw||
+等無|美秀集團|2026|tw||
+書籤|美秀集團|2026|zh||
+大火車|美秀集團|2026|tw||
+大樹公|青虫 aoi|2020|tw||
+一遍兩遍|8lak 張鈞 & INHON|2026|zh||
+大展鴻圖|攬佬SKAI ISYOURGOD|2025|zh|tiktok,rap|
+求佛|誓言|2006|zh|tiktok,sad|
+你的酒館對我打了烊|陳雪凝|2019|zh|tiktok,sad|
+小星星|汪蘇瀧|2010|zh|ktv,crush|
+凍結|林俊傑|2003|zh|ktv,sad|
+西界|林俊傑|2007|zh|ktv,sad|
+我的秘密|鄧紫棋|2010|zh|ktv,crush|
+牽心萬苦|謝和弦|2011|zh|ktv,sad|
+LOCAL|玖壹壹|2020|tw|party,ktv|
+終於說出口|小宇|2008|zh
+還簡單的多|小宇|2008|zh
+練愛|小宇|2009|zh
+慣性取暖|小宇|2017|zh
+座位|承桓|2025|zh
+我真的會哭|承桓|2023|zh
+平衡木|理想混蛋|2019|zh
+路過晴朗|汪蘇瀧|2026|zh
+愛的可能|葉蒨文|2003|zh
+心．洞|陳勢安|2011|zh
+不習慣喊痛|陳勢安|2011|zh
+再痛也沒關係|陳勢安|2013|zh
+連輸入法都記得你|陳勢安|2024|zh
+失重前幸福|艾薇|2020|zh
+癡心無名氏|艾薇|2023|zh
 `;
 
 /* ===== 4. 延伸曲目（較冷門，只有選「全部歌曲」才會出） ===== */

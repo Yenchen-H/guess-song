@@ -77,7 +77,7 @@ title[/alias]|artist[/alias]|year|lang|tags|source
 - **Tags** are comma-separated, for example `tiktok`, `ktv`, `ost`, `sad`, `party`, `rock`, or `rap`.
 - **Source** has the form `電影:片名` or `台劇:劇名`. It is used by the guess-the-drama mode.
 - **To disable a line** without deleting it, start it with `#`. Section headers start with `# ----`.
-- **Blocks**: `MY_SONGS` holds my own playlist. `EXTRA_SONGS` holds recent additions. `MAIN_SONGS` holds the main bank. `MORE_SONGS` holds less-known songs, which are only drawn when "all songs" is selected.
+- **Blocks**: `MAIN_SONGS` holds the main bank. `MORE_SONGS` holds less-known songs, which are only drawn when "all songs" is selected. (`MY_SONGS` and `EXTRA_SONGS` are kept empty since 12/30a.)
 
 Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check, where a duplicate means the same title **and** artist. The sheet is then imported into `songs.js`.
 
@@ -107,6 +107,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 ## Changelog
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
+
+### 2026-12-30
+- **12/30a**: The song list now has just two sections, main pool and extended pool: the former "My playlist" (194) and "Recently added" (192) songs were merged into the main pool. The management Excel follows the same two sections.
 
 ### 2026-12-28
 - **12/28b**: Each answer option shows its small number (1–9) in the bottom-right corner, matching the keyboard shortcuts.
