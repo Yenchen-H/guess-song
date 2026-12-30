@@ -286,6 +286,10 @@ details#more summary span{font-size:13px;color:var(--accent);font-weight:700}
 .mebtn .av,.me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;flex:none}
 .me .av.big{width:56px;height:56px;font-size:24px}
 .me-head{display:flex;align-items:center;gap:14px}
+.acct{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--field);box-shadow:inset 0 0 0 2px var(--fieldLine)}
+.acct p{margin:0 0 8px}.acct .row{gap:8px;flex-wrap:wrap}.acct input{flex:1;min-width:110px}
+.board{margin-top:10px}.board .r{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--fieldLine)}
+.board .r b{width:28px;text-align:center}.board .r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .r.me{font-weight:700}
 .me h2{margin:22px 0 10px;font-size:17px}
 .me .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .me .stats div{background:var(--field);border-radius:12px;padding:12px;text-align:center}
@@ -599,13 +603,16 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
           <input type="text" id="meNick" maxlength="12" placeholder="輸入一次，之後都會記住">
         </div>
       </div>
-      <p class="small muted" style="margin:8px 0 0">暱稱和成績都存在這支手機的瀏覽器裡，不用登入。換手機或清除瀏覽器資料就會重新開始。</p>
+      <div class="acct" id="acctBox"></div>
       <h2>總覽</h2>
       <div class="stats" id="meStats"></div>
       <h2>最佳紀錄</h2>
       <div class="stats" id="meBest"></div>
       <h2>最近玩過</h2>
       <div class="me-hist" id="meHist"></div>
+      <h2>排行榜 <span class="small muted">有登入的人</span></h2>
+      <div class="seg" id="boardSeg"><button data-v="classic" class="on">經典最高分</button><button data-v="survival">生存撐最多題</button><button data-v="ok">總共答對</button></div>
+      <div class="board" id="board"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn" id="bMeBack" style="flex:1">回首頁</button>
         <button class="btn ghost" id="bMeClear">清除紀錄</button>
@@ -651,11 +658,11 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31a</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31b</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612311000a"></script>
+<script src="songs.js?v=202612311100b"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -1451,10 +1458,12 @@ function recordGame(st, me, log){
     best: me.best || 0, avg: times.length ? +(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : null,
     rank: solo ? null : ps.findIndex(p => p.id === pid) + 1, players: solo ? null : ps.length, pass: st.mode === 'levels' ? (me.score || 0) >= st.target : null };
   const l = histList(); l.push(h); localStorage.setItem('gs_hist', JSON.stringify(l.slice(-300)));
+  acctPush(true);
 }
 function renderMe(){
   const nm = localStorage.getItem('gs_nick') || '';
   $('meNick').value = nm; $('meAv2').textContent = [...(nm || '?')][0];
+  $('meNick').disabled = !!acct(); renderAcct(); renderBoard();
   const l = histList(), q = l.reduce((a, h) => a + h.n, 0), ok = l.reduce((a, h) => a + h.ok, 0);
   const avgs = l.filter(h => h.avg != null);
   const tile = ([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`;
@@ -1473,6 +1482,93 @@ function renderMe(){
     || '<p class="small muted">還沒有紀錄，玩一局就會出現在這裡。</p>';
   $('bMeClear').textContent = '清除紀錄';
 }
+/* =========================================================
+   帳號：暱稱＋4 位數密碼（朋友間用，不是高安全性的登入）
+   - names/<名字代碼>：記這個暱稱有人用了（誰都看得到，不含密碼）
+   - acct/<暱稱+密碼算出的代碼>：成績、出過的歌。沒有密碼就算不出這個位置，看不到別人的資料
+   - board/<名字代碼>：排行榜用的最高分，大家都看得到
+   ========================================================= */
+const acct = () => { try { return JSON.parse(localStorage.getItem('gs_acct')); } catch (e) { return null; } };
+async function sha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const nameKey = async n => (await sha('gs-name|' + n.trim())).slice(0, 24);
+const ACCT_KEYS = ['gs_plays', 'gs_recent', 'gs_hist', 'gs_best_classic', 'gs_best_survival', 'gs_level'];
+function localBlob(){ const o = {}; ACCT_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v != null) o[k] = v; }); return o; }
+function mergeBlob(c){
+  const J = (v, d) => { try { return JSON.parse(v) ?? d; } catch (e) { return d; } };
+  const pl = J(localStorage.getItem('gs_plays'), {}), cp = J(c.gs_plays, {});
+  Object.entries(cp).forEach(([k, v]) => pl[k] = Math.max(pl[k] || 0, v));
+  const rc = [...J(c.gs_recent, []), ...J(localStorage.getItem('gs_recent'), [])], seen = new Set(), rec = [];
+  for (let i = rc.length - 1; i >= 0; i--) if (!seen.has(rc[i])) { seen.add(rc[i]); rec.unshift(rc[i]); }
+  const hm = new Map(); [...J(c.gs_hist, []), ...J(localStorage.getItem('gs_hist'), [])].forEach(h => hm.set(h.at, h));
+  const hist = [...hm.values()].sort((a, b) => a.at - b.at).slice(-300);
+  localStorage.setItem('gs_plays', JSON.stringify(pl)); localStorage.setItem('gs_recent', JSON.stringify(rec.slice(-1500)));
+  localStorage.setItem('gs_hist', JSON.stringify(hist));
+  ['gs_best_classic', 'gs_best_survival', 'gs_level'].forEach(k => { const v = Math.max(+localStorage.getItem(k) || 0, +c[k] || 0); if (v) localStorage.setItem(k, v); });
+}
+let acctTimer = null;
+function acctPush(now){
+  const a = acct(); if (!a) return;
+  clearTimeout(acctTimer);
+  acctTimer = setTimeout(async () => {
+    const c = await cloud(); if (!c) return;
+    try {
+      await c.set('acct/' + a.h, { name: a.name, at: Date.now(), ...localBlob() });
+      const l = histList(), max = m => l.filter(h => h.mode === m).reduce((x, h) => Math.max(x, m === 'survival' ? h.ok : h.score), 0);
+      await c.set('board/' + a.k, { name: a.name, classic: Math.max(max('classic'), +localStorage.getItem('gs_best_classic') || 0),
+        survival: max('survival'), ok: l.reduce((x, h) => x + h.ok, 0), games: l.length, at: Date.now() });
+    } catch (e) { console.warn('帳號同步失敗', e); }
+  }, now ? 300 : 4000);
+}
+async function acctLogin(name, pin){
+  name = name.trim();
+  if (!name) return '請輸入暱稱';
+  if (!/^\d{4}$/.test(pin)) return '密碼要 4 位數字';
+  const c = await cloud(); if (!c) return '目前連不上伺服器，等一下再試';
+  const k = await nameKey(name), h = await sha('gs-acct|' + name + '|' + pin);
+  try {
+    const taken = await c.get('names/' + k);
+    if (taken) {
+      const d = await c.get('acct/' + h);
+      if (!d) return '這個暱稱已經有人用了，或是密碼不對';
+      mergeBlob(d);
+    } else {
+      await c.set('names/' + k, { at: Date.now() });
+    }
+  } catch (e) { console.warn(e); return '連線失敗，可能是 Firebase 規則還沒更新'; }
+  localStorage.setItem('gs_acct', JSON.stringify({ name, k, h }));
+  localStorage.setItem('gs_nick', name); $('nick').value = name; syncMe();
+  acctPush(true);
+  return '';
+}
+function renderAcct(){
+  const a = acct();
+  $('acctBox').innerHTML = a
+    ? `<p>已登入 <b>${esc(a.name)}</b>。成績和出過的歌會存到雲端，換手機或換瀏覽器，用同樣的暱稱和密碼登入就接得上。</p><div class="row"><button class="btn ghost" id="bLogout">登出</button></div>`
+    : `<p>登入後成績和出過的歌會跟著你，換手機、從 LINE 打開都接得上，也能上排行榜。第一次輸入就是建立帳號。</p>
+       <div class="row"><input type="text" id="lgName" maxlength="12" placeholder="暱稱" value="${esc(localStorage.getItem('gs_nick') || '')}"><input type="password" id="lgPin" inputmode="numeric" maxlength="4" placeholder="4 位數密碼"><button class="btn" id="bLogin">登入</button></div>
+       <p class="small muted" id="lgMsg" style="margin:6px 0 0">這是朋友間用的簡單登入，請不要用你其他地方的密碼。</p>`;
+  if (a) $('bLogout').onclick = () => { localStorage.removeItem('gs_acct'); toast('已登出，紀錄還留在這支手機'); renderMe(); };
+  else $('bLogin').onclick = async () => {
+    $('bLogin').disabled = true; $('lgMsg').textContent = '登入中…';
+    const err = await acctLogin($('lgName').value, $('lgPin').value);
+    $('bLogin').disabled = false;
+    if (err) $('lgMsg').textContent = err; else { toast('登入成功'); renderMe(); }
+  };
+}
+let boardBy = 'classic';
+async function renderBoard(){
+  const el = $('board'); el.innerHTML = '<p class="small muted">載入中…</p>';
+  const c = await cloud(); if (!c) { el.innerHTML = '<p class="small muted">連上伺服器才看得到排行榜。</p>'; return; }
+  let d = null; try { d = await c.get('board'); } catch (e) { el.innerHTML = '<p class="small muted">排行榜讀不到，可能是 Firebase 規則還沒更新。</p>'; return; }
+  const me = acct(), unit = boardBy === 'survival' ? ' 題' : boardBy === 'ok' ? ' 題' : ' 分';
+  const rows = Object.entries(d || {}).map(([k, v]) => ({ k, ...v })).filter(r => r[boardBy] > 0).sort((a, b) => b[boardBy] - a[boardBy]).slice(0, 50);
+  el.innerHTML = rows.map((r, i) => `<div class="r${me && me.k === r.k ? ' me' : ''}"><b>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b><span>${esc(r.name || '')}</span><em>${(+r[boardBy]).toLocaleString()}${unit}</em></div>`).join('')
+    || '<p class="small muted">還沒有人上榜。登入後玩一局就會出現。</p>';
+}
+$('boardSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; boardBy = b.dataset.v; $('boardSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderBoard(); };
+// 已登入：打開網頁時先把雲端的紀錄抓回來合併（例如在別的手機玩過）
+setTimeout(async () => { const a = acct(); if (!a) return; const c = await cloud(); if (!c) return; try { const d = await c.get('acct/' + a.h); if (d) mergeBlob(d); acctPush(); } catch (e) {} }, 800);
+
 function syncMe(){ const nm = localStorage.getItem('gs_nick') || ''; $('meAv').textContent = [...(nm || '?')][0]; $('meLbl').textContent = nm || '我的成績'; }
 
 function renderEnd(){
@@ -1577,6 +1673,7 @@ function markRecent(s){
   const k = songKey(s);
   const c = playCounts(); c[k] = (c[k] || 0) + 1; localStorage.setItem('gs_plays', JSON.stringify(c));
   const l = recentList().filter(x => x !== k); l.push(k); localStorage.setItem('gs_recent', JSON.stringify(l.slice(-1500)));
+  acctPush();
 }
 function seeded(str){ let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
   return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }

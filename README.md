@@ -109,6 +109,7 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
 ### 2026-12-31
+- **12/31b**: Simple accounts (nickname + 4-digit PIN) on the "我的成績" page: scores, play history and which songs you've heard sync to Firebase, so they follow you across phones and browsers (including LINE's in-app browser). New leaderboard of logged-in players (classic best, survival, total correct). Needs new Firebase rules for `names`, `acct` and `board`.
 - **12/31a**: Games no longer drop back to the start screen mid-game: when Apple's music search fails or rate-limits, the game waits and retries instead of returning everyone to the lobby, and if it still can't continue it ends the round with scores kept. Songs with no preview are remembered and skipped, and each lookup queries fewer regions. A solo game reloaded by the phone (common on iPhone) resumes where it was, and a battle player whose page reopens goes straight back into the room. Opening the site inside LINE/Facebook/Instagram shows a link to open it in Safari or Chrome, since in-app browsers often forget play history.
 
 ### 2026-12-30
