@@ -354,13 +354,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ginfo{font-size:13px}
   .timer{margin:4px 0 6px}
 }
-body.ingame #modeNotice,body.ingame footer{display:none!important}
+body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top"><h1>前奏一響</h1><button class="mebtn" id="bMe" aria-label="我的成績"><span class="av" id="meAv">?</span><span id="meLbl">我的成績</span></button></header>
   <div id="modeNotice" class="notice hidden"></div>
+  <div id="inappNotice" class="notice hidden"></div>
 
   <!-- ===== 首頁：選玩法與設定 ===== -->
   <section id="vHome">
@@ -650,11 +651,11 @@ body.ingame #modeNotice,body.ingame footer{display:none!important}
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/30b</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31a</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612301600b"></script>
+<script src="songs.js?v=202612311000a"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -817,6 +818,11 @@ function itunesSearch(term, country){
     document.head.appendChild(s);
   });
 }
+/* 找不到試聽的歌記在這台裝置（30 天），之後出題先跳過，不用每次重查 */
+const NOPV_KEY = 'gs_nopv';
+const noPreview = () => { try { return JSON.parse(localStorage.getItem(NOPV_KEY)) || {}; } catch (e) { return {}; } };
+function markNoPreview(song){ const m = noPreview(); m[song.title + '|' + song.artist] = Date.now(); localStorage.setItem(NOPV_KEY, JSON.stringify(m)); }
+const hasNoPreview = (song, m) => { const t = m[song.title + '|' + song.artist]; return t && Date.now() - t < 30 * 864e5; };
 async function findPreview(song){
   const ck = 'gs_pv_' + song.title + '|' + song.artist;
   try { const c = JSON.parse(localStorage.getItem(ck)); if (c && c.url) return c; } catch (e) {}
@@ -826,12 +832,13 @@ async function findPreview(song){
   const terms = [song.title + ' ' + song.artist.split(/[、,&]/)[0].trim()];
   const lastT = song.titles[song.titles.length - 1], lastA = (song.artistAlt || [song.artist]).slice(-1)[0].split(/[、,&]/)[0].trim();
   if (lastT !== song.title || lastA !== song.artist.split(/[、,&]/)[0].trim()) terms.push(lastT + ' ' + lastA);
-  const countries = ['tw', 'hk', 'us', 'jp'];
-  let best = null;
+  // 依語言決定查哪幾區的 iTunes，少查幾次（iTunes 每分鐘大約只給查 20 次，查太多會被擋）
+  const countries = song.lang === 'jp' ? ['jp', 'tw'] : ['en', 'kr', 'ot'].includes(song.lang) ? ['us', 'tw'] : ['tw', 'hk'];
+  let best = null, netErr = false;
   outer:
   for (const term of terms) for (const c of countries) {
     let res = [];
-    try { res = await itunesSearch(term, c); } catch (e) { continue; }
+    try { res = await itunesSearch(term, c); } catch (e) { netErr = true; continue; }
     for (const t of res) {
       if (!t.previewUrl) continue;
       const tn = norm(t.trackName), an = norm(t.artistName);
@@ -843,7 +850,7 @@ async function findPreview(song){
     }
     if (best && best.score >= 6) break outer;
   }
-  if (!best || best.score < 5) return null;
+  if (!best || best.score < 5) { if (!netErr) markNoPreview(song); return null; }
   const out = { preview: best.preview, art: best.art, url: best.url || ('https://music.apple.com/tw/search?term=' + encodeURIComponent(song.title + ' ' + song.artist)) };
   try { localStorage.setItem(ck, JSON.stringify(out)); } catch (e) {}
   return out;
@@ -1017,6 +1024,8 @@ async function enterRoom(code, create, settings){
   }
   unpresence && unpresence(); unpresence = net.presence(rp('players/' + pid)) || null;
   if (!solo) { history.replaceState(null, '', '?room=' + code); localStorage.setItem('gs_lastroom_' + pid, JSON.stringify({ code, pid, at: Date.now() })); }
+  // 用這支手機的 uid 也記一份：iPhone／LINE 重新打開頁面時分頁 id 會變，靠這份才能直接回到房間或單人局
+  localStorage.setItem('gs_lastroom_' + uid, JSON.stringify({ code, solo, at: Date.now() }));
   unwatch && unwatch();
   unwatch = net.watch(`rooms/${code}`, r => { room = fixRoom(r); render(); });
   clearInterval(hostTimer); hostTimer = setInterval(hostTick, 300);
@@ -1025,7 +1034,7 @@ async function enterRoom(code, create, settings){
 
 function leaveRoom(){
   unwatch && unwatch(); unwatch = null; unpresence && unpresence(); unpresence = null;
-  localStorage.removeItem('gs_lastroom_' + pid);
+  localStorage.removeItem('gs_lastroom_' + pid); localStorage.removeItem('gs_lastroom_' + uid);
   if (net && roomCode) net.set(solo ? `rooms/${roomCode}` : rp('players/' + pid), null);
   clearInterval(hostTimer); clearInterval(uiTimer); clearTimeout(clipTimer);
   audio.pause(); room = null; roomCode = null; solo = false;
@@ -1617,17 +1626,31 @@ async function nextRound(){
       const w = id => { const k = songKey(BANK[id]); return (cnt[k] || 0) * 10000 + (rec.has(k) ? 1500 - rec.get(k) : -1); };
       queue = queue.map((id, i) => [id, w(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
     }
+    const nopv = noPreview();
+    queue = [...queue.filter(id => !hasNoPreview(BANK[id], nopv)), ...queue.filter(id => hasNoPreview(BANK[id], nopv))];
   }
-  let found = null, tries = 0;
+  // 找不到就換下一首；網路斷線或被 iTunes 暫時擋住時，等幾秒再試，不再把大家踢回等待室
+  let found = null, tries = 0, waits = 0;
   netFails = 0;
-  while (queue.length && tries < 8) {
-    const id = queue.shift(); tries++;
+  while (queue.length && tries < 30) {
+    if (netFails >= 4) {
+      if (++waits > 12) break;                       // 約 1 分半都連不上才放棄
+      hostMsg = `網路不穩，${5} 秒後重試…（第 ${waits} 次）`; renderHostMsg(); if (played.length) toast(hostMsg);
+      await new Promise(r => setTimeout(r, 5000)); netFails = 0;
+    }
+    const id = queue[0]; tries++;
     hostMsg = `正在向 Apple 找試聽音樂…（第 ${tries} 次嘗試）`; renderHostMsg();
     const pv = await findPreview(BANK[id]).catch(() => null);
-    if (pv) { found = { id, ...pv }; break; }
-    if (netFails >= 4) break;
+    if (pv) { queue.shift(); found = { id, ...pv }; break; }
+    if (netFails < 4) queue.shift();                  // 網路錯誤時同一首等一下再查
   }
   hostMsg = '';
+  if (!found && played.length) {
+    // 已經玩到一半：直接結算，保留大家的分數，不要重來
+    toast('一直連不上 Apple 的音樂服務，先結算這一局');
+    await net.update(`rooms/${roomCode}`, { status: 'end', round: null, answers: null });
+    return;
+  }
   if (!found) {
     const err = netFails >= 4
       ? '連不上 Apple 的音樂服務（itunes.apple.com）。可能是網路或防火牆擋住了，請換個網路，或用手機熱點試試。'
@@ -1858,6 +1881,12 @@ $('shareModal').onclick = e => { if (e.target === $('shareModal')) $('shareModal
 $('bReplay').onclick = () => { unlockAudio(); if (room?.round && room.status === 'playing' && !(room.answers || {})[pid]) playRound(room.round, lastRoundKey); };
 
 /* ---------- 啟動 ---------- */
+// 在 LINE、FB、IG 裡直接開：這些 App 內建的瀏覽器常常不記資料（出過哪些歌、成績），每次打開都像第一次玩，容易一直出同幾首
+if (/\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
+  const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1');
+  $('inappNotice').innerHTML = `你現在是在 App 內建的瀏覽器裡，可能記不住出過的歌和成績。<a href="${u}" target="_blank" rel="noopener"><b>用 Safari／Chrome 開啟 ›</b></a>`;
+  $('inappNotice').classList.remove('hidden');
+}
 $('nick').value = localStorage.getItem('gs_nick') || '';
 syncMe();
 $('bankN').textContent = BANK.length.toLocaleString();
@@ -1868,11 +1897,20 @@ if (!FIREBASE_CONFIG.databaseURL) {
 {
   const qs = new URLSearchParams(location.search);
   let last = null; try { last = JSON.parse(localStorage.getItem('gs_lastroom_' + pid)); } catch (e) {}
-  const back = qs.get('room') && last && last.code === qs.get('room').toUpperCase() && last.pid === pid && Date.now() - last.at < 3 * 3600e3;
+  let lastU = null; try { lastU = JSON.parse(localStorage.getItem('gs_lastroom_' + uid)); } catch (e) {}
+  const back = qs.get('room') && ((last && last.code === qs.get('room').toUpperCase() && last.pid === pid && Date.now() - last.at < 3 * 3600e3)
+    || (lastU && !lastU.solo && lastU.code === qs.get('room').toUpperCase() && Date.now() - lastU.at < 3 * 3600e3));
+  if (!qs.get('room') && lastU && lastU.solo && Date.now() - lastU.at < 20 * 60e3) {
+    // 單人局玩到一半頁面被重新載入（iPhone 切換 App、記憶體不足時常見）：接著玩，不用從第一題重來
+    getNet(true).then(n => n.get(`rooms/${lastU.code}`)).then(r => {
+      if (r && ['starting', 'playing', 'reveal'].includes(r.status)) { solo = true; cfg.mode = (r.settings && r.settings.mode) || cfg.mode; enterRoom(lastU.code, false); toast('接續剛才的那一局'); }
+      else localStorage.removeItem('gs_lastroom_' + uid);
+    }).catch(() => {});
+  }
   if (back) {
     // 已經在這個房間裡（例如切去 LINE 分享後頁面被重新整理）：直接回到房間，不用再填暱稱
     solo = false; cfg.mode = 'battle';
-    enterRoom(last.code, false).then(ok => { if (!ok) { localStorage.removeItem('gs_lastroom_' + pid); history.replaceState(null, '', location.pathname); } });
+    enterRoom(qs.get('room').toUpperCase(), false).then(ok => { if (!ok) { localStorage.removeItem('gs_lastroom_' + pid); localStorage.removeItem('gs_lastroom_' + uid); history.replaceState(null, '', location.pathname); } });
   } else if (qs.get('room')) {
     const code = qs.get('room').toUpperCase();
     $('jCode').textContent = code; $('jNick').value = localStorage.getItem('gs_nick') || '';

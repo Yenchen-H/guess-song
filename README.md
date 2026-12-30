@@ -108,6 +108,9 @@ Bulk edits are done with an Excel sheet that has dropdowns and a duplicate check
 
 The footer of the site shows the version label, for example `12/18u`. If you see an older label, GitHub Pages is still serving a cached copy; wait about 10 minutes and refresh.
 
+### 2026-12-31
+- **12/31a**: Games no longer drop back to the start screen mid-game: when Apple's music search fails or rate-limits, the game waits and retries instead of returning everyone to the lobby, and if it still can't continue it ends the round with scores kept. Songs with no preview are remembered and skipped, and each lookup queries fewer regions. A solo game reloaded by the phone (common on iPhone) resumes where it was, and a battle player whose page reopens goes straight back into the room. Opening the site inside LINE/Facebook/Instagram shows a link to open it in Safari or Chrome, since in-app browsers often forget play history.
+
 ### 2026-12-30
 - **12/30b**: Imported the owner's edited song-list Excel: removed 244 songs, moved 76 songs into the main pool and 1 into the extended pool, added 5 songs, fixed 2 years and 1 tag. Bank is now 6,158 songs.
 - **12/30a**: The song list now has just two sections, main pool and extended pool: the former "My playlist" (194) and "Recently added" (192) songs were merged into the main pool. The management Excel follows the same two sections.
