@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2E52">
+<meta name="robots" content="noindex">
+<title>加歌 · 前奏一響</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EDE3;--ink:#1C2A48;--paper:#FFFDF8;--field:#EEE7DA;--line:#DDD3C2;--navy:#1F2E52;--amber:#FFB020;--amber2:#C97F00;--bad:#B42318;--ok:#15803D;
+--font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+:is(button,input,select,a):focus-visible{outline:3px solid var(--amber2);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:max(16px,env(safe-area-inset-top)) 18px 18px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:20px;font-weight:900}h1 span{color:var(--amber)}
+header a{color:#fff;opacity:.8;font-size:14px}
+.in{max-width:560px;margin:0 auto}
+main{padding:16px 16px 60px}
+.card{background:var(--paper);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+h2{font-size:17px;margin:0 0 10px}
+.muted{opacity:.7}.small{font-size:14px}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:48px}
+.row{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;background:var(--amber);color:var(--ink);font-weight:900;white-space:nowrap}
+.btn.ghost{background:var(--field)}
+.btn.navy{background:var(--navy);color:#fff}
+.res{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--field)}
+.res b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.res .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--field);font-size:16px}
+.res.pick{cursor:pointer}
+label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;min-height:40px;font-size:15px}
+.chips button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.msg{margin:10px 0 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.warn{background:#FFF4D6;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.list .it button{border:0;background:none;color:var(--bad);font-size:14px;padding:8px}
+details summary{cursor:pointer;font-weight:700}
+ol{padding-left:20px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>前奏一響 <span>加歌</span></h1><a href="../">回遊戲 ›</a></div></header>
+<main class="in">
+
+  <section class="card hidden" id="keyCard">
+    <h2>輸入加歌密碼</h2>
+    <p class="small muted" style="margin:0 0 10px">只有知道密碼的人能加歌或刪歌。輸入一次，這支手機或電腦就會記住。</p>
+    <div class="row"><input type="password" id="key" autocomplete="current-password" placeholder="加歌密碼"><button class="btn" id="bKey">確定</button></div>
+  </section>
+
+  <section class="card">
+    <h2>貼上連結或打歌名</h2>
+    <div class="row"><input type="text" id="q" placeholder="Apple Music / YouTube 連結，或「歌名 歌手」" enterkeyhint="search"><button class="btn" id="bFind">找</button></div>
+    <p class="msg" id="findMsg"></p>
+    <div id="results"></div>
+  </section>
+
+  <section class="card hidden" id="form">
+    <h2>確認後加入</h2>
+    <div class="res" style="border:0;padding-top:0"><img id="fArt" alt=""><div><b id="fShow"></b><span class="small muted" id="fSub"></span></div><button class="play" id="fPlay" aria-label="試聽">▶</button></div>
+    <label class="f" for="fT">歌名（題目答案；有別名用 / 分開）</label><input type="text" id="fT">
+    <label class="f" for="fA">歌手</label><input type="text" id="fA">
+    <label class="f" for="fY">年份</label><input type="number" id="fY" inputmode="numeric">
+    <label class="f">語言</label><div class="chips" id="fL"></div>
+    <label class="f">放哪一區</label><div class="chips" id="fB"><button data-v="main" class="on">主要題庫</button><button data-v="more">延伸曲目</button></div>
+    <label class="f">標籤（可不選）</label><div class="chips" id="fG"></div>
+    <div class="warn hidden" id="dup"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="bAdd" style="flex:1">加入題庫</button><button class="btn ghost" id="bCancel">取消</button></div>
+    <p class="msg" id="addMsg"></p>
+  </section>
+
+  <section class="card">
+    <h2>用這頁加過的歌 <span class="small muted" id="addedN"></span></h2>
+    <p class="small muted" style="margin:0 0 6px">加入後，大家下次打開遊戲就會出現在題庫裡。</p>
+    <div class="list" id="added"><p class="small muted">載入中…</p></div>
+  </section>
+
+  <section class="card">
+    <details><summary>iPhone：從 Apple Music / YouTube 分享直接加歌</summary>
+      <ol class="small">
+        <li>打開「捷徑」App → 右上角「＋」新增捷徑。</li>
+        <li>點下方 ⓘ，打開「顯示在分享表單中」。</li>
+        <li>加入動作「打開 URL」，網址填 <code id="scUrl"></code>，最後面插入變數「捷徑輸入」。</li>
+        <li>名稱取「加進猜歌」。之後在 Apple Music 或 YouTube 按「分享」→「加進猜歌」，就會打開這頁並自動找好那首歌。</li>
+      </ol>
+      <p class="small muted">電腦或 Android：直接把連結貼到上面的框框按「找」就好。也可以把這頁加到主畫面。</p>
+    </details>
+  </section>
+</main>
+
+<script src="../songs.js"></script>
+<script>
+const DB = 'https://guess-song-84520-default-rtdb.asia-southeast1.firebasedatabase.app';
+const LANGS = [['zh','華語'],['tw','台語'],['yue','粵語'],['en','英語'],['jp','日語'],['kr','韓語'],['ot','其他']];
+const TAGS = [['ktv','KTV 熱門'],['tiktok','抖音熱門'],['ost','影視原聲帶'],['anime','動畫歌曲'],['rock','搖滾樂團'],['sad','抒情悲歌'],['wed','婚禮歌曲'],['grad','畢業歌'],['cheer','熱血勵志'],['rap','饒舌'],['kids','兒歌']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[（(\[【].*?[)）\]】]/g, '').replace(/[\s\-_.,，。、!！?？'"‘’“”·・:：~～&＆]/g, '');
+const audio = new Audio();
+let cur = null, added = {};
+
+/* songs.js 裡已經有的歌（用來提醒重複） */
+const HAVE = new Map();
+['MAIN_SONGS', 'MORE_SONGS'].forEach(k => (window[k] || '').split('\n').forEach(l => {
+  l = l.trim(); if (!l || l.startsWith('#')) return;
+  const [t = '', a = ''] = l.split('|');
+  t.split('/').forEach(tt => HAVE.set(norm(tt) + '|' + norm(a.split(/[、,&/]/)[0]), k === 'MAIN_SONGS' ? '主要題庫' : '延伸曲目'));
+}));
+
+function jsonp(url){
+  return new Promise((ok, no) => {
+    const cb = 'cb' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); no(new Error('timeout')); }, 9000);
+    window[cb] = d => { done(); ok(d); };
+    s.onerror = () => { done(); no(new Error('net')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+const itunes = (path, p) => jsonp('https://itunes.apple.com/' + path + '?' + new URLSearchParams(p)).then(d => (d.results || []).filter(r => r.kind === 'song' || r.wrapperType === 'track'));
+
+/* 把連結變成要查的東西 */
+async function resolve(input){
+  input = input.trim();
+  const m = input.match(/https?:\/\/\S+/);
+  const url = m ? m[0] : '';
+  if (/music\.apple\.com|itunes\.apple\.com/.test(url)) {
+    const u = new URL(url), id = u.searchParams.get('i') || (u.pathname.match(/\/song\/[^/]*\/?(\d+)/) || u.pathname.match(/\/(\d+)$/) || [])[1];
+    const cc = (u.pathname.match(/^\/([a-z]{2})\//) || [, 'tw'])[1];
+    if (id) { const r = await itunes('lookup', { id, country: cc, entity: 'song' }); if (r.length) return { list: r.slice(0, 1), note: '' }; }
+    const name = decodeURIComponent((u.pathname.split('/')[3] || '')).replace(/-/g, ' ');
+    if (name) return { list: await search(name), note: '從連結找不到確切那首，以下是用名稱搜尋的結果：' };
+  }
+  if (/youtube\.com|youtu\.be/.test(url)) {
+    let title = '';
+    try { const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(url)); const d = await r.json(); title = d.title || ''; } catch (e) {}
+    if (!title) return { list: [], note: '讀不到這個 YouTube 影片的標題，請直接打歌名。' };
+    // 依序試幾種寫法：整段 → 去掉英文 → 只用括號裡的字
+    const full = cleanYt(title), noEn = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(full) ? full.replace(/[A-Za-z][A-Za-z' ]*/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    const tries = [...new Set([noEn, full, ...(title.match(/[【「《『\[]([^】」》』\]]+)/g) || []).map(x => cleanYt(x.slice(1)))])].filter(Boolean);
+    for (const q of tries) { const list = await search(q); if (list.length) { $('q').value = q; return { list, note: `YouTube 標題：「${title}」，以下是 Apple Music 上對應的歌：` }; } }
+    return { list: [], note: `YouTube 標題：「${title}」，在 Apple Music 找不到，請直接打歌名。` };
+  }
+  if (url) return { list: [], note: '看不懂這個連結，請改貼 Apple Music / YouTube 連結，或直接打歌名。' };
+  return { list: await search(input), note: '' };
+}
+function cleanYt(t){
+  return t.replace(/[【】\[\]「」《》『』]/g, ' ')
+    .replace(/\((?:[^)]*(?:official|mv|music video|lyric|audio|官方|完整版|高畫質|HD|4K)[^)]*)\)/ig, ' ')
+    .replace(/（[^）]*(?:官方|MV|完整版|歌詞|動態)[^）]*）/ig, ' ')
+    .replace(/official\s*(music\s*)?video|official\s*mv|music\s*video|lyric\s*video|官方完整版|官方版|完整版|高畫質|\bMV\b|\bHD\b|\b4K\b|動態歌詞|歌詞版/ig, ' ')
+    .replace(/[-–—|｜/]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+async function search(term){
+  let r = [];
+  for (const c of ['tw', 'hk', 'us']) { try { r = await itunes('search', { term, entity: 'song', country: c, limit: 10 }); } catch (e) {} if (r.length) break; }
+  return r;
+}
+
+function cleanTitle(t){
+  return t.replace(/\s*[(（][^)）]*(?:feat\.|ft\.|主題曲|片尾曲|片頭曲|插曲|電影|電視劇|劇集|Live|版\b)[^)）]*[)）]\s*/ig, '').trim() || t;
+}
+function guessLang(t, a){
+  const s = t + a;
+  if (/[\u3040-\u30ff]/.test(s)) return 'jp';
+  if (/[\uac00-\ud7af]/.test(s)) return 'kr';
+  if (!/[\u4e00-\u9fff]/.test(s)) return 'en';
+  return 'zh';
+}
+
+function showResults(list, note){
+  $('findMsg').className = 'msg'; $('findMsg').textContent = note || (list.length ? '' : '找不到，換個寫法試試（例如只打歌名）。');
+  $('results').innerHTML = list.slice(0, 8).map((r, i) => `<div class="res pick" data-i="${i}"><img src="${esc(r.artworkUrl100 || '')}" alt=""><div><b>${esc(r.trackName)}</b><span class="small muted">${esc(r.artistName)} ・ ${esc((r.releaseDate || '').slice(0, 4))}</span></div><button class="play" data-p="${i}" aria-label="試聽">▶</button></div>`).join('');
+  $('results').onclick = e => {
+    const p = e.target.closest('[data-p]'); if (p) { e.stopPropagation(); play(list[+p.dataset.p].previewUrl, p); return; }
+    const d = e.target.closest('[data-i]'); if (d) pick(list[+d.dataset.i]);
+  };
+  if (list.length === 1) pick(list[0]);
+}
+function play(url, btn){
+  if (!url) return;
+  if (audio.src === url && !audio.paused) { audio.pause(); btn.textContent = '▶'; return; }
+  document.querySelectorAll('.play').forEach(b => b.textContent = '▶');
+  audio.src = url; audio.play().catch(() => {}); btn.textContent = '❚❚';
+  audio.onended = () => btn.textContent = '▶';
+}
+function setChips(el, items, on, multi){
+  el.innerHTML = items.map(([v, n]) => `<button type="button" data-v="${v}" class="${(multi ? on.includes(v) : on === v) ? 'on' : ''}">${n}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (multi) b.classList.toggle('on'); else el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+}
+const chipVal = el => [...el.querySelectorAll('button.on')].map(b => b.dataset.v);
+
+function pick(r){
+  cur = r;
+  $('fArt').src = (r.artworkUrl100 || '').replace('100x100', '200x200');
+  $('fShow').textContent = r.trackName; $('fSub').textContent = r.artistName + (r.collectionName ? ' ・ ' + r.collectionName : '');
+  $('fT').value = cleanTitle(r.trackName); $('fA').value = r.artistName.replace(/\s*&\s*/g, '、');
+  $('fY').value = (r.releaseDate || '').slice(0, 4);
+  setChips($('fL'), LANGS, guessLang(r.trackName, r.artistName));
+  setChips($('fG'), TAGS, [], true);
+  $('fB').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === 'main'));
+  $('addMsg').textContent = '';
+  checkDup();
+  $('form').classList.remove('hidden');
+  $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function checkDup(){
+  const t = $('fT').value.split('/')[0], a = $('fA').value.split(/[、,&/]/)[0];
+  const k = norm(t) + '|' + norm(a);
+  const inFile = HAVE.get(k);
+  const inCloud = Object.values(added).some(v => v && !v.del && norm(v.t.split('/')[0]) + '|' + norm(v.a.split(/[、,&/]/)[0]) === k);
+  const w = inFile ? `題庫裡已經有這首了（在「${inFile}」）。` : inCloud ? '這首之前已經用這頁加過了。' : '';
+  $('dup').textContent = w; $('dup').classList.toggle('hidden', !w);
+  return !!w;
+}
+$('fT').oninput = $('fA').oninput = checkDup;
+$('fPlay').onclick = () => cur && play(cur.previewUrl, $('fPlay'));
+$('bCancel').onclick = () => { $('form').classList.add('hidden'); audio.pause(); };
+
+const getKey = () => localStorage.getItem('gs_addkey') || '';
+async function save(id, val){
+  const n = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const body = { ['addkey/' + n]: getKey(), ['songadd/' + id]: { ...val, n } };
+  const r = await fetch(DB + '/.json', { method: 'PATCH', body: JSON.stringify(body) });
+  if (r.status === 401 || r.status === 403) throw new Error('key');
+  if (!r.ok) throw new Error('net');
+}
+$('bAdd').onclick = async () => {
+  const t = $('fT').value.trim(), a = $('fA').value.trim();
+  if (!t || !a) { $('addMsg').className = 'msg bad'; $('addMsg').textContent = '歌名和歌手都要填。'; return; }
+  if (!getKey()) { $('keyCard').classList.remove('hidden'); $('keyCard').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (checkDup() && !confirmDup) { confirmDup = true; $('addMsg').className = 'msg bad'; $('addMsg').textContent = '可能重複了。確定還是要加，再按一次「加入題庫」。'; return; }
+  confirmDup = false;
+  const val = { t, a, y: parseInt($('fY').value) || '', l: chipVal($('fL'))[0] || 'zh', blk: chipVal($('fB'))[0] || 'main', tags: chipVal($('fG')), at: Date.now(), src: cur ? (cur.trackViewUrl || '') : '' };
+  const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  $('bAdd').disabled = true; $('addMsg').className = 'msg'; $('addMsg').textContent = '加入中…';
+  try {
+    await save(id, val);
+    $('addMsg').className = 'msg ok'; $('addMsg').textContent = `已加入「${t}」！`;
+    added[id] = val; renderAdded();
+    setTimeout(() => { $('form').classList.add('hidden'); $('results').innerHTML = ''; $('q').value = ''; $('findMsg').textContent = `已加入「${t}」，可以再找下一首。`; $('findMsg').className = 'msg ok'; window.scrollTo({ top: 0, behavior: 'smooth' }); }, 900);
+  } catch (e) {
+    $('addMsg').className = 'msg bad';
+    if (e.message === 'key') { localStorage.removeItem('gs_addkey'); $('addMsg').textContent = '密碼不對，請重新輸入。'; $('keyCard').classList.remove('hidden'); }
+    else $('addMsg').textContent = '沒加成功，網路好像不太穩，再按一次試試。';
+  }
+  $('bAdd').disabled = false;
+};
+let confirmDup = false;
+
+async function loadAdded(){
+  try { const r = await fetch(DB + '/songadd.json', { cache: 'no-store' }); added = (await r.json()) || {}; }
+  catch (e) { $('added').innerHTML = '<p class="small muted">讀不到，請稍後再試。</p>'; return; }
+  renderAdded();
+}
+function renderAdded(){
+  const rows = Object.entries(added).filter(([, v]) => v && !v.del).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  $('addedN').textContent = rows.length ? `（${rows.length} 首）` : '';
+  const L = Object.fromEntries(LANGS);
+  $('added').innerHTML = rows.map(([id, v]) => `<div class="it"><div><b>${esc(v.t)}</b> <span class="small muted">${esc(v.a)} ・ ${esc(v.y || '')} ・ ${L[v.l] || ''} ・ ${v.blk === 'more' ? '延伸' : '主要'}</span></div><button data-del="${id}">刪除</button></div>`).join('') || '<p class="small muted">還沒有。</p>';
+}
+$('added').onclick = async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!getKey()) { $('keyCard').classList.remove('hidden'); return; }
+  const id = b.dataset.del, v = added[id];
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '確定刪除？'; return; }
+  b.disabled = true;
+  try { await save(id, { del: true, t: v.t, a: v.a, at: Date.now() }); added[id] = { del: true }; renderAdded(); }
+  catch (e) { b.disabled = false; b.textContent = e.message === 'key' ? '密碼不對' : '沒刪成功'; if (e.message === 'key') { localStorage.removeItem('gs_addkey'); $('keyCard').classList.remove('hidden'); } }
+};
+
+$('bKey').onclick = () => { const k = $('key').value.trim(); if (!k) return; localStorage.setItem('gs_addkey', k); $('keyCard').classList.add('hidden'); if (!$('form').classList.contains('hidden')) $('bAdd').click(); };
+$('key').onkeydown = e => { if (e.key === 'Enter') $('bKey').click(); };
+
+async function find(){
+  const v = $('q').value.trim(); if (!v) return;
+  $('findMsg').className = 'msg'; $('findMsg').textContent = '尋找中…'; $('results').innerHTML = ''; $('form').classList.add('hidden');
+  try { const { list, note } = await resolve(v); showResults(list, note); }
+  catch (e) { $('findMsg').className = 'msg bad'; $('findMsg').textContent = '查不到，網路好像不太穩，再按一次試試。'; }
+}
+$('bFind').onclick = find;
+$('q').onkeydown = e => { if (e.key === 'Enter') find(); };
+
+$('scUrl').textContent = location.origin + location.pathname + '?u=';
+if (!getKey()) $('keyCard').classList.remove('hidden');
+loadAdded();
+const qs = new URLSearchParams(location.search), pre = qs.get('u') || qs.get('q');
+if (pre) { $('q').value = pre; find(); }
+</script>
+</body>
+</html>
