@@ -37,6 +37,10 @@ input[type=text],input[type=password],input[type=number],select{width:100%;paddi
 .res b{display:block;line-height:1.3;overflow-wrap:anywhere}
 .res .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--field);font-size:16px}
 .res.pick{cursor:pointer}
+.have{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:12px;font-style:normal;font-weight:700;vertical-align:2px}
+.resbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center;margin:6px 0 4px}
+.resbar label{display:flex;align-items:center;gap:6px;cursor:pointer}.resbar input{width:18px;height:18px}
+.more{width:100%;margin-top:10px}
 label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:2px solid var(--line);background:var(--field);border-radius:99px;padding:6px 12px;min-height:40px;font-size:15px}
@@ -64,6 +68,7 @@ ol{padding-left:20px;margin:8px 0}
     <h2>貼上連結或打歌名</h2>
     <div class="row"><input type="text" id="q" placeholder="Apple Music / YouTube 連結，或「歌名 歌手」" enterkeyhint="search"><button class="btn" id="bFind">找</button></div>
     <p class="msg" id="findMsg"></p>
+    <div class="resbar hidden" id="resBar"><span class="small muted" id="resCount"></span><label class="small"><input type="checkbox" id="onlyNew"> 只看題庫還沒有的</label></div>
     <div id="results"></div>
   </section>
 
@@ -167,7 +172,7 @@ function cleanYt(t){
 }
 async function search(term){
   let r = [];
-  for (const c of ['tw', 'hk', 'us']) { try { r = await itunes('search', { term, entity: 'song', country: c, limit: 10 }); } catch (e) {} if (r.length) break; }
+  for (const c of ['tw', 'hk', 'us']) { try { r = await itunes('search', { term, entity: 'song', country: c, limit: 100 }); } catch (e) {} if (r.length) break; }
   return r;
 }
 
@@ -182,15 +187,32 @@ function guessLang(t, a){
   return 'zh';
 }
 
+/* 搜尋結果：同一首歌的不同版本只留一個，標出題庫已有的，一次先列 30 首 */
+let resList = [], resShown = 30;
+const inBank = r => { const k = keyOf(cleanTitle(r.trackName), r.artistName.replace(/\s*&\s*/g, '、')); return HAVE.has(k) || Object.values(added).some(v => v && !v.del && v.t && keyOf(v.t, v.a) === k); };
 function showResults(list, note){
-  $('findMsg').className = 'msg'; $('findMsg').textContent = note || (list.length ? '' : '找不到，換個寫法試試（例如只打歌名）。');
-  $('results').innerHTML = list.slice(0, 8).map((r, i) => `<div class="res pick" data-i="${i}"><img src="${esc(r.artworkUrl100 || '')}" alt=""><div><b>${esc(r.trackName)}</b><span class="small muted">${esc(r.artistName)} ・ ${esc((r.releaseDate || '').slice(0, 4))}</span></div><button class="play" data-p="${i}" aria-label="試聽">▶</button></div>`).join('');
-  $('results').onclick = e => {
-    const p = e.target.closest('[data-p]'); if (p) { e.stopPropagation(); play(list[+p.dataset.p].previewUrl, p); return; }
-    const d = e.target.closest('[data-i]'); if (d) pick(list[+d.dataset.i]);
-  };
-  if (list.length === 1) pick(list[0]);
+  const seen = new Set();
+  resList = list.filter(r => { const k = keyOf(cleanTitle(r.trackName), r.artistName.replace(/\s*&\s*/g, '、')); if (seen.has(k)) return false; seen.add(k); return true; });
+  resList.forEach(r => r._have = inBank(r));
+  resShown = 30;
+  $('findMsg').className = 'msg'; $('findMsg').textContent = note || (resList.length ? '' : '找不到，換個寫法試試（例如只打歌名）。');
+  renderResults();
+  if (resList.length === 1) pick(resList[0]);
 }
+function renderResults(){
+  const onlyNew = $('onlyNew').checked;
+  const rows = resList.map((r, i) => [r, i]).filter(([r]) => !onlyNew || !r._have);
+  const nHave = resList.filter(r => r._have).length;
+  $('resBar').classList.toggle('hidden', resList.length < 2);
+  $('resCount').textContent = `找到 ${resList.length} 首，其中 ${nHave} 首題庫已經有了`;
+  $('results').innerHTML = rows.slice(0, resShown).map(([r, i]) => `<div class="res pick" data-i="${i}"><img src="${esc(r.artworkUrl100 || '')}" alt="" loading="lazy"><div><b>${esc(r.trackName)}${r._have ? '<em class="have">已在題庫</em>' : ''}</b><span class="small muted">${esc(r.artistName)} ・ ${esc((r.releaseDate || '').slice(0, 4))}</span></div><button class="play" data-p="${i}" aria-label="試聽">▶</button></div>`).join('')
+    + (rows.length > resShown ? `<button class="btn ghost more" id="bMore">再顯示 ${Math.min(30, rows.length - resShown)} 首（還有 ${rows.length - resShown} 首）</button>` : '');
+}
+$('results').onclick = e => {
+  if (e.target.id === 'bMore') { resShown += 30; renderResults(); return; }
+  const p = e.target.closest('[data-p]'); if (p) { e.stopPropagation(); play(resList[+p.dataset.p].previewUrl, p); return; }
+  const d = e.target.closest('[data-i]'); if (d) pick(resList[+d.dataset.i]);
+};
 function play(url, btn){
   if (!url) return;
   if (audio.src === url && !audio.paused) { audio.pause(); btn.textContent = '▶'; return; }
@@ -306,6 +328,7 @@ async function find(){
   catch (e) { $('findMsg').className = 'msg bad'; $('findMsg').textContent = '查不到，網路好像不太穩，再按一次試試。'; }
 }
 $('bFind').onclick = find;
+$('onlyNew').onchange = () => { resShown = 30; renderResults(); };
 $('q').onkeydown = e => { if (e.key === 'Enter') find(); };
 
 $('scUrl').textContent = location.origin + location.pathname + '?u=';
