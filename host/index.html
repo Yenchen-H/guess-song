@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F2E52">
+<meta name="theme-color" content="#17335A">
 <title>即時搶答</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2EDE3;--ink:#1C2A48;--paper:#FFFDF8;--field:#EEE7DA;--line:#DDD3C2;--navy:#1F2E52;--deep:#141F3A;--amber:#FFB020;--amber2:#C97F00;
+:root{--bg:#FFFDF7;--ink:#17335A;--paper:#FFFFFF;--field:#F6F6F1;--line:#E5E8E7;--navy:#17335A;--deep:#0F2442;--amber:#F15A43;--amber2:#C2402C;
 --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
@@ -25,8 +25,8 @@ h1{font-size:16px;font-weight:700;color:var(--amber)}
 .song img,.noart{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--deep);display:block}
 .song b{display:block;font-size:24px;line-height:1.25;font-weight:900;overflow-wrap:anywhere}
 .disc{--s:min(74vw,42vh,360px);position:relative;width:var(--s);height:var(--s);margin:14px auto;border-radius:50%;display:grid;place-items:center;
- background:repeating-radial-gradient(circle,#0F1830 0 4px,#182444 4px 6px)}
-.disc::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p,0)*1turn),#3A4A73 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+ background:repeating-radial-gradient(circle,#0D2140 0 4px,#14305A 4px 6px)}
+.disc::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p,0)*1turn),#2E4C75 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
 #bPlay{width:68%;height:68%;border:0;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:900;font-size:calc(var(--s)*.115);line-height:1.2;box-shadow:0 8px 0 var(--amber2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
 #bPlay svg{width:38%;height:auto;fill:currentColor}
 #bPlay:active:not(:disabled){transform:translateY(6px);box-shadow:0 2px 0 var(--amber2)}

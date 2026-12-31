@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-pal="amber">
+<html lang="zh-Hant" data-pal="h1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2EDE3">
+<meta name="theme-color" content="#FFFDF7">
 <title>前奏一響 · 猜歌派對</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -105,6 +105,9 @@ footer{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
 :root[data-pal=white]{--bg:#F6F5F2;--ink:#1E1E1E;--paper:#FFFFFF;--paperInk:#1E1E1E;--field:#F0EEEA;--fieldLine:#E2DFD8;
 --accent:#E2583E;--accentInk:#FFFFFF;--accent2:#F2C14E;--accent2Ink:#1E1E1E;--btn:#1E1E1E;--btnInk:#FFFFFF;--good:#2E8B57;--bad:#D23C3C;
 --shadow:0 8px 20px rgba(0,0,0,.06);--sleeve1:#F2C14E;--sleeve2:#3A5BD9;--pop:#E2583E;--ground:rgba(0,0,0,.08);--line:rgba(0,0,0,.1)}
+/* 12/31e 奶油藍紅（取自 huebook「奶油藍紅」：底 #FFFDF7、字 #17335A、主色 #F15A43、點綴 #D5F36C） */
+:root[data-pal=h1]{--bg:#FFFDF7;--ink:#17335A;--paper:#FFFEFD;--paperInk:#17335A;--field:#F6F6F1;--fieldLine:#E5E8E7;--accent:#F15A43;--accentInk:#17335A;--accent2:#F15A43;--accent2Ink:#17335A;--btn:#17335A;--btnInk:#FFFDF7;--good:#2E8B57;--bad:#D2503F;--shadow:0 8px 20px rgba(23,51,90,.10);--sleeve1:#F15A43;--sleeve2:#D5F36C;--pop:#D5F36C;--ground:rgba(23,51,90,.15);--line:rgba(23,51,90,.15)}
+:root[data-pal=h1] .btn.go{background:var(--accent2);color:var(--accent2Ink)}
 .top{border-bottom:2px solid var(--line)}
 .hero-t,.hero-s{color:var(--ink)}
 .home .card{margin:0}
@@ -670,11 +673,11 @@ body.ingame #modeNotice,body.ingame #inappNotice,body.ingame footer{display:none
     </div>
   </section>
 
-  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31d</footer>
+  <footer>試聽音樂由 Apple iTunes 提供，僅播放官方 30 秒試聽片段 ・ 版本 12/31e</footer>
 </div>
 
 <script src="qrcode.js"></script>
-<script src="songs.js?v=202612311300d"></script>
+<script src="songs.js?v=202612311400e"></script>
 <script type="module">
 // 手機 localStorage 只有約 5MB。試聽網址快取（gs_pv_）累積太多會塞滿，塞滿後暱稱、出題紀錄都存不進去，
 // 遊戲甚至無法開始。任何寫入失敗時，先清掉試聽快取再寫一次。
@@ -744,7 +747,9 @@ const BANK = [
   ...parseBank(window.MY_SONGS || '', 'my')
 ];
 // 雲端加的歌如果 songs.js 已經有了（之前併進去過）就不重複
-{ const k1 = s => norm(s.title) + '|' + norm(s.artist.split(/[、,&]/)[0]); const have = new Set(BANK.map(k1)); ADDED.forEach(s => { const k = k1(s); if (!have.has(k)) { have.add(k); BANK.push(s); } }); }
+{ const k1 = s => norm(s.title) + '|' + norm(s.artist.split(/[、,&]/)[0]); const byKey = new Map(); BANK.forEach(s => { const k = k1(s); if (!byKey.has(k)) byKey.set(k, s); });
+  // 題庫已有的歌 → 套用加歌頁改的標籤／語言／年份／區塊；沒有的 → 加進題庫
+  ADDED.forEach(s => { const k = k1(s), old = byKey.get(k); if (old) { old.tags = s.tags; old.lang = s.lang; if (s.year) old.year = s.year; } else { byKey.set(k, s); BANK.push(s); } }); }
 if (!BANK.length) document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;background:#fff;color:#c00">讀不到歌單 songs.js，請確認它跟 index.html 放在同一個資料夾。</p>');
 BANK.forEach((s, i) => { s.id = i; s.title = s.titles[0]; });
 
